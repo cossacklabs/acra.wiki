@@ -44,7 +44,7 @@ Our goal is to provide two guarantees:
 
 **G1**: If the attacker compromises the system in a way, in which he collects all the data from any (or all) components other than AcraServer and AcraServer remains uncompromised, he does not get sufficient data to decrypt protected entries. 
 
-**G2**: If the attacker alters app behavior in a way, which makes an app legitimately request all the protected data from a database, become suspicious of app's abnormalities, detect possible 'configuration picking' attempts and set alarms.
+**G2**: If the attacker alters app behavior in a way, which makes an app legitimately request all the protected data from a database, become suspicious of app's abnormalities, detect possible 'configuration picking' attempts and set alarms / panic blocks.
 
 ... and additional third one, in case of using Zone keys: 
 
@@ -71,4 +71,32 @@ AcraServer, upon receiving and detecting valid AcraStruct, is able to:
 This, essentially, makes AcraServer the only place to have sufficient secrets to decrypt AcraStruct. 
 
 ### G2: Detection and mitigation
+
+Due to deep integration of Acra into application data flow, Acra can detect suspicious activity in growing list of places:
+- Connections to AcraProxy
+- AcraServer listener
+- Requests to AcraServer
+- Database responses via Acra Server
+- Data content coming from AcraWriter-Database-AcraServer roundtrip
+
+Right now, we've implemented first few sample triggers to outline the metholodogy: 
+- Attempts to extract whole tables with sensitive data by poisoning them with records, that never get selected other than via SELECT *.
+- Inaccurate connection attempts to AcraProxy from processes not matching expected condition (if users running AcraProxy / App itself are on the same VM / machine). Conditions can be process names, name substrings, etc. (**CONFIRM AFTER RELEASE**)
+- Attempts to connect to AcraProxy without Zone ID when Zone Keys are enabled (**CONFIRM AFTER RELEASE**)
+
+Many more are planned in future releases. 
+
+Once the trigger is triggered, an automatic reaction can be executed:
+- notify 3rd party monitoring / alarm system
+- stop data decryption
+
+### G3: Add encryption context
+
+By differentiating sensitive data via zones (**ADD LINK**), Acra users can build additional layer of security: 
+- Zone keys are used to encrypt AcraStruct's RK section, so that only by knowing correct zone AcraServer is able to pick the right key and decrypt the data: limits the leak scope for every private key even if AcraServer is partially compromised
+- Zone IDs are used as context when encrypting Secure Cell **VERIFY AT RELEASE TIME**, providing additional protection
+
+Zone public keys are supplied to an app via **REPLACE AT RELEASE TIME**. 
+
+
 
