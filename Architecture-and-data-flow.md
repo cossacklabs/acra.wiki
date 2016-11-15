@@ -18,10 +18,25 @@ Reading data does not require a lot of modifications, just point the database ad
 
 ## Data flow: writing data
 
-Writing data requires slightly more modifications to your code:
+Writing data requires:
 
-- Adding AcraWriter as the dependency for your app (involves building and installing [Themis](https://www.github.com/cossacklabs/themis) cryptographic library).
-- Adding custom function wrapping sensitive field either to prepared statement or ORM **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE**. 
-- Actually write the data. 
+- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE**. 
+- Actually write the data via existing infrastructure
 
 The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-right architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present. **CHECK THIS UPON RELEASE**
+
+## Data flow with zones: reading data
+
+- During request, application has to include Zone ID explicitly somewhere in the request. 
+
+For example, let's take `table1` with sensitive data in column `data`, and zone id is equal to client_id, which is stored in column `client`. Then, to make AcraServer decrypt everything properly, you need SQL statement like: `SELECT client, data FROM table1;`. You can also store identifier somewhere else, apart from the data, and just include it in a request statement, like: `SELECT '00fv8gIV41'::bytea, data from table1;`, where '00fv8gIV41' is zone/client ID. 
+
+AcraServer uses last zone before data chunk. 
+
+AcraServer will ignore the AcraStruct if no Zone ID will be detected before the AcraStruct.
+
+## Data flow with zones: writing data
+
+- Add zone through Acra (either via console utility or HTTP API through AcraProxy) 
+- Add custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function, using zone key + id as an argument
+- Write result to database in a standard fashion
