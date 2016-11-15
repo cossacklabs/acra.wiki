@@ -22,13 +22,13 @@ Design goals are rather simple:
 
 ## Architectural overview
 
-![](../Images/generalarch.png)
+![](Images/generalarch.png)
 
 **Acra components**
 
-_AcraServer_ - separate daemon, ran in isolated environment (separate container / virtual machine), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
-_AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to generate AcraStructs (**ADD LINK**)
-_AcraProxy_ - client-side daemon, running in a separate user / separate container, which pretends to be legitimate database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
+- _AcraServer_ - separate daemon, ran in isolated environment (separate container / virtual machine), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
+- _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to generate AcraStructs (**ADD LINK**)
+- _AcraProxy_ - client-side daemon, running in a separate user / separate container, which pretends to be legitimate database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
 
 ## Security design
 
@@ -41,7 +41,9 @@ As any secret that is being held within an app (passwords in config files) can b
 We expect that anything, apart from AcraServer, can be compromised and any piece of data can be leaked outside the system. 
 
 Our goal is to provide two guarantees: 
+
 **G1**: If the attacker compromises the system in a way, in which he collects all the data from any (or all) components other than AcraServer and AcraServer remains uncompromised, he does not get sufficient data to decrypt protected entries. 
+
 **G2**: If the attacker alters app behavior in a way, which makes an app legitimately request all the protected data from a database, become suspicious of app's abnormalities, detect possible 'configuration picking' attempts and set alarms.
 
 ... and additional third one, in case of using Zone keys: 
