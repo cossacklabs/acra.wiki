@@ -1,4 +1,4 @@
-![](wiki/Images/generalarch.png)
+![](Images/generalarch.png)
 
 **Acra components**
 
