@@ -18,6 +18,10 @@ Reading data does not require a lot of modifications, just point the database ad
 
 ## Data flow: writing data
 
-Writing data requires slightly more modifications:
+Writing data requires slightly more modifications to your code:
 
-- Adding AcraWriter as dependency for your app (involves building and installing [themis](https://www.github.com/cossacklabs/themis) cryptographic library).
+- Adding AcraWriter as the dependency for your app (involves building and installing [Themis](https://www.github.com/cossacklabs/themis) cryptographic library).
+- Adding custom function wrapping sensitive field either to prepared statement or ORM **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE**. 
+- Actually write the data. 
+
+The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-right architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present. **CHECK THIS UPON RELEASE**
