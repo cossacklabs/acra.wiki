@@ -65,7 +65,7 @@ AcraServer, upon receiving and detecting valid AcraStruct, is able to:
 - Extract Throwaway Public Key (TPK)
 - Decrypt asymmetric envelope with TPK and Acra's Private Key (or Zone key (**ADD LINK**)). 
 - Out of decrypted envelope extract Random Key RK for Secure Cell container.
-- Decrypt Secure Cell
+- Decrypt Secure Cell, extract payload
 - Reconstruct database answer in a way, in which AcraStruct is replaced by decrypted data. 
 
 This, essentially, makes AcraServer the only place to have sufficient secrets to decrypt AcraStruct. 
