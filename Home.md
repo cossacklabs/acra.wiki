@@ -13,7 +13,7 @@ One of the key design goals was to ensure that engineering behind security guara
 - with arbitrary number of application hosts, consumer microservices and database nodes
 - high level of abstraction in database consumption patterns in app code. 
 
-Design goals are rather simple: 
+Security design goals are rather simple (guarantees are explored further in Security design): 
 - No amount of leaked data and secrets outside AcraServer would be sufficient to decrypt data stolen from the database. This should be achieved by cryptography rather than general system design. 
 - Any alternation of app's data consumption in un-authorized manner should be noticed, reported and prevented: 
    - Acra provides a number of alarm triggers, which user is able to configure to build unique combination of criterias to detect potentially suspicious behavior.
@@ -50,7 +50,11 @@ Our goal is to provide two guarantees:
 
 **G3**: If the attacker compromises the system in a way, in which he modifies the app's behavior to extract all protected records, and these records are protected using Zone keys, he will need to reverse-engineer storage model and Zone identification to be able to correctly request all of them. This guarantee should be achieved cryptographically, not programmatically.
 
-### Cryptographic model
+### G1: Cryptographic model
+
+To provide G1, we've composed a special cryptosystem, consisting of well-known high-level primitives. 
+
+Before generating AcraStruct, AcraWriter generates a keypair of Throwaway keys, which are used in encryption process and then get zeroed in memory once the process is finished.
 
 AcraStruct contains three meaningful bits of data:
 - [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem)-encrypted input with random key RK,
@@ -63,4 +67,8 @@ AcraServer, upon receiving and detecting valid AcraStruct, is able to:
 - Out of decrypted envelope extract Random Key RK for Secure Cell container.
 - Decrypt Secure Cell
 - Reconstruct database answer in a way, in which AcraStruct is replaced by decrypted data. 
+
+This, essentially, makes AcraServer the only place to have sufficient secrets to decrypt AcraStruct. 
+
+### G2: Detection and mitigation
 
