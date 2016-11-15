@@ -66,5 +66,33 @@ Shut down and run a script:
 ./main -db_host=127.0.0.1 -script=/path/to/file -s
 ```
 
+### Logging
 
-## 
+```
+./main -db_host=127.0.0.1 -v
+```
+
+### Explicit server_id
+
+```
+./main -db_host=127.0.0.1 -server_id=some_name
+```
+
+Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup. **CHECK THIS BEFORE RELEASE**
+
+### Listen on custom port
+
+```
+./main -db_host=127.0.0.1 -port=3000
+```
+
+**CHECK THIS BEFORE RELEASE** : WHAT IS DEFAULT ONE?
+
+### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
+
+```
+./main -db_host=127.0.0.1 -escape_bytea
+```
+
+Before PostgreSQL 9 only escape_bytea mode was present. Now `hex` mode is default during install.
+
