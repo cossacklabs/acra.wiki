@@ -22,7 +22,7 @@ Design goals are rather simple:
 
 ## Architectural overview
 
-![](Images/generalarch.png)
+![](wiki/Images/generalarch.png)
 
 **Acra components**
 
