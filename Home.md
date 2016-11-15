@@ -20,15 +20,8 @@ Security design goals are rather simple (guarantees are explored further in Secu
    - Acra provides a number of panic scripts, which either shut down decryption, shut down db connection, or provide other threat isolation methods.
    - These features are controlled programmatically and are built for modern automated environments.
 
-## Architectural overview
 
-![](wiki/Images/generalarch.png)
 
-**Acra components**
-
-- _AcraServer_ - separate daemon, ran in isolated environment (separate container / virtual machine), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
-- _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to generate AcraStructs (**ADD LINK**)
-- _AcraProxy_ - client-side daemon, running in a separate user / separate container, which pretends to be legitimate database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
 
 ## Security design
 
