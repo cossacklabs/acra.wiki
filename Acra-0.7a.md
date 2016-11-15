@@ -1,1 +1,0 @@
-This is temporary root page, which will vanish soon. However, if you like to dig into history this deep, send an e-mail with subject GitHub and body IFOUNDACRAROOTDOCPAGE subject to info@cossacklabs.com and get a special gift ;)
