@@ -90,10 +90,18 @@ You decrypt AcraStructs by sending database requests to AcraProxy and receive re
 
 ### Writes
 
-Before doing `INSERT`/`UPDATE` on data, you should use Acra library for your language, encrypting sensitive data with 
+When you need to store sensitive data:
+- before doing `INSERT`/`UPDATE` on data, you should use Acra library for your language, encrypting sensitive data into AcraStruct with AcraServer's public key. 
+- then you can proceed on doing `INSERT`/`UPDATE`, either through AcraProxy or directly. 
 
-Перед сохранением данных в БД, вы используете обертку под ваш язык и шифруете используя публичный ключ acra с которым работает локальный ssproxy. Если вы запустили ssproxy указав -client_id=some_name, то у вас должен быть публичный ключ акры с названием some_name_server.pub. Его вы и должны указать при шифровании.
-Когда зашифровали данные, вы их сохраняете в базу так же как и ранее (INSERT, UPDATE, ...).
+### Reads
+
+Чтение
+
+Чтение происходит точно так же как и с обычной базой, только через ssproxy. Если вы запустили ssproxy с настройками по умолчанию, то ваша строка подключения к Postgresql будет выглядеть следующим образом: postgresql://user:password@127.0.0.1:9494/db_name.
+Стоит отметить что вы не должны использовать ssl подключение к бд, ибо иначе acra не сможет корректно распознать зашифрованные данные из потока. Что бы обезопасить транспорт, данные между приложением и акрой передаются через прокси используя secure session.
+Если вы используете golang и lib/pq драйвер, то вам дополнительно нужно будет задать в подключении следующий параметр disable_prepared_binary_result=yes, так как acra сейчас работает только с текстовыми форматами ответов на prepared statements
+
 
 
 
