@@ -1,3 +1,5 @@
+## AcraStruct container format
+
 **AcraStruct = BEGIN_TAG + PUBLIC_KEY + ENCRYPTED_RANDOM_KEY + DATA_LENGTH + ENCRYPTED_DATA**
 
 - BEGIN_TAG[3] - 3 bytes, header mark (can be changed)
@@ -6,7 +8,7 @@
 - DATA_LENGTH[8] - Length of Encrypted data (see next)
 - ENCRYPTED_DATA[DATA_LENGTH] - payload, encrypted with Random key RK
 
-Algorithm to generate AcraStruct: 
+## Algorithm to generate AcraStruct 
 
 - Generate Temporary Writer keypair w/EC keys in Themis 
 - Generate random symmetric key RK, 32 bytes long
@@ -19,6 +21,6 @@ Algorithm to generate AcraStruct:
 
 > Note: BEGIN_TAG is 3 symbols, who of which are outside human-readable part of ascii table, to minimize collisions with other data user might possibly store in database. 
 
-Zone IDs
+## Zone IDs
 
 Although not directly related to AcraStructs, Zone IDs are used to match zones to keys. Current format is 'ZXC'+16 symbols a-zA-Z. 
