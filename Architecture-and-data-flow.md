@@ -21,9 +21,11 @@ Reading data does not require a lot of modifications, just point the database ad
 Writing data requires:
 
 - Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE**. 
-- Actually write the data via existing infrastructure
+- Actually write the data via: 
+  - AcraServer if you need single entry point into your database
+  - Directly into database if you'd like to decouple writes and (lesser amount of) secrets required for writes from reads, which require storing a local service and sensitive keys. 
 
-The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-right architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present. **CHECK THIS UPON RELEASE**
+The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-right architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present.
 
 ## Data flow with zones: reading data
 
