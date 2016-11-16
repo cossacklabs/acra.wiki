@@ -70,7 +70,7 @@ Now, if you're running AcraProxy on the same machine with your app code (but, im
 
 By default, AcraProxy tries to find keys in ~/.ssession. You can specify other location.
 
-## How it works
+# AcraWriter
 
 After you configure AcraProxy, your application can keep using your database handling code as it was before - everything will be handled by Acra now. 
 
@@ -80,7 +80,21 @@ You can use our libraries for Python, Ruby and GoLang (**CHECK BEFORE RELEASE AD
 
 As right now Acra works with PostgreSQL only (subject to expand within next versions), BYTEA binary type should be used for this container. 
 
+# Usage scenario
+
+You can generate AcraStructs with AcraWriter anywhere across your app. Send INSERTS/UPDATES to database either through AcraProxy or directly (one of design goals was to allow workers to push sensitive data into database securely, without duplicating all the core security code). Decoupling AcraWriter from AcraProxy also allows to avoid storing AcraProxy <> AcraServer connection keys everywhere, limiting scope to a controlled environment. 
+
+You decrypt AcraStructs by sending database requests to AcraProxy and receive responses which went through AcraServer. 
+
 ## Client-side without zones
+
+### Writes
+
+Before doing `INSERT`/`UPDATE` on data, you should use Acra library for your language, encrypting sensitive data with 
+
+Перед сохранением данных в БД, вы используете обертку под ваш язык и шифруете используя публичный ключ acra с которым работает локальный ssproxy. Если вы запустили ssproxy указав -client_id=some_name, то у вас должен быть публичный ключ акры с названием some_name_server.pub. Его вы и должны указать при шифровании.
+Когда зашифровали данные, вы их сохраняете в базу так же как и ранее (INSERT, UPDATE, ...).
+
 
 
 ## Client-side with zones
