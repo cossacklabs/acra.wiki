@@ -38,4 +38,14 @@ Installing Acra is fairly simple. While in future most of these actions might be
     - AcraProxy's user folder
     - Any user that runs AcraWriter code
 - Read these docs well
-- Use it!
+- Use it! (link to tutorial)
+
+## Acra availability and roadmap
+
+Current version of Acra was developed in close cooperation with one of our early adopters, and suited speficially for their technological stack - Python, GoLang and PostgreSQL. Right now it builds fairly consistently across most Debian Linux-based distros.
+
+Upon stabilizing core feature-set and infrastructure, we intend to expand: 
+- languages (maybe even via providing AcraStruct straight from Themis)
+- databases (mongodb, elastic and mysql planned)
+- OSes (at least more flavours of linux are planned)
+
