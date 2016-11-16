@@ -99,13 +99,45 @@ When you need to store sensitive data:
 Read requests are equal to regular reads, but the remote address is AcraProxy instead of your database listener. Your typical PostgreSQL connection address would look like postgresql://user:password@127.0.0.1:9494/db_name. 
 
 > Note for **PostgreSQL**: in current layout, you don't need to use SSL when trying to connect to database. Transport protection for sensitive (e.g. decrypted) data is provided between AcraServer and AcraProxy via Secure Session link. 
-> Note 2 for **PostgreSQL** and **GoLang**: if you're usign Golang and lib/pg driver, you will need to turn on `disable_prepared_binary_result=yes` parameter, because Acra now works only with text responses to prepared statements.
+> Note 2 for **PostgreSQL** and **GoLang**: if you're using Golang and lib/pg driver, you will need to turn on `disable_prepared_binary_result=yes` parameter, because Acra now works only with text responses to prepared statements.
 
 ## Client-side with zones
 
 Zone-based encryption is best way to cryptographically compartment data coming from different sources (like different clients, different input types, etc.). It can be implemented with any granularity, based on user's choice. Cryptographically, zones are just mechanism to change AcraServer key according to some Zone ID, and map Zone private keys during decryption. In theory, you could use new key for every record, however it would introduce unwanted overhead on AcraServer's performance. 
 
+### Writing
 
+To write AcraStruct with zone keys, you need to generate zone keys on AcraServer, acquire Zone key and Zone ID from AcraServer, encrypt data using this key as AcraServer key in standard AcraStruct process. For key generation you can use one of two ways: 
+
+1. On AcraServer, from Acra repository build `go build addzone` utility, and by running it you should get JSON object, looking like: 
+
+```
+{"id":"ZXCZTqQpVYhZjNivRKQ","public_key":"VUVDMgAAAC3uAABZA+q32NlL0uVYnz41VG2xy5d6tWxvOyuAajA4NDo/wkTW"}
+```
+
+By decoding base64-wrapped public key, you get binary zone key, which can be used to generate AcraStructs.
+
+2. AcraProxy locally provides HTTP API to add zones and return public keys on `127.0.0.1:9191/getNewZone`. You can change port via -command_port argument. 
+
+These two ways return identical results. 
+
+### Reading
+
+Reading happens same as without zones, however, to let AcraServer understand, which zone key it has to use, you need to structure query in such a way so that in it's answer AcraStruct is preceded by corresponding Zone ID. For example, you may want to store zone ID in preceeding column and execute query like: 
+
+```
+SELECT id, lastname, zone, data, datetime FROM table;
+```
+
+where `zone` contains ZoneID, and `data` is AcraStruct.
+
+If you keep zone in some other place (configuration file, other table or other database storage, you need to explicitly state it in select, like: 
+
+```
+SELECT id, lastname, 'ZXCZTqQpVYhZjNivRKQ'::bytea, data, datetime FROM table;
+```
+
+It's worth noting that `::bytea` conversion is necessary for PostgreSQL to work properly.
 
 
 
