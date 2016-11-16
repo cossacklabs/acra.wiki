@@ -91,21 +91,22 @@ You decrypt AcraStructs by sending database requests to AcraProxy and receive re
 ### Writes
 
 When you need to store sensitive data:
-- before doing `INSERT`/`UPDATE` on data, you should use Acra library for your language, encrypting sensitive data into AcraStruct with AcraServer's public key. 
+- before doing `INSERT`/`UPDATE` on data, you should use Acra [library]()**UPDATE WITH LINK TO REPO** for your language, encrypting sensitive data into AcraStruct with AcraServer's public key. 
 - then you can proceed on doing `INSERT`/`UPDATE`, either through AcraProxy or directly. 
 
 ### Reads
 
-Чтение
+Read requests are equal to regular reads, but the remote address is AcraProxy instead of your database listener. Your typical PostgreSQL connection address would look like postgresql://user:password@127.0.0.1:9494/db_name. 
 
-Чтение происходит точно так же как и с обычной базой, только через ssproxy. Если вы запустили ssproxy с настройками по умолчанию, то ваша строка подключения к Postgresql будет выглядеть следующим образом: postgresql://user:password@127.0.0.1:9494/db_name.
-Стоит отметить что вы не должны использовать ssl подключение к бд, ибо иначе acra не сможет корректно распознать зашифрованные данные из потока. Что бы обезопасить транспорт, данные между приложением и акрой передаются через прокси используя secure session.
-Если вы используете golang и lib/pq драйвер, то вам дополнительно нужно будет задать в подключении следующий параметр disable_prepared_binary_result=yes, так как acra сейчас работает только с текстовыми форматами ответов на prepared statements
-
-
-
+> Note for **PostgreSQL**: in current layout, you don't need to use SSL when trying to connect to database. Transport protection for sensitive (e.g. decrypted) data is provided between AcraServer and AcraProxy via Secure Session link. 
+> Note 2 for **PostgreSQL** and **GoLang**: if you're usign Golang and lib/pg driver, you will need to turn on `disable_prepared_binary_result=yes` parameter, because Acra now works only with text responses to prepared statements.
 
 ## Client-side with zones
+
+Zone-based encryption is best way to cryptographically compartment data coming from different sources (like different clients, different input types, etc.). It can be implemented with any granularity, based on user's choice. Cryptographically, zones are just mechanism to change AcraServer key according to some Zone ID, and map Zone private keys during decryption. In theory, you could use new key for every record, however it would introduce unwanted overhead on AcraServer's performance. 
+
+
+
 
 
 
