@@ -22,9 +22,7 @@ sudo make install
 - Install AcraProxy: 
 
 ```
-git clone https://ph.cossacklabs.com/diffusion/ACRA/acra.git
-cd acra
-go build ssproxy
+go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
 
 > Note: from here on, all commands starting with 'go' are meant to be execured from 'acra' folder, in which repository code resides.
@@ -32,22 +30,22 @@ go build ssproxy
 - Generate "client" proxy keypair
 
 ```
-go build acra_gen_keys
-./acra_gen_keys -key_name=client_name
+go get github.com/cossacklabs/acra/cmd/acra_genkeys
+$GOPATH/bin/acra_genkeys -key_name=client_name
 ```
 
 Key name should be longer than 5 symbols. It is also used as identifier for [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection between AcraProxy and AcraServer. 
 
-Generated keypair client_name and client_name.pub will appear in ~/.ssession (or anywhere you ask with -output=/path/to/dir argument). 
+Generated keypair client_name and client_name.pub will appear in .acrakeys (or anywhere you ask with -output=/path/to/dir argument). 
 
 - Exchange public keys
-  - You should put public key client_name.pub into corresponding folder (~/.ssession) on AcraServer. 
-  - You should put AcraServer's public key called client_name_server.pub to AcraProxy's key folder (~/.ssession or anything you chose in -output).
+  - You should put public key client_name.pub into corresponding folder (.acrakeys) on AcraServer. 
+  - You should put AcraServer's public key called client_name_server.pub to AcraProxy's key folder (.acrakeys or anything you chose in -output).
 
 ### Launching AcraProxy
 
 ```
-./acraproxy -client_id=client_name -acra_host=acra.server.host
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=acra.server.host
 ```
 
 AcraProxy will start listening on port 9494, and attempt to connect to AcraServer on port 9393. 
@@ -55,20 +53,34 @@ AcraProxy will start listening on port 9494, and attempt to connect to AcraServe
 **-port**: You can change AcraProxy listening port: 
 
 ```
-./acraproxy -client_id=client_name -acra_host=acra.server.host -port=5432
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=acra.server.host -port=5432
+```
+**-zonemode**: start acraproxy with http api for adding new zones by sending request on http://127.0.0.1:9191/getNewZone. In response will be json {"id": "zoneid", "public_key": "base 64 encoded zone public key"}
+```
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=acra.server.host -zonemode
+```
+**-command_port**: You can change port for http api
+```
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=acra.server.host -zonemode -command_port=12345
 ```
 
 Now, if you're running AcraProxy on the same machine with your app code (but, importantly, from a different user!), you can connect to locahost:5432 from your app to have normal database experience. 
 
-**-acra-port**: In case you're running AcraServer on a custom port: 
+**-acra_port**: In case you're running AcraServer on a custom port: 
 
 ```
-./acraproxy -client_id=client_name -acra_host=127.0.0.1 -acra_port=10000
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=127.0.0.1 -acra_port=10000
 ```
 
-**-keys-dir**: Custom key directory location: 
+**-keys_dir**: Custom key directory location: 
 
-By default, AcraProxy tries to find keys in ~/.ssession. You can specify other location.
+By default, AcraProxy tries to find keys in .acrakeys. You can specify other location.
+
+**-disable_user_check**: Turn off check that acraproxy started from another user than app. This option was added only to simplify tests!
+ ```
+$GOPATH/bin/acraproxy -client_id=client_name -acra_host=127.0.0.1 -disable_user_check
+```
+
 
 # AcraWriter
 
@@ -76,7 +88,7 @@ After you configure AcraProxy, your application can keep using your database han
 
 To start protecting your data, you need to pick some place in your code to integrate AcraWriter or any self-made [AcraStruct](AcraStruct) encrypter. 
 
-You can use our libraries for Python, Ruby and GoLang (**CHECK BEFORE RELEASE ADD LINKS TO REPO FOLDERS AND WIKI PAGE**) (libraries, examples), or write your own (it's rather simple, use Themis Server to validate your AcraStruct!) (**ADD ACRASTRUCT VALIDATION ON THEMIS SERVER, PROVIDE LINK HERE**). 
+You can use our libraries for [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby) and [GoLang](https://github.com/cossacklabs/acra/tree/master/acrawriter) (**CHECK BEFORE RELEASE ADD LINKS TO REPO FOLDERS AND WIKI PAGE**) (libraries, examples), or write your own (it's rather simple, use Themis Server to validate your AcraStruct!) (**ADD ACRASTRUCT VALIDATION ON THEMIS SERVER, PROVIDE LINK HERE**). 
 
 As right now Acra works with PostgreSQL only (subject to expand within next versions), BYTEA binary type should be used for this container. 
 
@@ -99,7 +111,6 @@ When you need to store sensitive data:
 Read requests are equal to regular reads, but the remote address is AcraProxy instead of your database listener. Your typical PostgreSQL connection address would look like postgresql://user:password@127.0.0.1:9494/db_name. 
 
 > Note for **PostgreSQL**: in current layout, you don't need to use SSL when trying to connect to database. Transport protection for sensitive (e.g. decrypted) data is provided between AcraServer and AcraProxy via Secure Session link. 
-> Note 2 for **PostgreSQL** and **GoLang**: if you're using Golang and lib/pg driver, you will need to turn on `disable_prepared_binary_result=yes` parameter, because Acra now works only with text responses to prepared statements.
 
 ## Client-side with zones
 
@@ -112,7 +123,7 @@ To write AcraStruct with zone keys, you need to generate zone keys on AcraServer
 1. On AcraServer, from Acra repository build `go build addzone` utility, and by running it you should get JSON object, looking like: 
 
 ```
-{"id":"ZXCZTqQpVYhZjNivRKQ","public_key":"VUVDMgAAAC3uAABZA+q32NlL0uVYnz41VG2xy5d6tWxvOyuAajA4NDo/wkTW"}
+{"id":"DDDDDDDDQHpbUSOgYTzqCktp","public_key":"VUVDMgAAAC3yMBGsAmK/wBXZkL8iBv/C+7hqoQtSZpYoi4fZYMafkJbWe2dL"}
 ```
 
 By decoding base64-wrapped public key, you get binary zone key, which can be used to generate AcraStructs.
@@ -134,7 +145,7 @@ where `zone` contains ZoneID, and `data` is AcraStruct.
 If you keep zone in some other place (configuration file, other table or other database storage, you need to explicitly state it in select, like: 
 
 ```
-SELECT id, lastname, 'ZXCZTqQpVYhZjNivRKQ'::bytea, data, datetime FROM table;
+SELECT id, lastname, 'DDDDDDDDQHpbUSOgYTzqCktp'::bytea, data, datetime FROM table;
 ```
 
 It's worth noting that `::bytea` conversion is necessary for PostgreSQL to work properly.

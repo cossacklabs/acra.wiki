@@ -33,8 +33,8 @@ Installing Acra is fairly simple. While in future most of these actions might be
   - Run AcraProxy as a service from this user. 
 - Deploy AcraServer: 
   - Generate keypair on server, with <client_id_server> identifier (**CHECK THIS BEFORE RELEASE**)
-  - Add AcraProxy public key to AcraServer configuration ~/.ssession  (**CHECK THIS BEFORE RELEASE**)
-  - Copy AcraServer public key / Zone key to ~/.ssession/ folder of: 
+  - Add AcraProxy public key to AcraServer configuration .acrakeys  (**CHECK THIS BEFORE RELEASE**)
+  - Copy AcraServer public key / Zone key to .acrakeys folder of: 
     - AcraProxy's user folder
     - Any user that runs AcraWriter code
 - Read these docs well

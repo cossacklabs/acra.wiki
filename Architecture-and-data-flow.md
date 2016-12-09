@@ -20,7 +20,7 @@ Reading data does not require a lot of modifications, just point the database ad
 
 Writing data requires:
 
-- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE**. 
+- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE (temp link: https://github.com/cossacklabs/acra/tree/master/wrappers/python/scripts)**. 
 - Actually write the data via: 
   - AcraServer if you need single entry point into your database
   - Directly into database if you'd like to decouple writes and (lesser amount of) secrets required for writes from reads, which require storing a local service and sensitive keys. 

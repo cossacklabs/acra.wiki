@@ -10,13 +10,14 @@ sudo make install
 ## Step 2. build acraserver 
 
 ```
-git clone https://ph.cossacklabs.com/diffusion/ACRA/acra.git
-cd acra
-go build acra/main
+go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 
 ## Step 3. build acraproxy??? 
 
+```
+go get github.com/cossacklabs/acra/cmd/acraproxy
+```
 **CHECK THIS BEFORE RELEASE**
 
 ## Step 4. Generate Acraserver key for AcraProxy
@@ -24,26 +25,26 @@ go build acra/main
 Let's say our AcraProxy id is `test_id`:
 
 ```
-go build acra_gen_keys
-./acra_gen_keys -key_name=test_id_server
+go get github.com/cossacklabs/acra/cmd/acra_genkeys
+$GOPATH/bin/acra_genkeys -key_name=test_id_server
 ```
 
-`acra_gen_keys` will generate keypair into ~/.ssession (or any other, given as parameter -output=/path/to/dir). You will later need `test_id_server.pub` from this keypair for AcraProxy.
+`acra_genkeys` will generate keypair into .acrakeys (or any other, given as parameter -output=/path/to/dir). You will later need `test_id_server.pub` from this keypair for AcraProxy.
 
-Similarly, keys for AcraProxy are generated (and test_id.pub should go to ~/.ssession of AcraServer)
+Similarly, keys for AcraProxy are generated (and test_id.pub should go to .acrakeys of AcraServer)
 
 # Launching AcraServer
 
 > Warning. Syntax is subject to change in nearest version: right now it replicates first production prototype. If you bind anything to this syntax, mind of possible changes in nearest future.
 
 ```
-./main -db_host=127.0.0.1
+$GOPATH/bin/acraserver -db_host=127.0.0.1
 ```
 
 ### Quick launch with zones enabled
 
 ```
-./main -db_host=127.0.0.1 -z
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -zonemode
 ```
 
 ### Poison records handling
@@ -51,31 +52,31 @@ Similarly, keys for AcraProxy are generated (and test_id.pub should go to ~/.sse
 Shut down if poison record is enabled:
 
 ```
-./main -db_host=127.0.0.1 -s
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -poisonshutdown
 ```
 
 Run a script if poison record is matched in input stream:
 
 ```
-./main -db_host=127.0.0.1 -script=/path/to/file
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -poisonscript=/path/to/file
 ```
 
 Shut down and run a script: 
 
 ```
-./main -db_host=127.0.0.1 -script=/path/to/file -s
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -poisonscript=/path/to/file -poisonshutdown
 ```
 
 ### Logging
 
 ```
-./main -db_host=127.0.0.1 -v
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -v
 ```
 
 ### Explicit server_id
 
 ```
-./main -db_host=127.0.0.1 -server_id=some_name
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -server_id=some_name
 ```
 
 Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup. **CHECK THIS BEFORE RELEASE**
@@ -83,7 +84,7 @@ Used as identifier for Secure Session between AcraProxy and AcraServer, can be u
 ### Listen on custom port
 
 ```
-./main -db_host=127.0.0.1 -port=3000
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -port=3000
 ```
 
 **CHECK THIS BEFORE RELEASE** : WHAT IS DEFAULT ONE?
@@ -91,7 +92,7 @@ Used as identifier for Secure Session between AcraProxy and AcraServer, can be u
 ### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
 ```
-./main -db_host=127.0.0.1 -escape_bytea
+$GOPATH/bin/acraserver -db_host=127.0.0.1 -escape_bytea
 ```
 
 Before PostgreSQL 9 only escape_bytea mode was present. Now `hex` mode is default during install.
