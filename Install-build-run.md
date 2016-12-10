@@ -13,12 +13,11 @@ sudo make install
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 
-## Step 3. build acraproxy??? 
+## Step 3. build acraproxy
 
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
-**CHECK THIS BEFORE RELEASE**
 
 ## Step 4. Generate Acraserver key for AcraProxy
 
