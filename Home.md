@@ -25,28 +25,27 @@ Security design goals are rather simple (guarantees are explored further in Secu
 
 Installing Acra is fairly simple. While in future most of these actions might be covered by package installer, early adopters will need to explore this by hand, like our fathers did when conquered new continents. 
 
-- Have an application, written in either Ruby, Python or GoLang, that runs on Linux from some user. 
-- Download and build Acra (**LINK TO GUIDE HERE**)
+- Have an application, written in either Ruby, Python, PHP or GoLang, that runs on Linux from some user. 
+- [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Install-build-run)
 - Deploy AcraProxy:
   - Add another user on that machine, especially for AcraProxy.
   - Deploy AcraProxy binaries there. 
   - Generate keypair, which will identify this AcraProxy, using `acra_gen_keys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by.
   - Run AcraProxy as a service from this user. 
 - Deploy AcraServer: 
-  - Generate keypair on server, with <client_id_server> identifier (**CHECK THIS BEFORE RELEASE**)
-  - Add AcraProxy public key to AcraServer configuration .acrakeys  (**CHECK THIS BEFORE RELEASE**)
-  - Copy AcraServer public key / Zone key to .acrakeys folder of: 
+  - Generate keypair on server, with `<client_id_server>` identifier
+  - Add AcraProxy public key to AcraServer configuration `.acrakeys`  (**CHECK THIS BEFORE RELEASE**)
+  - Copy AcraServer public key / Zone key to `.acrakeys` folder of: 
     - AcraProxy's user folder
     - Any user that runs AcraWriter code
 - Read these docs well
-- Use it! (link to tutorial)
+- Use it!
 
 ## Acra availability and roadmap
 
-Current version of Acra was developed in close cooperation with one of our early adopters, and suited speficially for their technological stack - Python, GoLang and PostgreSQL. Right now it builds fairly consistently across most Debian Linux-based distros.
+Current version of Acra was developed in close cooperation with one of our early adopters, and suited specifically for their technological stack - Python, GoLang and PostgreSQL. Right now it builds fairly consistently across most Debian Linux-based distros. We've ported AcraWriter libs to PHP and Ruby during 'productisation' phase as well.
 
 Upon stabilizing core feature-set and infrastructure, we intend to expand: 
 - languages (maybe even via providing AcraStruct straight from Themis)
 - databases (mongodb, elastic and mysql planned)
 - OSes (at least more flavours of linux are planned)
-
