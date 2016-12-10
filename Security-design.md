@@ -1,6 +1,6 @@
 ## Security design
 
-Acra is built to provide selective encryption only to records which require such protection. To achieve that, AcraWriter provides app developer with means to wrap anything in a function, which outputs AcraStruct (**ADD LINK**), crypto container readable by AcraServer, and then store it in a database. 
+Acra is built to provide selective encryption only to records which require such protection. To achieve that, AcraWriter provides app developer with means to wrap anything in a function, which outputs [AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct), crypto container readable by AcraServer, and then store it in a database. 
 
 As any secret that is being held within an app (passwords in config files) can be leaked, and there are reasons why developer might not want to use user password as a secret (not all systems have to be end-to-end, even though we'd like it to be that way), good trust model is using asymmetric cryptography to "send" this data to some remote party, for which we only have public key. Leak of public key is insufficient to decrypt anything from database. 
 
@@ -26,12 +26,12 @@ Before generating AcraStruct, AcraWriter generates a keypair of Throwaway keys, 
 
 AcraStruct contains three meaningful bits of data:
 - [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem)-encrypted input with random key RK,
-- [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)-encrypted RK, with  with AcraServer's Public Key (or Zone key, see Zones (**ADD LINK**)) and one-time random Throwaway Private Key.
+- [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)-encrypted RK, with  with AcraServer's Public Key (or Zone key, see Zones in [Client Side](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter) doc) and one-time random Throwaway Private Key.
 - Throwaway Public Key
 
 AcraServer, upon receiving and detecting valid AcraStruct, is able to: 
 - Extract Throwaway Public Key (TPK)
-- Decrypt asymmetric envelope with TPK and Acra's Private Key (or Zone key (**ADD LINK**)). 
+- Decrypt asymmetric envelope with TPK and Acra's Private Key (or [Zone key](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)). 
 - Out of decrypted envelope extract Random Key RK for Secure Cell container.
 - Decrypt Secure Cell, extract payload
 - Reconstruct database answer in a way, in which AcraStruct is replaced by decrypted data. 
@@ -49,19 +49,19 @@ Due to deep integration of Acra into application data flow, Acra can detect susp
 
 Right now, we've implemented first few sample triggers to outline the metholodogy: 
 - Attempts to extract whole tables with sensitive data by poisoning them with records, that never get selected other than via SELECT *.
-- Inaccurate connection attempts to AcraProxy from processes not matching expected condition (if users running AcraProxy / App itself are on the same VM / machine). Conditions can be process names, name substrings, etc. (**CONFIRM AFTER RELEASE**)
-- Attempts to connect to AcraProxy without Zone ID when Zone Keys are enabled (**CONFIRM AFTER RELEASE**)
+- Inaccurate connection attempts to AcraProxy from processes not matching expected condition (if users running AcraProxy / App itself are on the same VM / machine). Conditions can be process names, name substrings, etc. 
+- Attempts to connect to AcraProxy without Zone ID when Zone Keys are enabled (**CONFIRM AFTER RELEASE**).
 
 Many more are planned in future releases. 
 
 Once the trigger is triggered, an automatic reaction can be executed:
-- notify 3rd party monitoring / alarm system
-- stop data decryption
+- notify 3rd party monitoring / alarm system.
+- stop data decryption.
 
 ### G3: Add encryption context
 
 By differentiating sensitive data via zones (**ADD LINK**), Acra users can build additional layer of security: 
-- Zone keys are used to encrypt AcraStruct's RK section, so that only by knowing correct zone AcraServer is able to pick the right key and decrypt the data: limits the leak scope for every private key even if AcraServer is partially compromised
-- Zone IDs are used as context when encrypting Secure Cell **VERIFY AT RELEASE TIME**, providing additional protection
+- Zone keys are used to encrypt AcraStruct's RK section, so that only by knowing correct zone AcraServer is able to pick the right key and decrypt the data: limits the leak scope for every private key even if AcraServer is partially compromised.
+- Zone IDs are used as context when encrypting Secure Cell **VERIFY AT RELEASE TIME**, providing additional protection.
 
 Zone public keys are supplied to an app via **REPLACE AT RELEASE TIME**. 
