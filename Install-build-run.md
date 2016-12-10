@@ -28,9 +28,9 @@ go get github.com/cossacklabs/acra/cmd/acra_genkeys
 $GOPATH/bin/acra_genkeys -key_name=test_id_server
 ```
 
-`acra_genkeys` will generate keypair into .acrakeys (or any other, given as parameter -output=/path/to/dir). You will later need `test_id_server.pub` from this keypair for AcraProxy.
+`acra_genkeys` will generate keypair into `.acrakeys` (or any other, given as parameter `-output=/path/to/dir`). You will later need `test_id_server.pub` from this keypair for AcraProxy.
 
-Similarly, keys for AcraProxy are generated (and test_id.pub should go to .acrakeys of AcraServer)
+Similarly, keys for AcraProxy are generated (and `test_id.pub` should go to `.acrakeys` of AcraServer).
 
 # Launching AcraServer
 
