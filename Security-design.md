@@ -60,8 +60,8 @@ Once the trigger is triggered, an automatic reaction can be executed:
 
 ### G3: Add encryption context
 
-By differentiating sensitive data via zones (**ADD LINK**), Acra users can build additional layer of security: 
+By differentiating sensitive data via [zones](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow#data-flow-with-zones-writing-data), Acra users can build additional layer of security: 
 - Zone keys are used to encrypt AcraStruct's RK section, so that only by knowing correct zone AcraServer is able to pick the right key and decrypt the data: limits the leak scope for every private key even if AcraServer is partially compromised.
-- Zone IDs are used as context when encrypting Secure Cell **VERIFY AT RELEASE TIME**, providing additional protection.
+- Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
 Zone public keys are supplied to an app via **REPLACE AT RELEASE TIME**. 

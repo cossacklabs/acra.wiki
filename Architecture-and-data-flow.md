@@ -3,7 +3,7 @@
 **Acra components**
 
 - _AcraServer_ - separate daemon, ran in isolated environment (separate container / virtual machine), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
-- _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to generate AcraStructs (**ADD LINK**)
+- _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to generate AcraStructs ([Golang](https://github.com/cossacklabs/acra/tree/master/acrawriter), [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/wrappers/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/wrappers/nodejs))
 - _AcraProxy_ - client-side daemon, running in a separate user / separate container, which pretends to be legitimate database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
 
 ## Data flow: reading data
@@ -20,7 +20,7 @@ Reading data does not require a lot of modifications, just point the database ad
 
 Writing data requires:
 
-- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function **REPLACE THIS WITH LINK TO TUTORIAL UPON RELEASE (temp link: https://github.com/cossacklabs/acra/tree/master/wrappers/python/scripts)**. 
+- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function ([[Django example | Add-Acra-to-djangoproject]], [[RoR example | Add-Acra-To-rubygems]]). 
 - Actually write the data via: 
   - AcraServer if you need single entry point into your database
   - Directly into database if you'd like to decouple writes and (lesser amount of) secrets required for writes from reads, which require storing a local service and sensitive keys. 

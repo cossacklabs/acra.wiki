@@ -87,7 +87,7 @@ After you configure AcraProxy, your application can keep using your database han
 
 To start protecting your data, you need to pick some place in your code to integrate AcraWriter or any self-made [AcraStruct](AcraStruct) encrypter. 
 
-You can use our libraries for [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby) and [GoLang](https://github.com/cossacklabs/acra/tree/master/acrawriter) (libraries, examples), or write your own.
+You can use our libraries for [Golang](https://github.com/cossacklabs/acra/tree/master/acrawriter), [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/wrappers/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/wrappers/nodejs). 
 
 As right now Acra works with PostgreSQL only (subject to expand within next versions), BYTEA binary type should be used for this container. 
 
@@ -102,7 +102,7 @@ You decrypt AcraStructs by sending database requests to AcraProxy and receive re
 ### Writes
 
 When you need to store sensitive data:
-- before doing `INSERT`/`UPDATE` on data, you should use Acra [library]()**UPDATE WITH LINK TO REPO** for your language, encrypting sensitive data into AcraStruct with AcraServer's public key. 
+- before doing `INSERT`/`UPDATE` on data, you should use AcraWriter libraries for your language, encrypting sensitive data into AcraStruct with AcraServer's public key. 
 - then you can proceed on doing `INSERT`/`UPDATE`, either through AcraProxy or directly. 
 
 ### Reads

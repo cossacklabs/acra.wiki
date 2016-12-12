@@ -78,7 +78,7 @@ $GOPATH/bin/acraserver -db_host=127.0.0.1 -v
 $GOPATH/bin/acraserver -db_host=127.0.0.1 -server_id=some_name
 ```
 
-Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup. **CHECK THIS BEFORE RELEASE**
+Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup.
 
 ### Listen on custom port
 
@@ -86,7 +86,7 @@ Used as identifier for Secure Session between AcraProxy and AcraServer, can be u
 $GOPATH/bin/acraserver -db_host=127.0.0.1 -port=3000
 ```
 
-**CHECK THIS BEFORE RELEASE** : WHAT IS DEFAULT ONE?
+AcraServer listen port 9393 as default
 
 ### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 

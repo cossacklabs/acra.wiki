@@ -75,6 +75,14 @@ And save on acraproxy side like
 
 # Write app example
 
+Create user for app
+```
+sudo useradd -m application
+sudo su application
+cd ~/
+export GOPATH=`pwd`
+```
+
 Copy acraserver public key like above
 Write own or adapt our examples to your settings
 ```

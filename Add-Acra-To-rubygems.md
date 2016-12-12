@@ -1,0 +1,65 @@
+# Clone repo
+```
+git clone https://github.com/django/djangoproject.com.git
+```
+
+# Install acrawriter
+```
+gem install acrawriter
+```
+
+# Add AcraServer public key to config/secrets.yml
+```
+development:
+  secret_key_base: 01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
+  acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64
+```
+
+# Use AcraType on fields that you want to encrypt
+Encrypt unresolved_name field in Dependency model
+```
+# app/models/dependency.rb
+require 'acrawriter'
+. . .
+class Dependency < ActiveRecord::Base
+    . . .
+    attribute :unresolved_name, AcraType.new
+    . . .
+```
+
+Encrypt authors, description and summary fields in Version model
+```
+require 'acrawriter'
+. . .
+class Version < ActiveRecord::Base
+    . . .
+    class AuthorType < AcraType
+      def cast_value(value)
+         if value.is_a?(Array)
+            value = value.join(', ')
+            super(value)
+        else
+          super
+        end
+      end
+    end
+ 
+    attribute :authors, AuthorType.new
+    attribute :description, AcraType.new
+    attribute :summary, AcraType.new
+```
+
+# Add acrawriter to Gemfile
+```
+. . .
+gem 'sprockets-rails', '~> 3.1.0'
+gem 'rack-attack'
+gem 'acrawriter'
+
+group :development, :test do
+  gem 'rubocop', require: false
+  gem 'toxiproxy', '~> 0.1.3'
+end
+. . .
+```
+# Done
