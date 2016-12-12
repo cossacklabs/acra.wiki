@@ -50,7 +50,6 @@ Due to deep integration of Acra into application data flow, Acra can detect susp
 Right now, we've implemented first few sample triggers to outline the metholodogy: 
 - Attempts to extract whole tables with sensitive data by poisoning them with records, that never get selected other than via SELECT *.
 - Inaccurate connection attempts to AcraProxy from processes not matching expected condition (if users running AcraProxy / App itself are on the same VM / machine). Conditions can be process names, name substrings, etc. 
-- Attempts to connect to AcraProxy without Zone ID when Zone Keys are enabled (**CONFIRM AFTER RELEASE**).
 
 Many more are planned in future releases. 
 
@@ -64,4 +63,4 @@ By differentiating sensitive data via [zones](https://github.com/cossacklabs/acr
 - Zone keys are used to encrypt AcraStruct's RK section, so that only by knowing correct zone AcraServer is able to pick the right key and decrypt the data: limits the leak scope for every private key even if AcraServer is partially compromised.
 - Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
-Zone public keys are supplied to an app via **REPLACE AT RELEASE TIME**. 
+ Zone data are supplied to an app via json like {"id": "...", "public_key": "..."} from [[http api | AcraProxy-and-AcraWriter]] or [[console utility | AcraProxy-and-AcraWriter ]].  

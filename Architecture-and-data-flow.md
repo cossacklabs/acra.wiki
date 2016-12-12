@@ -20,7 +20,7 @@ Reading data does not require a lot of modifications, just point the database ad
 
 Writing data requires:
 
-- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function ([[Django example | Add-Acra-to-djangoproject]], [[RoR example | Add-Acra-To-rubygems]]). 
+- Adding custom encryption function `functionname?` wrapping sensitive field either to prepared statement, ORM or straight into database write function ([[Django example | Tutorial-djangoproject]], [[RoR example | Tutorial-rubygems]]). 
 - Actually write the data via: 
   - AcraServer if you need single entry point into your database
   - Directly into database if you'd like to decouple writes and (lesser amount of) secrets required for writes from reads, which require storing a local service and sensitive keys. 
