@@ -81,14 +81,13 @@ By default, AcraProxy tries to find keys in .acrakeys. You can specify other loc
 $GOPATH/bin/acraproxy -client_id=client_name -acra_host=127.0.0.1 -disable_user_check
 ```
 
-
 # AcraWriter
 
 After you configure AcraProxy, your application can keep using your database handling code as it was before - everything will be handled by Acra now. 
 
 To start protecting your data, you need to pick some place in your code to integrate AcraWriter or any self-made [AcraStruct](AcraStruct) encrypter. 
 
-You can use our libraries for [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby) and [GoLang](https://github.com/cossacklabs/acra/tree/master/acrawriter) (**CHECK BEFORE RELEASE ADD LINKS TO REPO FOLDERS AND WIKI PAGE**) (libraries, examples), or write your own (it's rather simple, use Themis Server to validate your AcraStruct!) (**ADD ACRASTRUCT VALIDATION ON THEMIS SERVER, PROVIDE LINK HERE**). 
+You can use our libraries for [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby) and [GoLang](https://github.com/cossacklabs/acra/tree/master/acrawriter) (libraries, examples), or write your own.
 
 As right now Acra works with PostgreSQL only (subject to expand within next versions), BYTEA binary type should be used for this container. 
 
