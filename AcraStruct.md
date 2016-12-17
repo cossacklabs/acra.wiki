@@ -19,7 +19,7 @@
 - Connect them together as prescribed in original formula
 - You're done! 
 
-> Note: BEGIN_TAG is 8 symbols, who of which are outside human-readable part of ascii table, to minimize collisions with other data user might possibly store in database. 
+> Note: BEGIN_TAG is 8 symbols, some which are outside human-readable part of ascii table, to minimize collisions with other data user might possibly store in database. 
 
 ## Zone IDs
 
