@@ -12,6 +12,21 @@ cd themis
 make
 sudo make install
 ```
+Build keygenerator
+```
+go get github.com/cossacklabs/acra/cmd/acra_genkeys
+```
+Generate keys for acraserver and acraproxy
+```
+$GOPATH/bin/acra_genkeys -client_id=someid
+```
+Generator will generate and place 4 keys to .acrakeys directory (you can change this with `-output` argument)
+```
+.acrakeys/someid
+.acrakeys/someid.pub
+.acrakeys/someid_server
+.acrakeys/someid_server.pub
+``` 
 # Run acraproxy
 Create user for acraserver
 ```
@@ -24,23 +39,12 @@ Build acraproxy
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
-Build keygenerator
-```
-go get github.com/cossacklabs/acra/cmd/acra_genkeys
-```
-Generate key for acraproxy
-```
-bin/acra_genkeys -key_name=testkey
-```
+Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
+
 Run acraproxy
 ```
-bin/acraproxy -acra_host=127.0.0.1 -client_id=testkey -v
+bin/acraproxy -acra_host=127.0.0.1 -client_id=someid -v
 ```
-Copy acraproxy public key to client
-```base64 .acrakeys/testkey.pub```
-
-And save on acraserver side like
-```echo "f5LaP+eT6UsnGOL50IJK+ojzHa0e6ezM5xhzXkC04wQ=" | base64 -d > .acrakeys/testkey.pub```
 
 # Run acraserver
 Create user for acraserver
@@ -55,23 +59,17 @@ Build acraserver
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
-Build keygenerator
-```
-go get github.com/cossacklabs/acra/cmd/acra_genkeys
-```
-Generate key for acraserver
-```
-bin/acra_genkeys -key_name=testkey_server
-```
+Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserver
+
 Run acraserver
 ```
 bin/acraserver -db_host=127.0.0.1 -db_port=5432 -v
 ```
-Export acraserver public key to client
-```base64 .acrakeys/testkey_server.pub```
-
-And save on acraproxy side like
-```echo "f5LaP+eT6UsnGOL50IJK+ojzHa0e6ezM5xhzXkC04wQ=" | base64 -d > .acrakeys/testkey_server.pub```
+Turn off ssl in postgresql
+```
+# postgresql.conf
+ssl = false
+```
 
 # Write app example
 
@@ -83,7 +81,7 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-Copy acraserver public key like above
+Copy acraserver public key for app
 Write own or adapt our examples to your settings
 ```
 go get github.com/cossacklabs/acra/examples...

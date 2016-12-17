@@ -31,7 +31,7 @@ go get github.com/cossacklabs/acra/cmd/acraproxy
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
-$GOPATH/bin/acra_genkeys -key_name=client_name
+$GOPATH/bin/acra_genkeys -client_id=client_name -acraproxy
 ```
 
 Key name should be longer than 5 symbols. It is also used as identifier for [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection between AcraProxy and AcraServer. 

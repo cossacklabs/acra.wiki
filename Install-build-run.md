@@ -25,16 +25,18 @@ Let's say our AcraProxy id is `test_id`:
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
-$GOPATH/bin/acra_genkeys -key_name=test_id_server
+$GOPATH/bin/acra_genkeys -client_id=test_id -acraserver
 ```
 
-`acra_genkeys` will generate keypair into `.acrakeys` (or any other, given as parameter `-output=/path/to/dir`). You will later need `test_id_server.pub` from this keypair for AcraProxy.
+`acra_genkeys` will generate 2 keypairs into `.acrakeys` (or any other, given as parameter `-output=/path/to/dir`). You will later need `test_id_server.pub` from this keypair for AcraProxy.
 
 Similarly, keys for AcraProxy are generated (and `test_id.pub` should go to `.acrakeys` of AcraServer).
 
 # Launching AcraServer
 
 > Warning. Syntax is subject to change in nearest version: right now it replicates first production prototype. If you bind anything to this syntax, mind of possible changes in nearest future.
+
+> Warning. AcraServer works only when ssl=false in postgresql.conf
 
 ```
 $GOPATH/bin/acraserver -db_host=127.0.0.1

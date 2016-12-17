@@ -27,14 +27,14 @@ Installing Acra is fairly simple. While in future most of these actions might be
 
 - Have an application, written in either Ruby, Python, PHP, Node.js or GoLang, that runs on Linux from some user. 
 - [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Install-build-run)
+- Generate keypair, which will identify this AcraProxy, using `acra_genkeys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by.
 - Deploy AcraProxy:
   - Add another user on that machine, especially for AcraProxy.
-  - Deploy AcraProxy binaries there. 
-  - Generate keypair, which will identify this AcraProxy, using `acra_genkeys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by.
+  - Deploy AcraProxy binaries there.
+  - Place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to .acrakeys folder
   - Run AcraProxy as a service from this user. 
 - Deploy AcraServer: 
-  - Generate keypair on server, with `<client_id_server>` identifier
-  - Add AcraProxy public key to AcraServer configuration `.acrakeys`  
+  - Place generated keys by `acra_genkeys` `client_id.pub` and `client_id_server` to .acrakeys folder
   - Copy AcraServer public key / Zone key to `.acrakeys` folder of: 
     - AcraProxy's user folder
     - Any user that runs AcraWriter code
