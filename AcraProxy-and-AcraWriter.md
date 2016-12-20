@@ -47,7 +47,14 @@ Generated keypair client_name and client_name.pub will appear in .acrakeys (or a
 ```
 $GOPATH/bin/acraproxy -client_id=client_name -acra_host=acra.server.host
 ```
-
+Also you can run with options from config. You can copy example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`) or generate yourself
+```
+$GOPATH/bin/acraproxy -dumpflags > acraproxy.conf
+```
+and run
+```
+$GOPATH/bin/acraproxy -config=acraproxy.conf
+```
 AcraProxy will start listening on port 9494, and attempt to connect to AcraServer on port 9393. 
 
 **-port**: You can change AcraProxy listening port: 

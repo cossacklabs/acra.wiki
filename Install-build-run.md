@@ -41,6 +41,14 @@ Similarly, keys for AcraProxy are generated (and `test_id.pub` should go to `.ac
 ```
 $GOPATH/bin/acraserver -db_host=127.0.0.1
 ```
+Also you can run with options from config. You can copy example config (`$REPO_DIR/configs/acraserver.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate yourself
+```
+$GOPATH/bin/acraserver -dumpflags > acraserver.conf
+```
+and run
+```
+$GOPATH/bin/acraserver -config=acraserver.conf
+```
 
 ### Quick launch with zones enabled
 
