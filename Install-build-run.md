@@ -30,6 +30,8 @@ $GOPATH/bin/acra_genkeys -client_id=test_id -acraserver
 
 `acra_genkeys` will generate 2 keypairs into `.acrakeys` (or any other, given as parameter `-output=/path/to/dir`). You will later need `test_id_server.pub` from this keypair for AcraProxy.
 
+## Generate AcraProxy keys for AcraServer
+
 Similarly, keys for AcraProxy are generated (and `test_id.pub` should go to `.acrakeys` of AcraServer).
 
 # Launching AcraServer
