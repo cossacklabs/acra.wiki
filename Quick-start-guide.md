@@ -29,7 +29,8 @@ Generator will generate and place 4 keys to .acrakeys directory (you can change 
 .acrakeys/someid_server
 .acrakeys/someid_server.pub
 ``` 
-# Run acraproxy
+Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder and `.acrakeys/someid.pub` + `.acrakeys/someid_server` to AcraServer key folder
+# AcraProxy
 Create user for acraserver
 ```
 sudo useradd -m acraproxy
@@ -38,18 +39,18 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-# Build acraproxy
+## Build acraproxy
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
 Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
 
-# Run acraproxy
+## Run acraproxy
 ```
 bin/acraproxy -acra_host=127.0.0.1 -client_id=someid -v
 ```
 
-# Run acraserver
+# AcraServer
 
 Create user for acraserver
 ```
@@ -59,13 +60,13 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-# Build acraserver
+## Build acraserver
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserver
 
-# Run acraserver
+## Run acraserver
 ```
 bin/acraserver -db_host=127.0.0.1 -db_port=5432 -v
 ```
