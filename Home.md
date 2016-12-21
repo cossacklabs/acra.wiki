@@ -38,14 +38,15 @@ Prerequisites:
   - Deploy AcraProxy binaries to run from that user.
   - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to corresponding .acrakeys folder. 
   - Run AcraProxy as a service from this user. 
+  - Point database functions in your applications to talk to `localhost:9494` (default port) or any other port you've chosen when running.
 - [Deploy AcraServer](https://github.com/cossacklabs/acra/wiki/Install-build-run#launching-acraserver): 
   - Place generated keys by `acra_genkeys` `client_id.pub` and `client_id_server` to .acrakeys folder
   - Copy AcraServer public key / Zone key to `.acrakeys` folder of: 
     - AcraProxy's user folder
-    - Any user that runs AcraWriter code
+    - Any user that runs AcraWriter code.
 - Integrate AcraWriter: 
   - Make `cliend_id_server.pub` accessible to AcraWriter code. 
-  - Integrate AcraWriter by carefully looking at [examples](https://github.com/cossacklabs/acra/tree/master/examples).
+  - Integrate AcraWriter by carefully looking at [examples](https://github.com/cossacklabs/acra/tree/master/examples) and using either AcraProxy (if available on this machine) or direct database connection.
 - Testing everything: 
   1. Connect AcraProxy to AcraServer, send regular request to your database through AcraProxy. _Result_: If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back'n'forth, which means that network and keys are fine.
   2. Upon integrating AcraWriter into your code, try to generate a AcraStruct from some payload. _Result_: if you succeed in running AcraWriter code, Themis library is installed properly and some keys are located in expected place. 
