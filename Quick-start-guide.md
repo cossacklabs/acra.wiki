@@ -12,7 +12,9 @@ cd themis
 make
 sudo make install
 ```
-Build keygenerator
+
+# Build keygenerator and generate keys
+
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
 ```
@@ -35,18 +37,20 @@ sudo su acraproxy
 cd ~/
 export GOPATH=`pwd`
 ```
-Build acraproxy
+
+# Build acraproxy
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
 Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
 
-Run acraproxy
+# Run acraproxy
 ```
 bin/acraproxy -acra_host=127.0.0.1 -client_id=someid -v
 ```
 
 # Run acraserver
+
 Create user for acraserver
 ```
 sudo useradd -m acraserver
@@ -55,13 +59,13 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-Build acraserver
+# Build acraserver
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserver
 
-Run acraserver
+# Run acraserver
 ```
 bin/acraserver -db_host=127.0.0.1 -db_port=5432 -v
 ```
