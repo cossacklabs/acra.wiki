@@ -36,7 +36,7 @@ Prerequisites:
 - Deploy [AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter):
   - Add another system user on the machine that runs your application, for AcraProxy.
   - Deploy AcraProxy binaries to run from that user.
-  - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to .acrakeys folder of that user. 
+  - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to corresponding .acrakeys folder. 
   - Run AcraProxy as a service from this user. 
 - [Deploy AcraServer](https://github.com/cossacklabs/acra/wiki/Install-build-run#launching-acraserver): 
   - Place generated keys by `acra_genkeys` `client_id.pub` and `client_id_server` to .acrakeys folder
