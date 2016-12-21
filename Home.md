@@ -25,19 +25,30 @@ Security design goals are rather simple (guarantees are explored further in Secu
 
 Installing Acra is fairly simple. While in future most of these actions might be covered by package installer, early adopters will need to explore this by hand, like our fathers did when conquered new continents. 
 
-- Have an application, written in either Ruby, Python, PHP, Node.js or GoLang, that runs on Linux from some user. 
+Prerequisites: 
+- You have an application, written in either Ruby, Python, PHP, Node.js or GoLang, that runs on Linux machine. 
+- It talks to PostgreSQL database via some language-specific framework.
+- You have Themis installed, and language wrapper for your language works. 
+
+Quick start ([read command reference for quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)]:
 - [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Install-build-run)
 - Generate keypair, which will identify this AcraProxy, using `acra_genkeys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by.
 - Deploy AcraProxy:
-  - Add another user on that machine, especially for AcraProxy.
-  - Deploy AcraProxy binaries there.
-  - Place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to .acrakeys folder
+  - Add another user on machine that runs your application, for AcraProxy.
+  - Deploy AcraProxy binaries to run from that user.
+  - Place generated keys by `acra_genkeys` `client_id` and `cliend_id_server.pub` to .acrakeys folder of that user.
   - Run AcraProxy as a service from this user. 
 - Deploy AcraServer: 
   - Place generated keys by `acra_genkeys` `client_id.pub` and `client_id_server` to .acrakeys folder
   - Copy AcraServer public key / Zone key to `.acrakeys` folder of: 
     - AcraProxy's user folder
     - Any user that runs AcraWriter code
+- Integrate AcraWriter: 
+  - 
+- Testing everything: 
+  1. Connect AcraProxy to AcraServer, send regular request to your database through AcraProxy. _Result_: If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back'n'forth, which means that network and keys are fine.
+  2. Upon integrating AcraWriter into your code, try to generate a AcraStruct from some payload. _Result_: if you succeed in running AcraWriter code, Themis library is installed properly and some keys are located in expected place. 
+  3. Write a row with AcraStruct into database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: if in response you see decrypted payload, the scheme works properly.
 - Read these docs well
 - Use it!
 
