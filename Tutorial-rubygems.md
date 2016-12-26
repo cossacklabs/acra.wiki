@@ -1,6 +1,6 @@
 # Clone repo
 ```
-git clone https://github.com/django/djangoproject.com.git
+git clone https://github.com/cossacklabs/rubygems.org.git
 ```
 
 # Install acrawriter
