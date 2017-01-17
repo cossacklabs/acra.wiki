@@ -91,7 +91,7 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-Copy acraserver public key for app
+Copy acraserver public key with suffix `_decrypt`for app.
 Write own or adapt our examples to your settings
 ```
 go get github.com/cossacklabs/acra/examples...
