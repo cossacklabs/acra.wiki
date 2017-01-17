@@ -4,7 +4,8 @@ sudo apt-get install git golang libssl-dev
 ```
 
 # Install themis
-- Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) cryptographic library: 
+- Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) 
+cryptographic library: 
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -20,16 +21,20 @@ go get github.com/cossacklabs/acra/cmd/acra_genkeys
 ```
 Generate keys for acraserver and acraproxy
 ```
-$GOPATH/bin/acra_genkeys -client_id=someid
+$GOPATH/bin/acra_genkeys --client_id=someid
 ```
-Generator will generate and place 4 keys to .acrakeys directory (you can change this with `-output` argument)
+Generator will generate and place 4 keys to .acrakeys directory (you can change 
+this with `--output` argument)
 ```
 .acrakeys/someid
 .acrakeys/someid.pub
 .acrakeys/someid_server
 .acrakeys/someid_server.pub
+.acrakeys/someid_decrypt
+.acrakeys/someid_decrypt.pub
 ``` 
-Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder and `.acrakeys/someid.pub` + `.acrakeys/someid_server` to AcraServer key folder
+Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder 
+and `.acrakeys/someid.pub` + `.acrakeys/someid_server` to AcraServer key folder
 # AcraProxy
 Create user for acraserver
 ```
@@ -47,7 +52,7 @@ Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
 
 ## Run acraproxy
 ```
-bin/acraproxy -acra_host=127.0.0.1 -client_id=someid -v
+bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
 # AcraServer
@@ -68,7 +73,7 @@ Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserve
 
 ## Run acraserver
 ```
-bin/acraserver -db_host=127.0.0.1 -db_port=5432 -v
+bin/acraserver --db_host=127.0.0.1 --db_port=5432 -v
 ```
 Turn off ssl in postgresql
 ```
