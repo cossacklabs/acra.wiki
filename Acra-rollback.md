@@ -1,0 +1,55 @@
+# Acra rollback
+Acra rollback - a utility to decrypt data that was encrypted with
+acrawriter. It's possible only when you have the private keys from the public key used
+
+## How it works
+To decrypt the utility will make a request to your database using query from 
+parameter `--select`, which must return a single column (two with `--zonemode` 
+param. first column should be zone id, second - encrypted data), which stores 
+the encrypted data. After decrypting data utility can do next actions:
+
+* execute your's `insert` query with replacing placeholder `$1` on decrypted data
+* the same as above but without executing and dumping queries to file
+
+
+By default data will be placed in [hex](https://www.postgresql.org/docs/9.0/static/datatype-binary.html#AEN5110) format 
+like `E'\\xDECRYPTED DATA'`
+But you can change format with `--escape` flag.
+
+*Note: utility can decrypt only data that fill column fully. Injected encrypted data doesn't support now*
+
+Utility has next cli interface:
+```
+--client_id string
+    Client id should be name of file with private key
+--connection_string string
+    Connection string for db
+--escape
+    Escape bytea format
+--execute
+    Execute inserts
+--insert string
+    Query for insert decrypted data with placeholders (pg: $1)
+--keys_dir string
+    Folder from which will be loaded keys (default ".acrakeys")
+--output_file string
+    File for store inserts queries (default "decrypted.sql")
+--select string
+    Query to fetch data for decryption
+--zonemode
+    Turn on zon emode
+```
+
+* `--client_id` id of client, that was used for encryption. Example: `--client_id=someid`
+* `--connection_string` connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD> sslmode=disable`.
+* `--escape` change decrypted data output format from `hex` to `escape`
+* `--execute` with this flag all `insert` queries will be executed
+* `--insert` insert sql query for executing or writing to the file with replacing placeholder (`$1`) on decrypted data. Example: `insert into decrypted_data_table (data) values ($1);`
+* `--keys_dir` path to folder where utility will search on private keys for decryption (using <client_id> or <zone_id>)
+* `--output_file` filename or path to file which will be used for dump insert queries 
+* `--select` query that will be used for fetching data for decryption. Query should return two column (zone id, encrypted data) with `--zonemode` flag and one column with encrypted data without this parameter (default).  
+
+Example without `--zonemode`: `select encrypted_data from some_table;`
+
+Example with `--zonemode`: `select zone_id, encrypted_data from some_table;`
+* `--zonemode` tells utility fetch two columns and use first for decrypting with zone
