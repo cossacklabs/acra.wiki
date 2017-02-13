@@ -23,7 +23,7 @@ Utility has next cli interface:
 --client_id string
     Client id should be name of file with private key
 --connection_string string
-    Connection string for db
+    Connection string for db (sslmode=disable parameter will be automatically added)
 --escape
     Escape bytea format
 --execute
@@ -41,7 +41,7 @@ Utility has next cli interface:
 ```
 
 * `--client_id` id of client, that was used for encryption. Example: `--client_id=someid`
-* `--connection_string` connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD> sslmode=disable`.
+* `--connection_string` connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD>`.
 * `--escape` change decrypted data output format from `hex` to `escape`
 * `--execute` with this flag all `insert` queries will be executed
 * `--insert` insert sql query for executing or writing to the file with replacing placeholder (`$1`) on decrypted data. Example: `insert into decrypted_data_table (data) values ($1);`
