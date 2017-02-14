@@ -92,3 +92,6 @@ Example without `--zonemode`: `select encrypted_data from some_table;`
 Example with `--zonemode`: `select zone_id, encrypted_data from some_table;`
 * `--zonemode` tells utility fetch two columns and use first for decrypting with zone
 
+## Poison records
+
+As for now, `acra_rollback` ignores poison records. Security-wise, the consideration is that if you can run CLI commands on server, which holds all private keys to the kingdom, you can compromise the system anyway. 
