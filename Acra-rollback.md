@@ -1,22 +1,24 @@
-# Acra rollback
-Acra rollback - a utility to decrypt data that was encrypted with
-acrawriter. It's possible only when you have the private keys from the public key used
+# Rollback 
+
+Encrypting your sensitive data feels so one-way - but what do you do if you change your mind, need to change key layout (from zoneless to zones for example, or vice-versa), re-generate all keys? 
+
+The answer is rollback. You could easily do one yourself by crafting special requests within your app, accumulating result and then converting it into database inserts again, but we've made a simple utility to help you generate clean SQL dump out of protected one. 
+
+For the sake of security, it is desirable to perform such procedures only on AcraServer. 
 
 ## How it works
-To decrypt the utility will make a request to your database using query from 
-parameter `--select`, which must return a single column (two with `--zonemode` 
-param. first column should be zone id, second - encrypted data), which stores 
+
+To decrypt the protected data, the utility will make a request to your database using query from parameter `--select`, which must return a single column (two with `--zonemode` param. first column should be zone id, second - encrypted data), which stores 
 the encrypted data. After decrypting data utility can do next actions:
 
 * execute your's `insert` query with replacing placeholder `$1` on decrypted data
 * the same as above but without executing and dumping queries to file
 
-
 By default data will be placed in [hex](https://www.postgresql.org/docs/9.0/static/datatype-binary.html#AEN5110) format 
 like `E'\\xDECRYPTED DATA'`
 But you can change format with `--escape` flag.
 
-*Note: utility can decrypt only data that fill column fully. Injected encrypted data doesn't support now*
+**Note:** right now, rollback supports only [WholeCell](StorageModels) mode. [InjectedCell](StorageModels) support coming at some point, when he have a spare minute
 
 Utility has next cli interface:
 ```
