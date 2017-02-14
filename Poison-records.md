@@ -28,4 +28,6 @@ IiIiIiIiIiJVRUMyAAAALQ82fbECADRBA5i8JVvnrhnoazCXTtw2pce45Yo5su+HNDEOD5EgJwQmVAAA
 It's base64 encoded poison record that you should decode and insert into your data in db as binary data
 ## Some notes
 `acra_genpoisonrecord` has additional parameter `--data_length` that change size of generated random data in poison record. You should use this option to adapt data inside poison records to your data. Poison records should look like another data in your db. And if you store data 1k-2k then you should use this option:
-`$GOPATH/bin/acra_genpoisonrecord --data_length=100500`
+```
+$GOPATH/bin/acra_genpoisonrecord --data_length=100500
+```
