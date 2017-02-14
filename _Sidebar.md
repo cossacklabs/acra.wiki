@@ -9,7 +9,7 @@
 - [Achitecture and data flow](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow)
 - [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
-- [Poison-records](https://github.com/cossacklabs/acra/wiki/Zones)
+- [Poison records](https://github.com/cossacklabs/acra/wiki/Poison-records)
 
 **Using Acra**
 
