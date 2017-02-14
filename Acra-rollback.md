@@ -20,7 +20,7 @@ Running:
 $GOPATH/bin/acra_rollback
 ```
 
-**NOTE**: For `acra_rollback` to work, key folder has to have proper permissions (originally checked by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
+**NOTE**: For `acra_rollback` to work, key folder has to have proper permissions (as set originally by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
 * folder 700
 * private keys 600
 
