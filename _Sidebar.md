@@ -2,6 +2,7 @@
 - [Quick Start Guide](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
 - [Installing, building and running: detailed guide](https://github.com/cossacklabs/acra/wiki/Install-build-run)
 - [Achitecture and data flow](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow)
+- [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
 - [Client side: AcraProxy and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
