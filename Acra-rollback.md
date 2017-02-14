@@ -20,6 +20,10 @@ Running:
 $GOPATH/bin/acra_rollback
 ```
 
+**NOTE**: For `acra_rollback` to work, key folder has to have proper permissions (originally checked by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
+* folder 700
+* private keys 600
+
 ## How it works
 
 To decrypt the protected data, the utility will make a request to your database using query from parameter `--select`, which must return:
