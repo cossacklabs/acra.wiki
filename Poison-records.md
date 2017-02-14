@@ -31,3 +31,5 @@ It's base64 encoded poison record that you should decode and insert into your da
 ```
 $GOPATH/bin/acra_genpoisonrecord --data_length=100500
 ```
+
+`acra_genpoisonrecord` use a special key pair in key storage folder which uses Acraserver. This keys generated after any first query that passed through Acraserver. So if you never used Acraserver and will use `acra_genpoisonrecord`, this keys will be generated too. After that you should place this keys into Acraserver key storage folder or Acra couldn't detect poison records generated with this keys.
