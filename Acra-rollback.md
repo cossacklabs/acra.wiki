@@ -67,9 +67,24 @@ Here's `acra_rollback` CLI syntax:
 * `--output_file` filename or path to file which will be used for dump insert queries 
 * `--select` query that will be used for fetching data for decryption. Query should return two column (zone id, encrypted data) with `--zonemode` flag and one column with encrypted data without this parameter (default).  
 
+Quote escaping for command line would turn typical request into either:
+
+__(single-quote syntax with $ escaping)__
+
+```
+./acra_rollback --client_id=client --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
+```
+
+__(double-quote syntax)__
+
+```
+./acra_rollback --client_id=client --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
+```
+
 ## Sample queries
 
 Example without `--zonemode`: `select encrypted_data from some_table;`
 
 Example with `--zonemode`: `select zone_id, encrypted_data from some_table;`
 * `--zonemode` tells utility fetch two columns and use first for decrypting with zone
+
