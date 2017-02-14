@@ -6,21 +6,37 @@ The answer is rollback. You could easily do one yourself by crafting special req
 
 For the sake of security, it is desirable to perform such procedures only on AcraServer. 
 
+## Building rollback utility
+
+Installing:
+
+```
+go get github.com/cossacklabs/acra/cmd/acra_rollback
+```
+
+Running: 
+
+```
+$GOPATH/bin/acra_rollback
+```
+
 ## How it works
 
-To decrypt the protected data, the utility will make a request to your database using query from parameter `--select`, which must return a single column (two with `--zonemode` param. first column should be zone id, second - encrypted data), which stores 
-the encrypted data. After decrypting data utility can do next actions:
+To decrypt the protected data, the utility will make a request to your database using query from parameter `--select`, which must return:
+- a single column which stores the encrypted data in simple mode.
+- two columns with `--zonemode` param if zones are used. First column should be zone_id, second - encrypted data payload. 
 
-* execute your's `insert` query with replacing placeholder `$1` on decrypted data
-* the same as above but without executing and dumping queries to file
+After decrypting data utility can do next actions:
 
-By default data will be placed in [hex](https://www.postgresql.org/docs/9.0/static/datatype-binary.html#AEN5110) format 
-like `E'\\xDECRYPTED DATA'`
-But you can change format with `--escape` flag.
+* Simply generate the SQL dump with `insert` queries for you to evaluate and execute later at your own considerations
+* Execute the queries from `insert` CLI parameter with replacing placeholder `$1` on decrypted data
+
+By default, data will be placed in [hex](https://www.postgresql.org/docs/9.0/static/datatype-binary.html#AEN5110) format like `E'\\xDECRYPTED DATA'`. You can change the format to escape with `--escape` flag.
 
 **Note:** right now, rollback supports only [WholeCell](StorageModels) mode. [InjectedCell](StorageModels) support coming at some point, when he have a spare minute
 
-Utility has next cli interface:
+Here's `acra_rollback` CLI syntax:
+
 ```
 --client_id string
     Client id should be name of file with private key
@@ -39,7 +55,7 @@ Utility has next cli interface:
 --select string
     Query to fetch data for decryption
 --zonemode
-    Turn on zon emode
+    Turn on zone mode
 ```
 
 * `--client_id` id of client, that was used for encryption. Example: `--client_id=someid`
@@ -50,6 +66,8 @@ Utility has next cli interface:
 * `--keys_dir` path to folder where utility will search on private keys for decryption (using <client_id> or <zone_id>)
 * `--output_file` filename or path to file which will be used for dump insert queries 
 * `--select` query that will be used for fetching data for decryption. Query should return two column (zone id, encrypted data) with `--zonemode` flag and one column with encrypted data without this parameter (default).  
+
+## Sample queries
 
 Example without `--zonemode`: `select encrypted_data from some_table;`
 
