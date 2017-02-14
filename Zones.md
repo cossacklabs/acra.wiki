@@ -1,3 +1,16 @@
 # Zones
 
 Zones are the way to cryptographically compartment records in already-encrypted environment. Zones rely on different private keys on server side. 
+
+The idea is very simple (yet quite specific to some use-cases): when we keep sensitive data, it's frequently related to users / companies / some binding entities. These entities could be described by some real-world identifiers, or (preferably) random identifiers, which have no computable relationship with protected data.
+
+Acra uses this identifier to also identify, which key Acra should use to decrypt corresponding AcraStruct. 
+
+## How zones work
+
+When analyzing database output stream, Acra server searches for certain strings called Zone IDs. They let Acra know that within this record, it should use private key corresponding to Zone ID, to actually decrypt AcraStructs. It will work only if user explicitly formats output for Zone ID to preceed the AcraStruct.
+
+## More information
+
+[Tuning Acra](Tuning-Acra): Zones affect certain tuning strategies for increased performance / security. 
+[Using zones on client](AcraProxy-and-AcraWriter#client-side-with-zones): Practical HowTo
