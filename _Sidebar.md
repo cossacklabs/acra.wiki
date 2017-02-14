@@ -16,3 +16,4 @@
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
+- [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
