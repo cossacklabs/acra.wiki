@@ -9,6 +9,7 @@
 - [Achitecture and data flow](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow)
 - [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
+- [Poison-records](https://github.com/cossacklabs/acra/wiki/Zones)
 
 **Using Acra**
 
@@ -17,5 +18,5 @@
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
 - [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
-- [Integration example: Djangoproject](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject)
+- [Integration example: DjangoProject](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject)
 - [Integration example: RubyGems](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems)
