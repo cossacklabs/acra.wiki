@@ -33,9 +33,17 @@ this with `--output` argument)
 .acrakeys/someid_decrypt
 .acrakeys/someid_decrypt.pub
 ``` 
+
 Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
 `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_decrypt` to AcraServer key folder;
 `.acrakeys/someid_decrypt.pub` to any folder where you AcraWriter's function can access it
+
+**NOTE**: For `acra` to work properly, key folder has to have proper permissions as set by `acra_genkeys`:
+* folder 700
+* private keys 600
+
+
+
 # AcraProxy
 Create user for acraserver
 ```
