@@ -111,7 +111,7 @@ You decrypt AcraStructs by sending database requests to AcraProxy and receive re
 When you need to store sensitive data:
 - before doing `INSERT`/`UPDATE` on data, you should use AcraWriter libraries 
 for your language, encrypting sensitive data into AcraStruct with AcraServer's 
-public key with suffix `_decrypt` (`some_client_id_decrypt.pub`) that is different from keypair used by 
+public key with suffix `_storage` (`some_client_id_storage.pub`) that is different from keypair used by 
 AcraProxy for communicating with AcraServer. 
 - then you can proceed on doing `INSERT`/`UPDATE`, either through AcraProxy or directly. 
 
