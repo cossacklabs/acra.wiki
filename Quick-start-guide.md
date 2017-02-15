@@ -12,9 +12,12 @@ Especially, take a look at [Architecture](Architecture-and-data-flow) once again
 For each of the components, you will need the same set of dependencies.
 
 ## Install dependencies
+
 ```
-sudo apt-get install git golang libssl-dev
+sudo apt-get install git golang libssl-dev make build-essential
 ```
+
+and set up your `$GOPATH` to somewhere where you will store the code.
 
 ## Install [Themis](https://www.github.com/cossacklabs/themis) 
 
