@@ -6,7 +6,7 @@ There are three types of keys involved in Acra:
   * One main AcraServer key ([default zone mode](https://github.com/cossacklabs/acra/wiki/Zones))
   * A set of zone keys ([multiple zones mode](https://github.com/cossacklabs/acra/wiki/Zones))
 
-## Generating AcraServer / AcraProxy transport keys
+## Generating all Acra keys in one command!
 
 Generate keys for AcraServer and AcraProxy:
 
@@ -28,11 +28,11 @@ this with `--output` argument):
 .acrakeys/someid_storage.pub
 ``` 
 
-Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
-`.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;
-`.acrakeys/someid_storage.pub` to any folder where you AcraWriter's function can access it
+**AcraProxy**: Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
+**AcraServer**: Put `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;
+**AcraWriter**: Put `.acrakeys/someid_storage.pub` to any folder where you AcraWriter's function can access it
 
-**NOTE**: For `acra` to work properly, key folder has to have proper permissions as set by `acra_genkeys`:
+**NOTE**: For `acra` to work properly, key folders has to have proper permissions as set by `acra_genkeys`:
 * folder 700
 * private keys 600
 
