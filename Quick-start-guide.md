@@ -63,30 +63,6 @@ Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder;
 * private keys 600
 
 
-# AcraProxy
-
-Create user for AcraProxy
-```
-sudo useradd -m acraproxy
-sudo su acraproxy
-cd ~/
-export GOPATH=`pwd`
-```
-
-## Build AcraProxy
-```
-go get github.com/cossacklabs/acra/cmd/acraproxy
-```
-Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
-
-## Running AcraProxy
-```
-bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
-```
-
-AcraProxy is now listening on localhost port **9494**. 
-
-
 # AcraServer
 
 On a separate machine, create user for AcraServer:
@@ -170,7 +146,32 @@ default during install.
 * [Launching AcraServer in zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
 * [Controlling AcraServer behavior with poison records](https://github.com/cossacklabs/acra/wiki/Poison-records#controlling-acraserver-behavior-with-poison-records)
 
-# Write app example
+# AcraProxy
+
+Create user for AcraProxy
+```
+sudo useradd -m acraproxy
+sudo su acraproxy
+cd ~/
+export GOPATH=`pwd`
+```
+
+## Build AcraProxy
+```
+go get github.com/cossacklabs/acra/cmd/acraproxy
+```
+Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
+
+## Running AcraProxy
+```
+bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
+```
+
+AcraProxy is now listening on localhost port **9494**. 
+
+# Write an app with AcraWriter
+
+Read a bit about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter). 
 
 Create user for app
 ```
@@ -181,7 +182,7 @@ export GOPATH=`pwd`
 ```
 
 Copy AcraServer public key with suffix `_storage`for app.
-Write own or adapt our examples to your settings
+Write own or adapt our examples to your settings.
 
 ```
 go get github.com/cossacklabs/acra/examples...
