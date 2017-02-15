@@ -47,6 +47,7 @@ this with `--output` argument):
 ## Generating / rotating only some of the keys
 
 ... is done via CLI parameters to `acra_genkeys`: 
-`acraserver` - generate AcraServer transport keypair
-`acraproxy` - generate AcraProxy transport keypair
-`storage` - generate data storage keypair to be split between AcraServer and AcraWriter.
+
+* `acraserver` - generate AcraServer transport keypair
+* `acraproxy` - generate AcraProxy transport keypair
+* `storage` - generate data storage keypair to be split between AcraServer and AcraWriter.
