@@ -1,8 +1,8 @@
 # Keys in Acra
 
 There are two types of keys involved in Acra: 
-* Secure Session keys to protect transport between AcraServer and AcraProxy
-* Keys, which AcraWriter uses to encrypt the data, later to be decrypted by AcraServer, which can either be: 
+* Transport (Secure Session) keys to protect transport between AcraServer and AcraProxy
+* Storage keys, which AcraWriter uses to encrypt the data, later to be decrypted by AcraServer, which can either be: 
   * One main AcraServer key ([default zone mode](https://github.com/cossacklabs/acra/wiki/Zones))
   * A set of zone keys ([multiple zones mode](https://github.com/cossacklabs/acra/wiki/Zones))
 
@@ -44,3 +44,9 @@ this with `--output` argument):
 * folder 700
 * private keys 600
 
+## Generating / rotating only some of the keys
+
+... is done via CLI parameters to `acra_genkeys`: 
+`acraserver` - generate AcraServer transport keypair
+`acraproxy` - generate AcraProxy transport keypair
+`storage` - generate data storage keypair to be split between AcraServer and AcraWriter.
