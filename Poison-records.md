@@ -38,6 +38,26 @@ It's base64 encoded poison record that you should decode and insert into your da
 * folder 700
 * private keys 600
 
+## Controlling AcraServer behavior with Poison records
+
+Shut down if poison record is detected:
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonshutdown
+```
+
+Run a script if poison record is matched in input stream:
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file
+```
+
+Shut down and run a script: 
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
+```
+
 ## Some notes
 
 `acra_genpoisonrecord` has additional parameter `--data_length` that will change the size of generated random data in poison record. You should use this option to adapt data inside poison records to your typical data. Ideally, poison records should look like any other record in your database. And if you store data 1k-2k then you should use this option:
