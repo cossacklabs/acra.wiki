@@ -2,7 +2,6 @@
 
 - [Home / What is Acra](https://github.com/cossacklabs/acra/wiki)
 - [Quick Start Guide](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
-- [Installing, building and running: detailed guide](https://github.com/cossacklabs/acra/wiki/Install-build-run)
 
 **General theory**
 
