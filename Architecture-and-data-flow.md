@@ -1,4 +1,4 @@
-![](Images/acra.svg)
+![](Images/acra-arch-2.png)
 
 **Acra components**
 
