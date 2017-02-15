@@ -14,6 +14,14 @@ When analyzing database output stream, Acra server searches for certain strings 
 
 If you extend zone concept to all Acra's behavior, you'll see that zoneless mode is just using one default zone, which doesn't require zone_id. In future, both documentation and behavior will be aligned to this idea.
 
+## Running AcraServer in zone mode
+
+For AcraServer to be actually able to decrypt something, your AcraStructs-generating code must be written with [Zones in mind](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#client-side-with-zones).
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --zonemode
+```
+
 ## More information
 
 [Tuning Acra](Tuning-Acra): Zones affect certain tuning strategies for increased performance / security. 
