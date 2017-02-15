@@ -10,6 +10,10 @@ Acra uses this identifier to also identify, which key Acra should use to decrypt
 
 When analyzing database output stream, Acra server searches for certain strings called Zone IDs. They let Acra know that within this record, it should use private key corresponding to Zone ID, to actually decrypt AcraStructs. It will work only if user explicitly formats output for Zone ID to preceed the AcraStruct.
 
+## Default zone
+
+If you extend zone concept to all Acra's behavior, you'll see that zoneless mode is just using one default zone, which doesn't require zone_id. In future, both documentation and behavior will be aligned to this idea.
+
 ## More information
 
 [Tuning Acra](Tuning-Acra): Zones affect certain tuning strategies for increased performance / security. 
