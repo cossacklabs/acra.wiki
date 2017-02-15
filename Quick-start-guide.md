@@ -133,32 +133,6 @@ and run
 $GOPATH/bin/acraserver --config=acraserver.conf
 ```
 
-### Quick launch with zones enabled
-
-```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --zonemode
-```
-
-### Poison records handling
-
-Shut down if poison record is enabled:
-
-```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonshutdown
-```
-
-Run a script if poison record is matched in input stream:
-
-```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file
-```
-
-Shut down and run a script: 
-
-```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
-```
-
 ### Logging
 
 ```
@@ -167,12 +141,13 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 
 ### Explicit server_id
 
+Sometimes (when you have multiple Acra setups and want to manage keys properly) you want names keys. 
+
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
 ```
 
-Used as identifier for Secure Session between AcraProxy and AcraServer, 
-can be used to check correctness of AcraProxy setup.
+Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup.
 
 ### Listen on custom port
 
@@ -188,8 +163,13 @@ AcraServer listen port 9393 as default
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
 ```
 
-Before PostgreSQL 9 only escape_bytea mode was present. Now `hex` mode is 
+Before PostgreSQL 9 only `escape_bytea` mode was present. Now `hex` mode is 
 default during install.
+
+### Additional features: 
+
+* [Launching AcraServer in zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
+* [Controlling AcraServer behavior with poison records](https://github.com/cossacklabs/acra/wiki/Poison-records#controlling-acraserver-behavior-with-poison-records)
 
 # Write app example
 
