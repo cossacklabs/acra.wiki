@@ -1,3 +1,7 @@
+# AcraServer
+
+AcraServer is main entity within Acra: it is a server responsible for decrypting all database responses and forwarding them back to clients.
+
 # How AcraServer works
 
 - Upon first AcraProxy connection, AcraServer does not connect to database and 
