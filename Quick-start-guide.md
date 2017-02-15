@@ -34,35 +34,9 @@ sudo make install
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
 ```
 
-Generate keys for AcraServer and AcraProxy:
+Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Keymanagement#generating-acraserver--acraproxy-transport-keys) and distribute them across the infrastructure.
 
-```
-$GOPATH/bin/acra_genkeys --client_id=someid
-```
-
-Run this on AcraServer to make sure that private keys for Acra never were outside of it.
-
-Generator will generate and place 4 keys to .acrakeys directory (you can change 
-this with `--output` argument):
-
-```
-.acrakeys/someid
-.acrakeys/someid.pub
-.acrakeys/someid_server
-.acrakeys/someid_server.pub
-.acrakeys/someid_storage
-.acrakeys/someid_storage.pub
-``` 
-
-Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
-`.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;
-`.acrakeys/someid_storage.pub` to any folder where you AcraWriter's function can access it
-
-**NOTE**: For `acra` to work properly, key folder has to have proper permissions as set by `acra_genkeys`:
-* folder 700
-* private keys 600
-
-## Create environment for AcraServer
+## Set up environment for AcraServer
 
 On a separate machine, create user for AcraServer:
 ```
