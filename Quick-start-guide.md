@@ -1,11 +1,22 @@
-# Install dependencies
+# Getting started
+
+Get acquainted with the documentation to get going. There are some concepts you'd like to understand before proceeding even through this quick start guide.
+
+Especially, take a look at [Architecture](Architecture-and-data-flow) once again.
+
+- AcraServer and it's dependencies should stay on separate server / virtual machine. 
+- AcraProxy can run in container or in separate user on the same machine as main application. 
+
+# Install AcraServer
+
+For each of the components, you will need the same set of dependencies.
+
+## Install dependencies
 ```
 sudo apt-get install git golang libssl-dev
 ```
 
-# Install themis
-- Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) 
-cryptographic library: 
+## Install [Themis](https://www.github.com/cossacklabs/themis) 
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -14,17 +25,23 @@ make
 sudo make install
 ```
 
-# Build keygenerator and generate keys
+## Build keygenerator and generate keys
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
 ```
-Generate keys for acraserver and acraproxy
+
+Generate keys for AcraServer and AcraProxy:
+
 ```
 $GOPATH/bin/acra_genkeys --client_id=someid
 ```
+
+Run this on AcraServer to make sure that private keys for Acra never were outside of it.
+
 Generator will generate and place 4 keys to .acrakeys directory (you can change 
-this with `--output` argument)
+this with `--output` argument):
+
 ```
 .acrakeys/someid
 .acrakeys/someid.pub
@@ -43,9 +60,9 @@ Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder;
 * private keys 600
 
 
-
 # AcraProxy
-Create user for acraserver
+
+Create user for AcraProxy
 ```
 sudo useradd -m acraproxy
 sudo su acraproxy
@@ -53,20 +70,22 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-## Build acraproxy
+## Build AcraProxy
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
 Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
 
-## Run acraproxy
+## Running AcraProxy
 ```
 bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
+AcraProxy is now listening on localhost port **NNNN**. 
+
 # AcraServer
 
-Create user for acraserver
+On a separate machine, create user for AcraServer:
 ```
 sudo useradd -m acraserver
 sudo su acraserver
@@ -74,21 +93,100 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-## Build acraserver
+## Build AcraServer
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserver
 
-## Run acraserver
+## Running AcraServer
 ```
 bin/acraserver --db_host=127.0.0.1 --db_port=5432 -v
 ```
-Turn off ssl in postgresql
+
+Turn off SSL in PostgreSQL
 ```
 # postgresql.conf
 ssl = false
 ```
+
+# Launching AcraServer
+
+> Warning. Syntax is subject to change in nearest version: right now it replicates first production prototype. If you bind anything to this syntax, mind of possible changes in nearest future.
+
+> Warning. AcraServer works only when ssl=false in postgresql.conf
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1
+```
+Also you can run with options from config. You can copy example config 
+(`$REPO_DIR/configs/acraserver.conf` or from GOPATH 
+`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate yourself
+```
+$GOPATH/bin/acraserver --dumpflags > acraserver.conf
+```
+and run
+```
+$GOPATH/bin/acraserver --config=acraserver.conf
+```
+
+### Quick launch with zones enabled
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --zonemode
+```
+
+### Poison records handling
+
+Shut down if poison record is enabled:
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonshutdown
+```
+
+Run a script if poison record is matched in input stream:
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file
+```
+
+Shut down and run a script: 
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
+```
+
+### Logging
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 -v
+```
+
+### Explicit server_id
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
+```
+
+Used as identifier for Secure Session between AcraProxy and AcraServer, 
+can be used to check correctness of AcraProxy setup.
+
+### Listen on custom port
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
+```
+
+AcraServer listen port 9393 as default
+
+### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
+
+```
+$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
+```
+
+Before PostgreSQL 9 only escape_bytea mode was present. Now `hex` mode is 
+default during install.
 
 # Write app example
 
@@ -100,8 +198,9 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-Copy acraserver public key with suffix `_storage`for app.
+Copy AcraServer public key with suffix `_storage`for app.
 Write own or adapt our examples to your settings
+
 ```
 go get github.com/cossacklabs/acra/examples...
 nano src/github.com/cossacklabs/acra/examples/golang/src/example/examples.go
