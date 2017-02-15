@@ -1,3 +1,5 @@
+# How AcraServer works
+
 - Upon first AcraProxy connection, AcraServer does not connect to database and 
 sits in wait mode.
 - When first AcraProxy connection arrives, AcraServer initializes Secure Session. 
@@ -22,3 +24,48 @@ the AcraStruct with decrypted payload, change packet length and return the answe
 depending on parametetrs, AcraServer will either shut down decryption, run alarm 
 script, or do both. 
 - Loop, repeat
+
+# AcraServer command reference
+
+```
+  --commands_port int
+        Port for AcraServer for http api (default 9090)
+  --config string
+        path to config
+  -d    Turn on debug logging
+  --db_host string
+        Host to db
+  --db_port int
+        Port to db (default 5432)
+  --disable_zone_api
+        Disable zone http api
+  -ds
+        Turn on http debug server
+  --dumpconfig
+        dump config
+  --escape_bytea
+        Escape format for Postgresql bytea data
+  --hex_bytea
+        Hex format for Postgresql bytea data (default)
+  --host string
+        Host for AcraServer (default "0.0.0.0")
+  --injectedcell
+        Acrastruct may be injected into any place of data cell
+  --keys_dir string
+        Folder from which will be loaded keys (default ".acrakeys")
+  --poisonscript string
+        Execute script on detecting poison record
+  --poisonshutdown
+        Stop on detecting poison record
+  --port int
+        Port for AcraServer (default 9393)
+  --server_id string
+        Id that will be sent in secure session (default "acra_server")
+  -v    Log to stdout
+  --wholecell
+        Acrastruct will stored in whole data cell (default true)
+  --zonemode
+        Turn on zone mode
+```
+
+All these parameters are available via YAML-file, which you can feed through `--config` CLI argument.
