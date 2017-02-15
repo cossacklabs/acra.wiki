@@ -39,7 +39,7 @@ Prerequisites:
   - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): place generated keys by `acra_genkeys` `client_id`, `client_id_server.pub` and `client_id_storage.pub` to corresponding .acrakeys folder. 
   - Run AcraProxy as a service from this user. 
   - Point database functions in your applications to talk to `localhost:9494` (default port) or any other port you've chosen when running.
-- [Deploy AcraServer](https://github.com/cossacklabs/acra/wiki/Install-build-run#launching-acraserver): 
+- [Deploy AcraServer](https://github.com/cossacklabs/acra/wiki/Install-build-run#launching-acraserver) to a separate machine: 
   - Place generated keys by `acra_genkeys` `client_id.pub`, `client_storage` and `client_id_server` to .acrakeys folder
   - Copy AcraServer public key / Zone key to `.acrakeys` folder of: 
     - AcraProxy's user folder
