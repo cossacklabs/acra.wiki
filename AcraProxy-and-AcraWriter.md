@@ -90,14 +90,15 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --disable_us
 
 # AcraWriter
 
-After you configure AcraProxy, your application can keep using your database handling code as it was before - everything will be handled by Acra now. 
+After you configure AcraProxy, your application can keep using your database handling code as it was before - everything will be handled by Acra now. AcraWriter is no magic: it's actually a library for your code, to be used within your app anywhere you find comfortable. 
+
+Under the hood, it's [Themis](https://www.github.com/cossacklabs/themis) library, generating AcraStructs with keys you've made availble to AcraWriter.
 
 To start protecting your data, you need to pick some place in your code to integrate AcraWriter or any self-made [AcraStruct](AcraStruct) encrypter. 
 
 You can use our libraries for [Golang](https://github.com/cossacklabs/acra/tree/master/acrawriter), [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/wrappers/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/wrappers/nodejs). 
 
 Or you can look on our examples [Golang](https://github.com/cossacklabs/acra/tree/master/examples/golang/src), [Python](https://github.com/cossacklabs/acra/tree/master/examples/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/examples/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/examples/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/examples/nodejs). 
-
 
 As right now Acra works with PostgreSQL only (subject to expand within next versions), BYTEA binary type should be used for this container. 
 
