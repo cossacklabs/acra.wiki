@@ -1,0 +1,847 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="744.09448819"
+   height="1052.3622047"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.5 r10040"
+   sodipodi:docname="acra.svg">
+  <defs
+     id="defs4">
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Mend"
+       style="overflow:visible;">
+      <path
+         id="path3970"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="DotL"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="DotL"
+       style="overflow:visible">
+      <path
+         id="path4022"
+         d="M -2.5,-1.0 C -2.5,1.7600000 -4.7400000,4.0 -7.5,4.0 C -10.260000,4.0 -12.5,1.7600000 -12.5,-1.0 C -12.5,-3.7600000 -10.260000,-6.0 -7.5,-6.0 C -4.7400000,-6.0 -2.5,-3.7600000 -2.5,-1.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt"
+         transform="scale(0.8) translate(7.4, 1)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="DistanceEnd"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="DistanceEnd">
+      <g
+         id="g2301">
+        <path
+           style="fill:none;stroke:#ffffff;stroke-width:1.15;stroke-linecap:square"
+           d="M 0,0 L -2,0"
+           id="path2316" />
+        <path
+           style="fill:#000000;fill-rule:evenodd;stroke:none"
+           d="M 0,0 L -13,4 L -9,0 -13,-4 L 0,0 z "
+           id="path2312" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:square"
+           d="M 0,-4 L 0,40"
+           id="path2314" />
+      </g>
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="DistanceStart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="DistanceStart">
+      <g
+         id="g2300">
+        <path
+           style="fill:none;stroke:#ffffff;stroke-width:1.15;stroke-linecap:square"
+           d="M 0,0 L 2,0"
+           id="path2306" />
+        <path
+           style="fill:#000000;fill-rule:evenodd;stroke:none"
+           d="M 0,0 L 13,4 L 9,0 13,-4 L 0,0 z "
+           id="path2302" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:square"
+           d="M 0,-4 L 0,40"
+           id="path2304" />
+      </g>
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lstart"
+       style="overflow:visible">
+      <path
+         id="path3961"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt"
+         transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lend"
+       style="overflow:visible;">
+      <path
+         id="path3964"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="313.57011"
+     inkscape:cy="469.27547"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1934"
+     inkscape:window-height="923"
+     inkscape:window-x="91"
+     inkscape:window-y="36"
+     inkscape:window-maximized="0"
+     showguides="true"
+     inkscape:guide-bbox="true" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.125;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect2985"
+       width="561.80695"
+       height="234.66454"
+       x="91.559715"
+       y="59.708748" />
+    <rect
+       style="fill:#ffeeaa;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect3755"
+       width="114.6065"
+       height="154.13446"
+       x="121.28448"
+       y="113.33921" />
+    <rect
+       style="fill:#80e5ff;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect3757"
+       width="351.29938"
+       height="152.69255"
+       x="255.34456"
+       y="114.87792" />
+    <rect
+       style="fill:#d5f6ff;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect3939"
+       width="151.00845"
+       height="64.97509"
+       x="272.78516"
+       y="158.37985" />
+    <rect
+       y="159.09413"
+       x="442.78516"
+       height="64.97509"
+       width="151.00845"
+       id="rect3941"
+       style="fill:#d5f6ff;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <rect
+       style="fill:#ffe680;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect3945"
+       width="97.424423"
+       height="27.142857"
+       x="295.12961"
+       y="184.90604" />
+    <rect
+       y="343.69781"
+       x="89.802559"
+       height="173.57127"
+       width="563.56409"
+       id="rect3951"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.125;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <rect
+       y="381.48233"
+       x="120.91526"
+       height="121.48603"
+       width="114.5513"
+       id="rect3953"
+       style="fill:#ffeeaa;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#Arrow1Lstart);marker-end:url(#Arrow1Lend)"
+       d="m 421.3909,270.4594 1.42857,108.21182"
+       id="path3955"
+       inkscape:connector-curvature="0" />
+    <rect
+       y="380.9487"
+       x="256.05887"
+       height="120.89886"
+       width="351.29938"
+       id="rect4587"
+       style="fill:#ffe680;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1.125;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect4595"
+       width="565.03058"
+       height="183.95769"
+       x="89.802559"
+       y="566.06323" />
+    <rect
+       style="fill:#ffeeaa;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect4597"
+       width="114.5513"
+       height="122.48929"
+       x="120.91526"
+       y="603.28119" />
+    <rect
+       style="fill:#ffe680;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect4599"
+       width="351.29938"
+       height="123.137"
+       x="262.11978"
+       y="601.79541" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#Arrow1Lstart);marker-end:url(#Arrow1Lend)"
+       d="m 418.07821,726.53537 1.42857,105.0857"
+       id="path4601"
+       inkscape:connector-curvature="0" />
+    <rect
+       y="806.73407"
+       x="235.46655"
+       height="186.68105"
+       width="417.90009"
+       id="rect4603"
+       style="fill:none;stroke:#000000;stroke-width:1.125;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <rect
+       y="831.46881"
+       x="268.18069"
+       height="122.31779"
+       width="351.29938"
+       id="rect4605"
+       style="fill:#80e5ff;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="329.30975"
+       y="982.0379"
+       id="text4611"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4613"
+         x="329.30975"
+         y="982.0379"
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">Database host / cluster</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4615"
+       y="936.177"
+       x="388.90875"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       xml:space="preserve"><tspan
+         style="font-size:20px"
+         y="936.177"
+         x="388.90875"
+         id="tspan4617"
+         sodipodi:role="line">Database</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="431.23315"
+       y="775.48944"
+       id="text4619"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4621"
+         x="431.23315"
+         y="775.48944"
+         style="font-size:13px">Standard DB</tspan><tspan
+         sodipodi:role="line"
+         x="431.23315"
+         y="792.98944"
+         style="font-size:13px"
+         id="tspan4667">Connection</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1.125;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:6.75, 2.25;stroke-dashoffset:0"
+       d="m 29.397838,320.79668 294.424472,0"
+       id="path4627"
+       inkscape:connector-curvature="0" />
+    <text
+       sodipodi:linespacing="125%"
+       id="text4629"
+       y="536.70978"
+       x="430.18243"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       xml:space="preserve"><tspan
+         style="font-size:13px"
+         y="536.70978"
+         x="430.18243"
+         id="tspan4631"
+         sodipodi:role="line">Secure Session</tspan><tspan
+         style="font-size:13px"
+         y="554.20978"
+         x="430.18243"
+         sodipodi:role="line"
+         id="tspan4665">Connection</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="429.79813"
+       y="316.45584"
+       id="text4633"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4635"
+         x="429.79813"
+         y="316.45584"
+         style="font-size:13px">Virtual DB</tspan><tspan
+         sodipodi:role="line"
+         x="429.79813"
+         y="333.95584"
+         style="font-size:13px"
+         id="tspan4663">Connection</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="385.87833"
+       y="142.21469"
+       id="text4637"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4639"
+         x="385.87833"
+         y="142.21469"
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">Application</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4641"
+       y="412.93558"
+       x="374.81741"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="412.93558"
+         x="374.81741"
+         id="tspan4643"
+         sodipodi:role="line">AcraProxy</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="351.16055"
+       y="710.34119"
+       id="text4645"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="351.16055"
+         y="710.34119"
+         style="font-size:20px"
+         id="tspan4649">AcraServer</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4653"
+       y="173.52943"
+       x="329.30975"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         style="font-size:14px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="173.52943"
+         x="329.30975"
+         id="tspan4655"
+         sodipodi:role="line">Write</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="501.03571"
+       y="176.55989"
+       id="text4657"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4659"
+         x="501.03571"
+         y="176.55989"
+         style="font-size:14px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">Read</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4669"
+       y="92.717224"
+       x="122.22851"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="92.717224"
+         x="122.22851"
+         id="tspan4671"
+         sodipodi:role="line">Application Server</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="306.82245"
+       y="202.46671"
+       id="text4673"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4675"
+         x="306.82245"
+         y="202.46671"
+         style="font-size:14px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">AcraWriter</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="107.07622"
+       y="369.49902"
+       id="text4677"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4679"
+         x="107.07622"
+         y="369.49902"
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">AcraProxy Container</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4681"
+       y="592.03564"
+       x="105.58704"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="592.03564"
+         x="105.58704"
+         id="tspan4683"
+         sodipodi:role="line">AcraServer Container</tspan></text>
+    <rect
+       y="878.63074"
+       x="292.55988"
+       height="31.183254"
+       width="123.48467"
+       id="rect4685"
+       style="fill:#d5f6ff;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <rect
+       style="fill:#d5f6ff;fill-opacity:1;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect4687"
+       width="128.57687"
+       height="32.210659"
+       x="458.53134"
+       y="879.34503" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="336.39099"
+       y="898.83112"
+       id="text4689"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan4691"
+         x="336.39099"
+         y="898.83112"
+         style="font-size:14px">Store</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4693"
+       y="898.83112"
+       x="493.97479"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       xml:space="preserve"><tspan
+         style="font-size:14px"
+         y="898.83112"
+         x="493.97479"
+         id="tspan4695"
+         sodipodi:role="line">Retrieve</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#DotL);marker-end:url(#Arrow1Lend)"
+       d="m 335.37065,259.33714 0,617.5965"
+       id="path5690"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-end:url(#Arrow1Lend)"
+       d="m 307.89304,212.36218 23.57143,40.71429"
+       id="path6476"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-end:url(#Arrow1Lend)"
+       d="m 359.60696,223.07647 -20.35714,29.64285"
+       id="path6478"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="263.81186"
+       y="240.60507"
+       id="text6480"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6482"
+         x="263.81186"
+         y="240.60507"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">Encrypted</tspan><tspan
+         sodipodi:role="line"
+         x="263.81186"
+         y="253.10507"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         id="tspan6484">Content</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text6486"
+       y="241.40094"
+       x="360.66653"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         id="tspan6490"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="241.40094"
+         x="360.66653"
+         sodipodi:role="line">Plaintext</tspan><tspan
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="253.90094"
+         x="360.66653"
+         sodipodi:role="line"
+         id="tspan6494">Content</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text6496"
+       y="145.38695"
+       x="176.77669"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         id="tspan6500"
+         style="font-size:12px;font-weight:bold;text-align:center;text-anchor:middle;stroke:none;-inkscape-font-specification:Sans Bold;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="145.38695"
+         x="176.77669"
+         sodipodi:role="line">Key Store</tspan><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke:none;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="160.38695"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan6516" /><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke:none;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="175.38695"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan6514">AcraServer</tspan><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke:none;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="190.38695"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan3952">public keys</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none"
+       d="m 237.52705,197.00504 57.88644,0.35714"
+       id="path6518"
+       inkscape:connector-curvature="0" />
+    <rect
+       y="620.98425"
+       x="475.29181"
+       height="75.238457"
+       width="124.85069"
+       id="rect6755"
+       style="fill:#fff6d5;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="538.05737"
+       y="643.62598"
+       id="text6769"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6771"
+         x="538.05737"
+         y="643.62598"
+         style="font-size:14px;text-align:center;text-anchor:middle">Decryption</tspan><tspan
+         sodipodi:role="line"
+         x="538.05737"
+         y="661.12598"
+         style="font-size:14px;text-align:center;text-anchor:middle"
+         id="tspan3141">and</tspan><tspan
+         sodipodi:role="line"
+         x="538.05737"
+         y="678.62598"
+         style="font-size:14px;text-align:center;text-anchor:middle"
+         id="tspan3143"><tspan
+   id="tspan4001"
+   style="font-size:14px;text-align:center;text-anchor:middle">Event </tspan>detection</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text7569"
+       y="314.30304"
+       x="30.214087"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       xml:space="preserve"><tspan
+         id="tspan7573"
+         style="font-size:10px"
+         y="314.30304"
+         x="30.214087"
+         sodipodi:role="line">Compartmentalisation : user / process / container / device </tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="176.77669"
+       y="400.13162"
+       id="text7585"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="400.13162"
+         style="font-size:12px;font-weight:bold;text-align:center;text-anchor:middle;-inkscape-font-specification:Sans Bold"
+         id="tspan7587">Key Store</tspan><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="415.13162"
+         style="font-size:12px;font-weight:bold;text-align:center;text-anchor:middle;-inkscape-font-specification:Sans Bold"
+         id="tspan3954" /><tspan
+         id="tspan7595"
+         sodipodi:role="line"
+         x="176.77669"
+         y="430.13162"
+         style="font-size:12px;text-align:center;text-anchor:middle">AcraServer</tspan><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="445.13162"
+         style="font-size:12px;text-align:center;text-anchor:middle"
+         id="tspan7603">public key</tspan><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="460.13162"
+         style="font-size:12px;text-align:center;text-anchor:middle"
+         id="tspan3960" /><tspan
+         id="tspan7597"
+         sodipodi:role="line"
+         x="176.77669"
+         y="475.13162"
+         style="font-size:12px;text-align:center;line-height:125%;text-anchor:middle"
+         dy="0">AcraProxy</tspan><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="490.13162"
+         style="font-size:12px;text-align:center;text-anchor:middle"
+         id="tspan7605">key pair</tspan><tspan
+         sodipodi:role="line"
+         x="176.77669"
+         y="505.13162"
+         style="font-size:12px;text-align:center;text-anchor:middle"
+         id="tspan7607" /></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text7611"
+       y="624.78973"
+       x="176.77669"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         id="tspan7613"
+         style="font-size:12px;font-weight:bold;text-align:center;text-anchor:middle;-inkscape-font-specification:Sans Bold;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="624.78973"
+         x="176.77669"
+         sodipodi:role="line">Key Store</tspan><tspan
+         id="tspan7617"
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="639.78973"
+         x="176.77669"
+         sodipodi:role="line" /><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="654.78973"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan3962">AcraProxy</tspan><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="669.78973"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan7627">public keys</tspan><tspan
+         id="tspan7621"
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="684.78973"
+         x="176.77669"
+         sodipodi:role="line" /><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="699.78973"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan7635">AcraServer</tspan><tspan
+         style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="714.78973"
+         x="176.77669"
+         sodipodi:role="line"
+         id="tspan3979">key pairs</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#DotL);marker-end:url(#Arrow1Lend)"
+       d="m 549.42197,874.40688 0.70711,-179.41545"
+       id="path7645"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-start:url(#DotL);marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none"
+       d="m 551,616.20279 0,-389.84061"
+       id="path8045"
+       inkscape:connector-curvature="0" />
+    <rect
+       y="621.91858"
+       x="382.06744"
+       height="46.491386"
+       width="73.303734"
+       id="rect3119"
+       style="fill:#fff6d5;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="420.05554"
+       y="641.26202"
+       id="text3121"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="420.05554"
+         y="641.26202"
+         style="font-size:14px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         id="tspan3123">Secure</tspan><tspan
+         sodipodi:role="line"
+         x="420.05554"
+         y="658.76202"
+         style="font-size:14px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         id="tspan3129">Session</tspan></text>
+    <rect
+       style="fill:#fff6d5;stroke:#000000;stroke-width:1.12500000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+       id="rect3131"
+       width="73.303734"
+       height="46.491386"
+       x="387.06744"
+       y="424.91858" />
+    <text
+       sodipodi:linespacing="125%"
+       id="text3133"
+       y="444.26202"
+       x="423.64133"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         id="tspan3135"
+         style="font-size:14px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="444.26202"
+         x="423.64133"
+         sodipodi:role="line">Secure</tspan><tspan
+         id="tspan3137"
+         style="font-size:14px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="461.76202"
+         x="423.64133"
+         sodipodi:role="line">Session</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-end:url(#Arrow1Lend)"
+       d="m 235.46655,640.00504 147.35491,0.35714"
+       id="path3139"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-end:url(#Arrow1Lend)"
+       d="m 235.46655,681.16218 238.72085,0"
+       id="path3147"
+       inkscape:connector-curvature="0" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path4565"
+       d="m 235.46655,450.00504 149.35491,0.35714"
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-end:url(#Arrow1Lend)" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       x="493.59546"
+       y="242.81516"
+       id="text4567"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         x="493.59546"
+         y="242.81516"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         id="tspan4569">Plaintext</tspan><tspan
+         id="tspan4571"
+         sodipodi:role="line"
+         x="493.59546"
+         y="255.31516"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">Content</tspan></text>
+    <text
+       sodipodi:linespacing="125%"
+       id="text4573"
+       y="857.1189"
+       x="361.0545"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+       xml:space="preserve"><tspan
+         id="tspan4577"
+         style="font-size:10px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
+         y="857.1189"
+         x="361.0545"
+         sodipodi:role="line">Encrypted and Plaintext Content</tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path3989"
+       d="m 29.397835,547.79668 294.424475,0"
+       style="fill:none;stroke:#000000;stroke-width:1.1249963;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:6.74997924, 2.24999309;stroke-dashoffset:0" />
+    <text
+       xml:space="preserve"
+       style="font-size:39.99986649px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="30.213989"
+       y="541.30505"
+       id="text3991"
+       sodipodi:linespacing="125%"
+       transform="scale(1.0000034,0.99999658)"><tspan
+         sodipodi:role="line"
+         x="30.213989"
+         y="541.30505"
+         style="font-size:9.99996662px"
+         id="tspan3993">Compartmentalisation : user / process / container / device </tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1.12501192;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:6.75007481, 2.25002495;stroke-dashoffset:0"
+       d="m 29.397845,783.79668 294.424455,0"
+       id="path3995"
+       inkscape:connector-curvature="0" />
+    <text
+       sodipodi:linespacing="125%"
+       id="text3997"
+       y="777.29468"
+       x="30.214426"
+       style="font-size:40.00040054px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       xml:space="preserve"
+       transform="scale(0.99998873,1.0000113)"><tspan
+         id="tspan3999"
+         style="font-size:10.00010014px"
+         y="777.29468"
+         x="30.214426"
+         sodipodi:role="line">Compartmentalisation : user / process / container / device </tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path4593"
+       d="m 420.41121,471.9063 1.42857,149.74142"
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#Arrow1Lstart);marker-end:url(#Arrow1Lend)" />
+  </g>
+</svg>
