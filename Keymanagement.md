@@ -1,12 +1,20 @@
 # Keys in Acra
 
-There are three types of keys involved in Acra: 
+There are two types of keys involved in Acra: 
 * Secure Session keys to protect transport between AcraServer and AcraProxy
 * Keys, which AcraWriter uses to encrypt the data, later to be decrypted by AcraServer, which can either be: 
   * One main AcraServer key ([default zone mode](https://github.com/cossacklabs/acra/wiki/Zones))
   * A set of zone keys ([multiple zones mode](https://github.com/cossacklabs/acra/wiki/Zones))
 
-## Generating all Acra keys in one command!
+Each Acra component has to have it's own key folder (`.acrakeys` by default), containing set of keys necessary for components functioning: 
+
+- AcraProxy should have it's own private key and server's public key to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection between them. 
+- AcraServer should have: 
+  - AcraProxy's public key and private key for server's public key given to AcraProxy.  This is used to be able to accept connections via Secure Session from clients. 
+  - AcraServer private key(s) to public keys given to AcraWriter(s). This is used to encrypt AcraStructs in a way that only AcraServer would read.
+- AcraWriter should have public key of AcraServer. This is used to encrypt AcraStructs in a way that only AcraServer would read.
+
+## Generating all Acra keys in one pass!
 
 Generate keys for AcraServer and AcraProxy:
 
