@@ -84,7 +84,8 @@ Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
 bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
-AcraProxy is now listening on localhost port **NNNN**. 
+AcraProxy is now listening on localhost port **9494**. 
+
 
 # AcraServer
 
