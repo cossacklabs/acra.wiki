@@ -1,6 +1,6 @@
 # Getting started
 
-Get acquainted with the documentation to get going. There are some concepts you'd like to understand before proceeding even through this quick start guide.
+Get acquainted with the [documentation](https://www.github.com/cossacklabs/acra/wiki) to get going. There are some concepts you'd like to understand before proceeding even through this quick start guide.
 
 Especially, take a look at [Architecture](Architecture-and-data-flow) once again.
 
