@@ -77,7 +77,7 @@ export GOPATH=`pwd`
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
-Place `someid.pub` and `someid_server` keys to .acrakeys directory for acraserver
+Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for acraserver
 
 ## Running AcraServer
 ```
