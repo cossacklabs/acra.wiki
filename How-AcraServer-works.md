@@ -25,7 +25,7 @@ depending on parametetrs, AcraServer will either shut down decryption, run alarm
 script, or do both. 
 - Loop, repeat
 
-# AcraServer command reference
+# AcraServer CLI reference
 
 ```
   --commands_port int
