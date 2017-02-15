@@ -100,10 +100,10 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1
 
 > You can complement command above with `--db_port=5432 -v` to adjust listener port and add logs to quickly get going. For all CLI parameters, please refer to corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
 
-```
 Also you can run with options from config. You can copy example config 
 (`$REPO_DIR/configs/acraserver.conf` or from GOPATH 
-`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate yourself
+`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate yourself.
+
 ```
 $GOPATH/bin/acraserver --dumpflags > acraserver.conf
 ```
