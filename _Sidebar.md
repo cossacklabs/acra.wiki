@@ -9,12 +9,12 @@
 - [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
 - [Poison records](https://github.com/cossacklabs/acra/wiki/Poison-records)
+- [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 
 **Using Acra**
 
 - [Client side: AcraProxy and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
-- [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 - [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
 - [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) 
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
