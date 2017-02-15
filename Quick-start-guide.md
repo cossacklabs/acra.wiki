@@ -141,13 +141,11 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 
 ### Explicit server_id
 
-Sometimes (when you have multiple Acra setups and want to manage keys properly) you want names keys. 
-
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
 ```
 
-Used as identifier for Secure Session between AcraProxy and AcraServer, can be used to check correctness of AcraProxy setup.
+It is used as an identifier for Secure Session between AcraProxy and AcraServer, can be used to check the correctness of AcraProxy setup.
 
 ### Listen on custom port
 
