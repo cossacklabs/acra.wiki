@@ -31,8 +31,8 @@ Prerequisites:
 - You have Themis installed, and language wrapper for your language works (which means you have `libssl-dev` package installed, and `libcrypto.so` available).
 
 **Quick start** ([read command reference for quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)]:
-- [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Install-build-run)
-- [Generate keypair](https://github.com/cossacklabs/acra/wiki/Install-build-run#step-4-generate-acraserver-key-for-acraproxy), which will identify this AcraProxy, using `acra_genkeys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by. .
+- [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
+- [Generate keypair](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys), which will identify this AcraProxy, using `acra_genkeys` utility, specifying some <client_id> AcraServer will know this AcraProxy instance by.
 - Deploy [AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter):
   - Add another system user on the machine that runs your application, for AcraProxy.
   - Deploy AcraProxy binaries to run from that user.
