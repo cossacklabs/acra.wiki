@@ -1,6 +1,6 @@
 # AcraProxy
 
-To talk to AcraServer, you will need AcraProxy running somewhere near your application, and to point database requests to it's address.
+To talk to AcraServer, you will need AcraProxy running somewhere near your application, and to point database requests to it's address. AcraProxy is a service that sits near your application, pretends to be database listener service, relays all requests to AcraServer, receives all responses and provides them to an app, just like a normal database listener would do.
 
 ## Why do we need a special piece of software to talk to your other piece of software?
 
