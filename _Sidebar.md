@@ -15,6 +15,7 @@
 
 - [Client side: AcraProxy and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
+- [Managing the keys](https://github.com/cossacklabs/acra/wiki/Keymanagement)
 - [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
 - [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) 
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
