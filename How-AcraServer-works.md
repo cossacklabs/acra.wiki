@@ -68,4 +68,14 @@ script, or do both.
         Turn on zone mode
 ```
 
-All these parameters are available via YAML-file, which you can feed through `--config` CLI argument. You can take a look at sample one [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). 
+## Configuring via files
+
+All these parameters are available via YAML-file, which you can feed through `--config` CLI argument. You can take a look at sample one [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy example config ($REPO_DIR/configs/acraserver.conf or from GOPATH $GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf) or generate yourself using: 
+
+```
+$GOPATH/bin/acraserver --dumpflags > acraserver.conf
+```
+then running 
+```
+$GOPATH/bin/acraserver --config=acraserver.conf
+```
