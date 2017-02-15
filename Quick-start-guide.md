@@ -62,8 +62,7 @@ Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder;
 * folder 700
 * private keys 600
 
-
-# AcraServer
+## Create environment for AcraServer
 
 On a separate machine, create user for AcraServer:
 ```
@@ -79,10 +78,9 @@ go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for acraserver
 
+Finally, you can run AcraServer now. 
+
 ## Running AcraServer
-```
-bin/acraserver --db_host=127.0.0.1 --db_port=5432 -v
-```
 
 Turn off SSL in PostgreSQL
 ```
@@ -90,14 +88,18 @@ Turn off SSL in PostgreSQL
 ssl = false
 ```
 
-# Launching AcraServer
+## Launching AcraServer
 
 > Warning. Syntax is subject to change in nearest version: right now it replicates first production prototype. If you bind anything to this syntax, mind of possible changes in nearest future.
 
 > Warning. AcraServer works only when ssl=false in postgresql.conf
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1
+$GOPATH/bin/acraserver --db_host=127.0.0.1 
+```
+
+> You can complement command above with `--db_port=5432 -v` to adjust listener port and add logs to quickly get going. For all CLI parameters, please refer to corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
+
 ```
 Also you can run with options from config. You can copy example config 
 (`$REPO_DIR/configs/acraserver.conf` or from GOPATH 
