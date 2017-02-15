@@ -68,4 +68,4 @@ script, or do both.
         Turn on zone mode
 ```
 
-All these parameters are available via YAML-file, which you can feed through `--config` CLI argument.
+All these parameters are available via YAML-file, which you can feed through `--config` CLI argument. You can take a look at sample one [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). 
