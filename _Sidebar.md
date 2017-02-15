@@ -17,5 +17,6 @@
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
 - [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
+- [PostgreSQL notes](https://github.com/cossacklabs/acra/wiki/PgSQL)
 - [Integration example: DjangoProject](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject)
 - [Integration example: RubyGems](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems)
