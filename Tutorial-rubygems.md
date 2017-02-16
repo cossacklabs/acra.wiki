@@ -2,10 +2,16 @@
 ```
 git clone https://github.com/cossacklabs/rubygems.org.git
 ```
-
 # Install acrawriter
+[Install acrawriter how-to](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation#ruby)
+
+# Install activerecord_acrawriter
+This gem add new type to active record for transparent encryption
 ```
-gem install acrawriter
+sudo apt install ruby ruby-dev
+cd wrappers/ruby/activerecord_acrawriter
+gem build activerecord_acrawriter.gemspec
+gem install --user-install activerecord_acrawriter-1.0.0.gem
 ```
 
 # Add AcraServer public key to config/secrets.yml
@@ -19,7 +25,7 @@ development:
 Encrypt unresolved_name field in Dependency model
 ```
 # app/models/dependency.rb
-require 'acrawriter'
+require 'activerecord_acrawriter'
 . . .
 class Dependency < ActiveRecord::Base
     . . .
@@ -29,7 +35,7 @@ class Dependency < ActiveRecord::Base
 
 Encrypt authors, description and summary fields in Version model
 ```
-require 'acrawriter'
+require 'activerecord_acrawriter'
 . . .
 class Version < ActiveRecord::Base
     . . .
@@ -49,12 +55,12 @@ class Version < ActiveRecord::Base
     attribute :summary, AcraType.new
 ```
 
-# Add acrawriter to Gemfile
+# Add activerecord_acrawriter to Gemfile
 ```
 . . .
 gem 'sprockets-rails', '~> 3.1.0'
 gem 'rack-attack'
-gem 'acrawriter'
+gem 'activerecord_acrawriter'
 
 group :development, :test do
   gem 'rubocop', require: false
