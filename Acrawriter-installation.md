@@ -1,0 +1,132 @@
+# Common steps
+## Install dependencies
+
+```bash
+sudo apt install git libssl-dev make build-essential
+```
+
+and set up your `$GOPATH` to somewhere where you will store the code.
+
+## Install [Themis](https://www.github.com/cossacklabs/themis) 
+
+```bash
+git clone https://github.com/cossacklabs/themis.git
+cd themis
+make
+sudo make install
+cd -
+```
+
+## Get sources
+```bash
+git clone https://github.com/cossacklabs/acra.git
+cd acra
+```
+
+# Python
+## Installation
+```bash
+sudo apt install python-pip
+cd wrappers/python
+# sudo if you want install globally
+python setup.py install
+```
+
+## Test
+```python
+from pythemis.skeygen import GenerateKeyPair, KEY_PAIR_TYPE
+from acrawriter import create_acrastruct
+
+keypair = GenerateKeyPair(KEY_PAIR_TYPE.EC)
+create_acrastruct(b'some data', keypair.export_public_key())
+```
+Output
+```
+'""""""""UEC2\x00\x00\x00-\xc2\xda\xbc\x03\x03`/\xc5\x8d.|DuX\xc4\x1c\xe5\x11\xd2>.\xc7.\xf3\xe5\xa5\xec\x83\xdbC\xd9\xdb/\x85K\x19\xe5 \'\x04&T\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00 \x00\x00\x00\xb1o\xde\xbf\xcc\xa1\xe6\x13\x00MT)\x98\x95@Z?\xd1\xea\xa2n\xa1\xf7\x93\x9dD\xf4Gr\n?8J\x94\x1c$\x86\x91\xdc\x05^\x1d\xe0>\x18ru\xa4A\x04\xf9\x98X]\x13\x9c$\x97~\x145\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00\t\x00\x00\x00D\xe7\xafw\x82\xb3\xff"q3\x94\x17X\x14+\xe6e\x07\xecR>\xc9\x9d\xd4\xa8"T\xf5(\xcf:\x83\xe8\x82\x02\xcf\x16'
+```
+
+# Ruby
+## Installation
+```bash
+sudo apt install ruby ruby-dev
+cd wrappers/ruby/acrawriter
+gem build acrawriter.gemspec
+gem install --user-install acrawriter-1.0.0.gem
+```
+## Test
+```bash
+gem install --user-install minitest rake
+rake test
+```
+Output
+```
+...
+
+# Running:
+
+.
+
+Finished in 0.003829s, 261.1501 runs/s, 0.0000 assertions/s.
+
+1 runs, 0 assertions, 0 failures, 0 errors, 0 skips
+```
+
+# Nodejs
+## Installation
+```bash
+sudo apt install node npm
+sudo apt install nodejs-legacy
+sudo npm install -g npm
+cd wrappers/nodejs
+npm install nan
+npm install
+```
+## Test
+```
+node test.js
+```
+Output
+```
+work
+```
+
+# PHP
+## Installation
+```bash
+sudo apt install php5 php5-dev
+cd themis
+sudo make phpthemis_install
+# extension=phpthemis.so
+sudo nano /etc/php5/cli/php.ini
+# check that extension is available
+php --ri phpthemis
+cd -
+```
+## Test
+```bash
+php acra/wrappers/php/test.php
+```
+Output 
+```
+work
+```
+Now use `acra/wrappers/php/acrawriter.php` in your project. In the future 
+`acrawriter` will contain composer.json and added to packagist
+
+# Golang
+## Installation
+```bash
+sudo apt install golang
+# leave your GOPATH or set some
+export GOPATH=$HOME/work
+go get github.com/cossacklabs/acra/acrawriter
+```
+
+## Test
+```
+go test github.com/cossacklabs/acra/acrawriter
+```
+Output
+```
+ok  	github.com/cossacklabs/acra/acrawriter	0.112s
+```
