@@ -9,9 +9,11 @@ git clone https://github.com/cossacklabs/rubygems.org.git
 This gem add new type to active record for transparent encryption
 ```
 sudo apt install ruby ruby-dev
-cd wrappers/ruby/activerecord_acrawriter
+git clone https://github.com/cossacklabs/acra.git
+cd acra/wrappers/ruby/activerecord_acrawriter
 gem build activerecord_acrawriter.gemspec
 gem install --user-install activerecord_acrawriter-1.0.0.gem
+cd -
 ```
 
 # Add AcraServer public key to config/secrets.yml
