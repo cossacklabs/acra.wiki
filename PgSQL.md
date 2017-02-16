@@ -2,7 +2,7 @@ In this release, Acra supports only PostgreSQL as a backend. This page contains 
 
 ## Data types
 
-Acra supports storing AcraStructs in two binary types: **lagovas would you please write which**. 
+Acra supports storing AcraStructs only in `bytea` column types and support 3 types of encoding binary data from postgresql: [hex](https://www.postgresql.org/docs/current/static/datatype-binary.html#AEN5755), [escape](https://www.postgresql.org/docs/current/static/datatype-binary.html#AEN5764) and `binary` (when client libraries use [extended query protocol](https://www.postgresql.org/docs/current/static/protocol-overview.html#PROTOCOL-QUERY-CONCEPTS) with [binary](https://www.postgresql.org/docs/current/static/protocol-overview.html#PROTOCOL-FORMAT-CODES) format)
 
 ## SSL
 
