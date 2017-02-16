@@ -7,6 +7,8 @@ git clone https://github.com/cossacklabs/rubygems.org.git
 
 # Install activerecord_acrawriter
 This gem add new type to active record for transparent encryption
+
+*Note: works only with ruby > 2.2 because active record has such requirement*
 ```
 sudo apt install ruby ruby-dev
 git clone https://github.com/cossacklabs/acra.git
