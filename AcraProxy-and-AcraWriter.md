@@ -1,12 +1,14 @@
 # AcraProxy
 
-To talk to AcraServer, you will need AcraProxy running somewhere near your application, and to point database requests to it's address. AcraProxy is a service that sits near your application, pretends to be database listener service, relays all requests to AcraServer, receives all responses and provides them to an app, just like a normal database listener would do.
+To talk to AcraServer, you will need AcraProxy running on the same host as your application, in a separate container or user, and to point database requests to it's address. AcraProxy is a service that sits near your application, pretends to be database listener, relays all requests to AcraServer, receives all responses and provides them to an app, just like a normal database listener would do.
 
 ## Why do we need a special piece of software to talk to your other piece of software?
 
+Because Acra needs trusted agent on application side to protect sensitive decrypted responses, provide basic channel authentication and enforce certain behaviors.
+
 AcraProxy acts as local proxy, receiving requests from app and delivering it decrypted answers. AcraProxy provides encrypted and authenticated connection to AcraServer, which, in turn, fetches request response from database and decrypts all the data, then returns it via secure connection to AcraProxy. 
 
-This was, maximum secrecy is enforced, easy-to-manage authentication (pre-shared private keys) is used against highly protected Source of Trust... and it requires minimal intervention with your code!
+This was, maximum secrecy is enforced, easy-to-manage authentication (pre-shared private keys) is used... and it requires minimal intervention with your code!
 
 ## Getting started with AcraProxy
 
@@ -90,7 +92,7 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --disable_us
 
 # AcraWriter
 
-After you configure AcraProxy, your application can keep using your database handling code as it was before - everything will be handled by Acra now. AcraWriter is no magic: it's actually a library for your code, to be used within your app anywhere you find comfortable. 
+After you configure AcraProxy, your application can keep using your database handling code as it was before - extra work will be taken care of by Acra components now. AcraWriter is a library for your code, to be used within your app anywhere you need to encrypt sensitive records. 
 
 Under the hood, it's [Themis](https://www.github.com/cossacklabs/themis) library, generating AcraStructs with keys you've made availble to AcraWriter.
 
@@ -104,13 +106,9 @@ As right now Acra works with PostgreSQL only (subject to expand within next vers
 
 ## Usage scenario
 
-You can generate AcraStructs with AcraWriter anywhere across your app. Send INSERTS/UPDATES to database either through AcraProxy or directly (one of design goals was to allow workers to push sensitive data into database securely, without duplicating all the core security code). Decoupling AcraWriter from AcraProxy also allows to avoid storing AcraProxy <> AcraServer connection keys everywhere, limiting scope to a controlled environment. 
+You can encrypt sensitive data by generate AcraStructs with AcraWriter anywhere across your app. Send INSERTS/UPDATES to database either through AcraProxy or directly into the database via separate connection.
 
-You decrypt AcraStructs by sending database requests to AcraProxy and receive responses which went through AcraServer. 
-
-## Sending your writes to database
-
-AcraWriter is just a snippet of code, which you integrate into your application, generating encrypted structures. 
+You can decrypt AcraStructs by sending database requests to AcraProxy and receive responses which went through AcraServer. 
 
 Acra does not dictate a way to store these in a database. If your code is a monolith, running on one server as one service, it might make sense pointing the writes into the same connections as reads, e.g. AcraProxy. 
 
@@ -137,7 +135,7 @@ Read requests are equal to regular reads, but the remote address is AcraProxy in
 
 ## Client-side with zones
 
-Zone-based encryption is best way to cryptographically compartment data coming from different sources (like different clients, different input types, etc.). It can be implemented with any granularity, based on user's choice. Cryptographically, zones are just mechanism to change AcraServer key according to some Zone ID, and map Zone private keys during decryption. In theory, you could use new key for every record, however it would introduce unwanted overhead on AcraServer's performance. 
+Zone-based encryption is best way to cryptographically compartment data coming from different sources (like different clients, different input types, etc.). It can be implemented with any granularity, according to user's choice. Cryptographically, zones are just mechanism to change AcraServer key according to some Zone ID, and map Zone private keys during decryption. In theory, you could use new key for every record, however it would introduce unwanted overhead on AcraServer's performance. 
 
 ### Writing
 
