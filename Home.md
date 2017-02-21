@@ -4,10 +4,10 @@ Acra is a transparent encryption daemon, built with certain special features:
 - several layers of access compartmentation to secrets to enforce better security and detect malicious behavior early.
 - special architecture, which enforces high level of usability for developers and security for the data their apps accumulate.
 
-Acra provides you with two distinct security roles components: 
+Acra provides you with two components with distinct security roles: 
 - one (_AcraServer_) sits between your application and database, listens silently to all traffic coming from database, and, in correct conditions, decrypts payload.
-- the other (_AcraWriter_) just writes data in a fashion, which is decryptable only by AcraServer.
-- there also is a helper role (_AcraProxy_), which helps integrate AcraServer connection into the app in the most user-friendly fashion.
+- the other (_AcraWriter_) encrypts the data in a fashion, which is decryptable only by AcraServer.
+- there also is a helper role (_AcraProxy_), which helps integrate AcraServer connection into the app in the most user-friendly fashion, while preserving necessary level of security.
 
 One of the key design goals was to ensure that engineering behind security guarantees is compatible with modern software development practices: 
 - with typical division between application and database
