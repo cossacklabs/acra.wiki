@@ -1,14 +1,22 @@
-# Clone repo
+# Integrating Acra with DjangoProject
+
+This tutorial shows a typical process for integrating Acra into Python web app. More specifically, an app running on Django framework. It is based on popular example many Django users start their development journey with - [djangoproject.com repository](https://github.com/django/djangoproject.com). 
+
+Here we will integrate AcraWriter to protect blog posts. 
+
+This tutorial implies that you have AcraServer up'n'running and PostgreSQL up and running.
+
+## Step 1. Clone repo
 ```
 git clone https://github.com/django/djangoproject.com.git
 ```
 
-# Install acrawriter
+## Step 2. Install Acrawriter
 ```
 pip install acrawriter
 ```
 
-# Save AcraServer public key to settings as `ACRA_SERVER_PUBLIC_KEY`
+## Step 3. Save AcraServer public key to settings as `ACRA_SERVER_PUBLIC_KEY`
 ```
 # djangoproject/settings/common.py
 import json
@@ -20,7 +28,7 @@ from base64 import b64decode
 ACRA_SERVER_PUBLIC_KEY = b64decode(SECRETS.get('acra_server_public_key'))
 ```
 
-# Create conf/secrets.json and paste AcraServer public key as base64 string
+## Step 4. Create conf/secrets.json and paste AcraServer public key as base64 string
 ```
 {
     . . .
@@ -30,7 +38,7 @@ ACRA_SERVER_PUBLIC_KEY = b64decode(SECRETS.get('acra_server_public_key'))
 
 ```
 
-# Use model fields from acrawriter.django module
+## Step 5. Use model fields from acrawriter.django module
 ```
 # blog/models.py
 . . .
@@ -61,7 +69,8 @@ class IndividualMember(models.Model):
     billing_email = acrawriter.django.EmailField(blank=True, help_text='If different from contact email.',)
     . . .
 ```
-# Run migrations
+
+## Step 6. Run migrations
 ```
 python manage.py makemigrations
 python manage.py migrate
@@ -76,11 +85,13 @@ Now your app should connect to local AcraProxy. Run AcraProxy on the same port a
   "acra_server_public_key": "VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T"
 }
 ```
-# Add acrawriter to requirements/common.txt
+
+## Step 7. Add acrawriter to requirements/common.txt
 ```
 . . .
 stripe==1.43.0
 Sphinx==1.4.9
 acrawriter==1.0.0
 ```
-# Done
+
+## Voila!
