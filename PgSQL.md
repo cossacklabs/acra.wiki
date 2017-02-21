@@ -15,4 +15,4 @@ Since Acra relies on ability to parse network traffic, SSL must be turned off. B
 
 Acra does not intervene into PgSQL authentication, so you can still use a login/password to authenticate the app to database. We actually encourage you to do that and add one extra layer of protection against attackers targeting your Postgres installation.
 
-We've verified all but RADIUS authentication and concluded all of them to work correctly through Acra.
+We've verified all but RADIUS authentication and found out all of them are working correctly through Acra.
