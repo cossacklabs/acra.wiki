@@ -47,6 +47,9 @@ Output
 '""""""""UEC2\x00\x00\x00-\xc2\xda\xbc\x03\x03`/\xc5\x8d.|DuX\xc4\x1c\xe5\x11\xd2>.\xc7.\xf3\xe5\xa5\xec\x83\xdbC\xd9\xdb/\x85K\x19\xe5 \'\x04&T\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00 \x00\x00\x00\xb1o\xde\xbf\xcc\xa1\xe6\x13\x00MT)\x98\x95@Z?\xd1\xea\xa2n\xa1\xf7\x93\x9dD\xf4Gr\n?8J\x94\x1c$\x86\x91\xdc\x05^\x1d\xe0>\x18ru\xa4A\x04\xf9\x98X]\x13\x9c$\x97~\x145\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00\t\x00\x00\x00D\xe7\xafw\x82\xb3\xff"q3\x94\x17X\x14+\xe6e\x07\xecR>\xc9\x9d\xd4\xa8"T\xf5(\xcf:\x83\xe8\x82\x02\xcf\x16'
 ```
 
+## Examples
+[With zones](https://github.com/cossacklabs/acra/blob/master/examples/python/example_with_zone.py) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/python/example_without_zone.py)
+
 # Ruby
 
 ## Installation
@@ -75,6 +78,8 @@ Finished in 0.003829s, 261.1501 runs/s, 0.0000 assertions/s.
 1 runs, 0 assertions, 0 failures, 0 errors, 0 skips
 ```
 
+## Examples
+[With zones](https://github.com/cossacklabs/acra/blob/master/examples/ruby/example_with_zone.rb) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/ruby/example.rb)
 # Nodejs
 ## Installation
 ```bash
@@ -93,6 +98,8 @@ Output
 ```
 work
 ```
+## Examples
+[With zones](https://github.com/cossacklabs/acra/blob/master/examples/nodejs/examples_with_zone.js) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/nodejs/examples_without_zones.js)
 
 # PHP
 ## Installation
@@ -117,6 +124,9 @@ work
 Now use `acra/wrappers/php/acrawriter.php` in your project. In the future 
 `acrawriter` will contain composer.json and added to packagist
 
+## Examples
+[With zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example_with_zone.php) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example.php)
+
 # Golang
 ## Installation
 ```bash
@@ -134,3 +144,6 @@ Output
 ```
 ok  	github.com/cossacklabs/acra/acrawriter	0.112s
 ```
+
+## Examples
+[With zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go)
