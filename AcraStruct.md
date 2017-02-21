@@ -19,8 +19,6 @@
 - Connect them together as prescribed in original formula
 - You're done! 
 
-> Note: BEGIN_TAG is 8 symbols, some which are outside human-readable part of ascii table, to minimize collisions with other data user might possibly store in database. 
-
 ## Zone IDs
 
 Although not directly related to AcraStructs, Zone IDs are used to match zones to keys. Current format is 8 bytes begin tag + 16 symbols a-zA-Z. 
