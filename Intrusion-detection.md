@@ -1,4 +1,8 @@
-# Poison records
+Let's make a few steps back to see the bigger picture: client application generates requests, sends them through the chain of Acra services to receive plaintext decrypts in the end. 
+
+What if attackers compromise the app deep enough to alter it's behavior? From simple SQL injection to remote/local code execution errors, there are threats which make your application a risk source once it's compromised. Our idea is that since AcraServer is the only entity which decrypts senstive data and sees all requests to it, it is AcraServer's responsibility to tell good behavior from bad and take appropriate source of action.
+
+## Poison records
 
 Poison records are specifically crafted records, which users never query, yet they are included in outputs of `SELECT *` requests, and, upon passing AcraServer, informs it of untypical behavior. The goal is simple - detect adversaries who will try to download full tables / full database from application server or run full scans in their injected queries.
 
