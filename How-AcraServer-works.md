@@ -1,16 +1,11 @@
 # AcraServer
 
-AcraServer is main entity within Acra: it is a server responsible for decrypting all database responses and forwarding them back to clients.
+AcraServer is very important part of Acra: it is a server responsible for decrypting all database responses and forwarding them back to clients.
 
 # How AcraServer works
 
-- Upon first AcraProxy connection, AcraServer does not connect to database and 
-sits in wait mode.
-- When first AcraProxy connection arrives, AcraServer initializes Secure Session. 
-During initialization, AcraProxy sends it's id within Secure Session protocol, 
-whereas AcraServer tries to find public key `<id>.pub` and private key `<id>_server` 
-which should be in `.acrakeys` or wherever `keys_dir` parameter points to. If
- such keys are found, AcraServer is able to establish the connection. 
+- Upon first AcraProxy connection, AcraServer does not connect to database and sits in wait mode.
+- When first AcraProxy connection arrives, AcraServer initializes Secure Session. During initialization, AcraProxy sends it's id within Secure Session protocol, whereas AcraServer tries to find public key `<id>.pub` and private key `<id>_server` which should be in `.acrakeys` or wherever `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection. 
 - After successful session initialization, AcraServer creates database connection
  via `--db_host`/`--db_port` parameters and starts forwarding all requests coming 
  from AcraProxy into the database. Upon receiving the answer, AcraServer attempts
