@@ -24,5 +24,6 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 --zonemode
 
 ## More information
 
+[Data flow](Architecture-and-data-flow#data-flow-with-zones-reading-data): Simplified data flow for Zone-based encryption/decryption processes.
 [Tuning Acra](Tuning-Acra): Zones affect certain tuning strategies for increased performance / security. 
 [Using zones on client](AcraProxy-and-AcraWriter#client-side-with-zones): Practical HowTo
