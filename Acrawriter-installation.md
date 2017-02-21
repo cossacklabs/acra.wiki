@@ -33,7 +33,7 @@ cd wrappers/python
 python setup.py install
 ```
 
-## Using/testing
+## Testing
 
 ```python
 from pythemis.skeygen import GenerateKeyPair, KEY_PAIR_TYPE
