@@ -1,12 +1,12 @@
 # Acra vs Docker
 
-Reading through the docs, what about my precious beloved containers, you might ask? The answer is **here they are**- it works with Docker, we've put some effort to help you run Acra within Docker, yet we do not advise to do this in production environments. 
+Reading through the docs, what about my precious beloved containers, you might ask? The answer is yes you can - it works with Docker, we've put some effort to help you run Acra within Docker, yet we do not advise to do this in production environments. 
 
 This is why this document is called Trying Acra with Docker, not Using Acra with Docker in production. 
 
 ## Precautions
 
-**Storing keys safeuly is problematic**. Why is that? Because Docker is immutable, and zones/keys are not. Which means you might want to attach some storage and end up keeping keys accessible to attackers. There are multiple ways to solve this problem, and we will address it in future releases in a convenient, yet secure fashion. Just not yet.
+**Storing keys safely is problematic**. Why is that? Because Docker is immutable, and zones/keys are not. Which means you might want to attach some storage and end up keeping keys accessible to attackers. There are multiple ways to solve this problem, and we will address it in future releases in a convenient, yet secure fashion. Just not yet.
 
 ## Using Acra in Docker
 
