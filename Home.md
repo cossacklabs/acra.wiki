@@ -9,15 +9,15 @@ Acra provides you with two components with distinct security roles:
 - the other (_AcraWriter_) encrypts the data in a fashion, which is decryptable only by AcraServer.
 - there also is a helper role (_AcraProxy_), which helps integrate AcraServer connection into the app in the most user-friendly fashion, while preserving necessary level of security.
 
-One of the key design goals was to ensure that engineering behind security guarantees is compatible with modern software development practices: 
+One of the key design goals was to ensure that engineering behind security guarantees is compatible with modern software development and reliability engineering practices: 
 - with typical division between application and database
 - with arbitrary number of application hosts, consumer microservices and database nodes
 - high level of abstraction in database consumption patterns in app code. 
 
 Security design goals are rather simple (guarantees are explored further in Security design): 
 - No amount of leaked data and secrets outside AcraServer would be sufficient to decrypt data stolen from the database. This should be achieved by cryptography rather than general system design. 
-- Any alternation of app's data consumption in un-authorized manner should be noticed, reported and prevented: 
-   - Acra provides a number of alarm triggers, which user is able to configure to build unique combination of criterias to detect potentially suspicious behavior.
+- Sometimes, well-behaved and trusted client, which is supposed to receive decrypted responses from AcraServer, might become compromised. Any alternation of app's data consumption in un-authorized manner should be noticed, reported and prevented: 
+   - Acra provides a number of alarm triggers to detect potentially suspicious request behavior from application. They are configurable to create unique sets of detection rules, specific to your workflow and your app.
    - Acra provides a number of panic scripts, which either shut down decryption, shut down db connection, or provide other threat isolation methods.
    - These features are controlled programmatically and are built for modern automated environments.
 
