@@ -1,8 +1,8 @@
 ## Security design
 
-Acra is built to provide selective encryption only to records which require such protection. To achieve that, AcraWriter provides app developer with means to wrap anything in a function, which outputs [AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct), crypto container readable by AcraServer, and then store it in a database. 
+Acra is built to provide selective encryption only to records which require such protection. To achieve that, AcraWriter provides app developer with means to encrypt these records via wrapping anything in a function, which outputs [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct), crypto container decryptable by AcraServer, and then store it in a database. 
 
-As any secret that is being held within an app (passwords in config files) can be leaked, and there are reasons why developer might not want to use user password as a secret (not all systems have to be end-to-end, even though we'd like it to be that way), good trust model is using asymmetric cryptography to "send" this data to some remote party, for which we only have public key. Leak of public key is insufficient to decrypt anything from database. 
+As any secret that is being held within an app (passwords in config files) can be leaked, and there are reasons why developer might not want to use user password as a secret (not all systems have to be end-to-end, even though we'd like it to be that way), good trust model is using asymmetric cryptography to "send" this data to some remote party, for which we only have public key. Leakage of this public key is insufficient to decrypt anything from database. 
 
 ### Threat model
 
@@ -12,6 +12,8 @@ Our goal is to provide two guarantees:
 
 **G1**: If the attacker compromises the system in a way, in which he collects all the data from any (or all) components other than AcraServer and AcraServer remains uncompromised, he does not get sufficient data to decrypt protected entries. 
 
+More specifically, AcraServer's key storage is 'crown of jewels' of the whole security scheme and should be protected with typical server security measures.
+
 **G2**: If the attacker alters app behavior in a way, which makes an app legitimately request all the protected data from a database, become suspicious of app's abnormalities, detect possible 'configuration picking' attempts and set alarms / panic blocks.
 
 ... and additional third one, in case of using Zone keys: 
@@ -20,9 +22,9 @@ Our goal is to provide two guarantees:
 
 ### G1: Cryptographic model
 
-To provide G1, we've composed a special cryptosystem, consisting of well-known high-level primitives. 
+To provide G1, we've composed a special cryptosystem, based on well-known high-level primitives and simple design. 
 
-Before generating AcraStruct, AcraWriter generates a keypair of Throwaway keys, which are used in encryption process and then get zeroed in memory once the process is finished.
+Before generating each AcraStruct, AcraWriter generates a keypair of throwaway keys, which are used in encryption process and then get zeroed in memory once the process is finished.
 
 AcraStruct contains three meaningful bits of data:
 - [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem)-encrypted input with random key RK,
