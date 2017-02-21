@@ -1,11 +1,10 @@
 # Common steps
+
 ## Install dependencies
 
 ```bash
 sudo apt install git libssl-dev make build-essential
 ```
-
-and set up your `$GOPATH` to somewhere where you will store the code.
 
 ## Install [Themis](https://www.github.com/cossacklabs/themis) 
 
@@ -24,7 +23,9 @@ cd acra
 ```
 
 # Python
+
 ## Installation
+
 ```bash
 sudo apt install python-pip
 cd wrappers/python
@@ -32,7 +33,8 @@ cd wrappers/python
 python setup.py install
 ```
 
-## Test
+## Using/testing
+
 ```python
 from pythemis.skeygen import GenerateKeyPair, KEY_PAIR_TYPE
 from acrawriter import create_acrastruct
@@ -46,7 +48,9 @@ Output
 ```
 
 # Ruby
+
 ## Installation
+
 ```bash
 sudo apt install ruby ruby-dev
 cd wrappers/ruby/acrawriter
