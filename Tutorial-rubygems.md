@@ -10,11 +10,11 @@ This tutorial implies that you have AcraServer up'n'running and PostgreSQL up an
 ```
 git clone https://github.com/cossacklabs/rubygems.org.git
 ```
-# Install acrawriter
+## Step 2. Install acrawriter
 [Install acrawriter how-to](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation#ruby)
 
-# Install activerecord_acrawriter
-This gem add new type to active record for transparent encryption
+## Step 2-bis. Install activerecord_acrawriter
+This gem adds new type to active record for transparent encryption
 
 *Note: works only with ruby > 2.2 because active record has such requirement*
 ```
@@ -26,14 +26,14 @@ gem install --user-install activerecord_acrawriter-1.0.0.gem
 cd -
 ```
 
-# Add AcraServer public key to config/secrets.yml
+## Step 3. Add AcraServer public key to config/secrets.yml
 ```
 development:
   secret_key_base: 01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
   acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64
 ```
 
-## Use AcraType on fields that you want to encrypt
+## Step 4. Use AcraType on fields that you want to encrypt
 
 Encrypt unresolved_name field in Dependency model
 ```
@@ -68,7 +68,7 @@ class Version < ActiveRecord::Base
     attribute :summary, AcraType.new
 ```
 
-# Add activerecord_acrawriter to Gemfile
+## Step 5. Add activerecord_acrawriter to Gemfile
 ```
 . . .
 gem 'sprockets-rails', '~> 3.1.0'
