@@ -13,10 +13,10 @@
 
 Acra design values simplicity as much as security. Reading data should not require a lot of modifications, just point the database address to AcraProxy and you're good to go:
 
-1. Application sends database request to AcraProxy, which pretends to be database listener. 
-2. AcraProxy sends that request to AcraServer via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). 
-3. AcraServer sends a request to the database, receives an answer. 
-4. If AcraServer, while parsing the answer, detects the presence of AcraStruct, AcraServer attempts to decrypt it and replace AcraStruct with plaintext result in the answer, adjusting answer's size. If decryption fails, AcraServer just forwards an answer as is.
+1. Application sends database request to AcraProxy, which pretends to be database listener, using standard PostgreSQL protocol. 
+2. AcraProxy sends that request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). 
+3. AcraServer sends a request to the database using regular PostgreSQL protocol, receives an answer. 
+4. If AcraServer, while parsing the answer, detects the presence of AcraStruct, AcraServer attempts to decrypt it and replace AcraStruct with plaintext result in the answer, adjusting answer's size. If decryption fails, AcraServer just forwards an answer as it is.
 5. AcraServer returns data to AcraProxy, which in turn returns them to an application as if they'd come from the database itself.
 
 ## Data flow: writing data
