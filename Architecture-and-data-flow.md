@@ -6,9 +6,10 @@
 - _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to encrypt sensitive data via generating AcraStructs ([Golang](https://github.com/cossacklabs/acra/tree/master/acrawriter), [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/wrappers/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/wrappers/nodejs))
 - _AcraProxy_ - client-side daemon, running in a separate user / separate container, which acts as a database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
 
-![](Images/acra-data-flow.png)
 
 ## Data flow: reading data
+
+![](Images/acra-data-flow.png)
 
 Acra design values simplicity as much as security. Reading data should not require a lot of modifications, just point the database address to AcraProxy and you're good to go:
 
