@@ -8,10 +8,10 @@ There are two types of keys involved in Acra:
 
 Each Acra component has to have it's own key folder (`.acrakeys` by default), containing set of keys necessary for components functioning: 
 
-- AcraProxy should have it's own private key and server's public key to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection between them. 
+- AcraProxy should have it's own private key and server's public key to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection with AcraServer. 
 - AcraServer should have: 
-  - AcraProxy's public key and private key for server's public key given to AcraProxy.  This is used to be able to accept connections via Secure Session from clients. 
-  - AcraServer private key(s) to public keys given to AcraWriter(s). This is used to encrypt AcraStructs in a way that only AcraServer would read.
+  - AcraProxy's public transport key and private key for server's public key given to AcraProxy.  This is used to be able to accept connections via Secure Session from clients. 
+  - AcraServer private key(s) to public storage keys given to AcraWriter(s). This is used to decrypt AcraStructs AcraWriter has produced.
 - AcraWriter should have public key of AcraServer. This is used to encrypt AcraStructs in a way that only AcraServer would read.
 
 ## Generating all Acra keys in one pass!
