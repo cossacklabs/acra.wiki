@@ -16,7 +16,7 @@ sudo make install
 cd -
 ```
 
-## Get sources
+## Get Acra sources
 ```bash
 git clone https://github.com/cossacklabs/acra.git
 cd acra
