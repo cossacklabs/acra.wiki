@@ -1,17 +1,19 @@
-![](Images/acra-arch-2.png)
+## Acra components
 
-**Acra components**
+![](Images/acra-entities.png)
 
-- _AcraServer_ - separate daemon, ran in isolated environment (separate container / virtual machine), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
+- _AcraServer_ - separate daemon, ran in an isolated environment (separate virtual machine or physical server), responsible for holding all the secrets required to decrypt the data, and actually decrypting this data. 
 - _AcraWriter_ - client-side library, which integrates into app flow either through ORM or directly, and provides means to encrypt sensitive data via generating AcraStructs ([Golang](https://github.com/cossacklabs/acra/tree/master/acrawriter), [Python](https://github.com/cossacklabs/acra/tree/master/wrappers/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/wrappers/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/wrappers/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/wrappers/nodejs))
 - _AcraProxy_ - client-side daemon, running in a separate user / separate container, which acts as a database listener, redirecting all queries to AcraServer and, upon receiving results, feeding it back to the app. 
 
+![](Images/acra-data-flow.png)
+
 ## Data flow: reading data
 
-Reading data does not require a lot of modifications, just point the database address to AcraProxy and you're good to go:
+Acra design values simplicity as much as security. Reading data should not require a lot of modifications, just point the database address to AcraProxy and you're good to go:
 
 1. Application sends database request to AcraProxy, which pretends to be database listener. 
-2. AcraProxy sends that request to AcraServer via Secure Session (socket protection protocol). 
+2. AcraProxy sends that request to AcraServer via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). 
 3. AcraServer sends a request to the database, receives an answer. 
 4. If AcraServer, while parsing the answer, detects the presence of AcraStruct, AcraServer attempts to decrypt it and replace AcraStruct with plaintext result in the answer, adjusting answer's size. If decryption fails, AcraServer just forwards an answer as is.
 5. AcraServer returns data to AcraProxy, which in turn returns them to an application as if they'd come from the database itself.
@@ -25,7 +27,7 @@ Writing data requires:
   - Send it via AcraProxy connection through AcraServer if you need single entry point into your database.
   - Directly into the database if you'd like to decouple writes from reads and have less sensitive secrets in this part of code.
 
-// entity flow with microservice
+![](Images/acra-entities-with-extra-writer.png)
 
 The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-oriented architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present.
 
