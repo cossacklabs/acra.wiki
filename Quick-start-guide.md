@@ -120,7 +120,7 @@ default during install.
 ### Additional features: 
 
 * [Launching AcraServer in zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
-* [Controlling AcraServer behavior with poison records](https://github.com/cossacklabs/acra/wiki/Poison-records#controlling-acraserver-behavior-with-poison-records)
+* [Controlling AcraServer behavior with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion detection#controlling-acraserver-behavior-with-poison-records)
 
 # AcraProxy
 
