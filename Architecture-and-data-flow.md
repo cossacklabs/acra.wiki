@@ -28,9 +28,9 @@ Writing data requires:
   - Send it via AcraProxy connection through AcraServer if you need single entry point into your database.
   - Directly into the database if you'd like to decouple writes from reads and have less sensitive secrets in this part of code.
 
-![](Images/acra-entities-with-extra-writer.png)
+The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-oriented architecture, you can push writes directly to database where it's convenient, or thru AcraServer where it's present: 
 
-The beauty of Acra's design is that you don't need AcraServer and all the components to write the data. So, in case of microservice-oriented architecture, you could push writes directly to database where it's convenient, or thru AcraServer where it's present.
+![](Images/acra-entities-with-extra-writer.png)
 
 ## Data flow with zones: reading data
 
