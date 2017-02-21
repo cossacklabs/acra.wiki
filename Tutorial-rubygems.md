@@ -6,6 +6,8 @@ Here we will integrate AcraWriter to protect gem descriptions.
 
 This tutorial implies that you have AcraServer up'n'running and PostgreSQL up and running.
 
+You may browse the modified repository [here](https://github.com/cossacklabs/rubygems.org).
+
 ## Step 1. Clone repo
 ```
 git clone https://github.com/cossacklabs/rubygems.org.git
