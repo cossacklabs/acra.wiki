@@ -1,4 +1,12 @@
-# Clone repo
+# Integrating Acra with RubyGems
+
+This tutorial shows a typical process for integrating Acra into Ruby web app. More specifically, an app running on Ruby on Rails framework. It is based on popular example many Ruby users start their development learning with - [rubygems.org repository](https://github.com/rubygems/rubygems.org).
+
+Here we will integrate AcraWriter to protect gem descriptions.
+
+This tutorial implies that you have AcraServer up'n'running and PostgreSQL up and running.
+
+## Step 1. Clone repo
 ```
 git clone https://github.com/cossacklabs/rubygems.org.git
 ```
@@ -25,7 +33,8 @@ development:
   acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64
 ```
 
-# Use AcraType on fields that you want to encrypt
+## Use AcraType on fields that you want to encrypt
+
 Encrypt unresolved_name field in Dependency model
 ```
 # app/models/dependency.rb
