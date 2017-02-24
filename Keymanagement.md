@@ -44,7 +44,7 @@ this with `--output` argument):
 * folder 700
 * private keys 600
 
-## Generating / rotating only some of the keys
+## (Re)Generating only some of the keys
 
 ... is done via CLI parameters to `acra_genkeys`: 
 
