@@ -1,8 +1,9 @@
 # What is Acra?
 
-Acra is a transparent encryption daemon, built with certain special features:
+Acra is a database protection suite, built with certain special features:
 - several layers of access compartmentation to secrets to enforce better security and detect malicious behavior early.
 - special architecture, which enforces high level of usability for developers and security for the data their apps accumulate.
+- a one-point-of-trust, which ensures minimal attack surface, ability to inspect all traffic that touches attack surface and consistent risk management.
 
 Acra provides you with two components with distinct security roles: 
 - one (_AcraServer_) sits between your application and database, listens silently to all traffic coming from database, and, in correct conditions, decrypts payload.
@@ -53,12 +54,3 @@ Prerequisites:
   3. Write a row with AcraStruct into database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: if in response you see decrypted payload, the scheme works properly.
 - Read these docs well
 - Use it!
-
-## Acra availability and roadmap
-
-Current version of Acra was developed in close cooperation with one of our early adopters, and suited specifically for their technological stack - Python, GoLang and PostgreSQL. Right now it builds fairly consistently across most Debian Linux-based distros. We've ported AcraWriter libs to PHP, Node.js and Ruby during 'productisation' phase as well.
-
-Upon stabilizing core feature-set and infrastructure, we intend to expand: 
-- languages (maybe even via providing AcraStruct straight from Themis)
-- databases (mongodb, elastic and mysql planned)
-- OSes (at least more flavours of linux are planned)
