@@ -29,9 +29,7 @@ Installing Acra is fairly simple. While in future most of these actions might be
 Prerequisites: 
 - You have an application, written in either Ruby, Python, PHP, Node.js or GoLang, that runs on Linux machine. 
 - It talks to PostgreSQL database via some language-specific framework. **Use non-SSL mode for Acra, Acra will provide much more security for Acra-encrypted records and comparable security for non-Acra-encrypted**. 
-- Acra depends on Themis to use it's high-level cryptographic services via corresponding high-level wrapper, both have to be installed and tested. In order to build Themis, you will need to provide it with cryptographic primitives backend, `libssl-dev`/`libcrypto.so`. [Soon, the number of backends will expand](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors).
-
-You have Themis installed, and language wrapper for your language works (which means you have `libssl-dev` package installed, and `libcrypto.so` available).
+- You have Themis installed, and language wrapper for your language. Also, you have Themis' dependencies,  `libssl-dev` package installed, and `libcrypto.so` available in $PATH.
 
 **Quick start** ([read command reference for quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)]:
 - [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
@@ -56,3 +54,9 @@ You have Themis installed, and language wrapper for your language works (which m
   3. Write a row with AcraStruct into database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: if in response you see decrypted payload, the scheme works properly.
 - Read these docs well
 - Use it!
+
+# Acra and Themis
+
+Acra was built using Themis cryptographic library. Themis' cryptographic services, used via Go wrapper in AcraServer and AcraProxy, and corresponding language wrappers in AcraWriters, are high-level compositions of carefully chosen, well-known cryptographic primitives. 
+
+In the next versions, you will be able build Themis with different cryptographic backends (right now you can with OpenSSL, LibreSSL and Google's BoringSSL, but there's a number of experimental build methods for LibSodium, BearSSL and, even, CommonCrypto, available), this way either providing better security, or using implementations, which have passed industry-specific compliance audits, or fits hardware acceleration on your platform.
