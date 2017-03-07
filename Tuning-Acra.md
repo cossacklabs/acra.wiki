@@ -14,7 +14,7 @@ Acra was built to not only provide optimal security model out of the box but als
 
 ### Some performance metrics
 
-During feature freeze of [0.7.5](https://github.com/cossacklabs/acra/releases/tag/0.75) and when we were [researching insane memory leaks](https://www.cossacklabs.com/blog/investigating-go-memory-leaks.html), we did a few performance tests to understand how much performance penalty will Acra impose on full roundtrip to app and back. We wrote 10k rows, requested 10k requests:
+During feature freeze of [0.75](https://github.com/cossacklabs/acra/releases/tag/0.75) and when we were [researching insane memory leaks](https://www.cossacklabs.com/blog/investigating-go-memory-leaks.html), we did a few performance tests to understand how much performance penalty will Acra impose on full roundtrip to app and back. We wrote 10k rows, requested 10k requests:
 
 |-|read|write|
 |---|---|---|
