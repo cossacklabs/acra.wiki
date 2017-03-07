@@ -18,11 +18,13 @@ During feature freeze of [0.7.5](https://github.com/cossacklabs/acra/releases/ta
 
 |-|read|write|
 |---|---|---|
-|witout acra|6.263646909 sec|36.397444647 sec|
+|without acra|6.263646909 sec|36.397444647 sec|
 |without zone, no encrypted records|21.764239688 sec|-|
 |without zone, all encrypted records|34.915005008 sec|70.29645783|
 |with zone, no encrypted records|22.799269264 sec|-|
 |with zone, all encrypted records|37.159501001 sec| 74.951257645 sec|
+
+The goal was to never exceed 10x performance penalty (typical for using intepreted languages with random-quality libraries and poor concurrency). Writes are 2x slower, reads are 6 times slower max. It is worth mentioning that compiling [Themis](https://www.github.com/cossacklabs/themis), while changing [underlying cryptography backend](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors) to some more robust implementations of crypto primitives, can significantly improve Acra performance.
 
 ### Wholecell vs Injectedcell
 
