@@ -12,6 +12,18 @@ Acra was built to not only provide optimal security model out of the box but als
 
 ## Strategies for increased performance
 
+### Some performance metrics
+
+During feature freeze of [0.7.5](https://github.com/cossacklabs/acra/releases/tag/0.75) and when we were [researching insane memory leaks](https://www.cossacklabs.com/blog/investigating-go-memory-leaks.html), we did a few performance tests to understand how much performance penalty will Acra impose on full roundtrip to app and back. We wrote 10k rows, requested 10k requests:
+
+|-|read|write|
+|---|---|---|
+|witout acra|6.263646909 sec|36.397444647 sec|
+|without zone, no encrypted records|21.764239688 sec|-|
+|without zone, all encrypted records|34.915005008 sec|70.29645783|
+|with zone, no encrypted records|22.799269264 sec|-|
+|with zone, all encrypted records|37.159501001 sec| 74.951257645 sec|
+
 ### Wholecell vs Injectedcell
 
 - Performance-wise, `wholecell` is much faster than `injectedcell`, because it does not require scanning whole byte stream. 
