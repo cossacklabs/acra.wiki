@@ -37,7 +37,7 @@ After decrypting data utility can do next actions:
 
 By default, data will be placed in [hex](https://www.postgresql.org/docs/9.0/static/datatype-binary.html#AEN5110) format like `E'\\xDECRYPTED DATA'`. You can change the format to escape with `--escape` flag.
 
-**Note:** right now, rollback supports only [WholeCell](StorageModels) mode. [InjectedCell](StorageModels) support coming at some point, when he have a spare minute
+**Note:** right now, rollback supports only [WholeCell](Storage-Models) mode. [InjectedCell](StorageModels) support coming at some point, when he have a spare minute
 
 Here's `acra_rollback` CLI syntax:
 
