@@ -1,11 +1,11 @@
 # Getting started
 
-Get acquainted with the [documentation](https://www.github.com/cossacklabs/acra/wiki) to get going. There are some concepts you'd like to understand before proceeding even through this quick start guide.
+Get acquainted with the [documentation](https://www.github.com/cossacklabs/acra/wiki) to get going. There are some fundamental concepts that we highly advise you to understand before proceeding even with this quick start guide.
 
-Especially, take a look at [Architecture](Architecture-and-data-flow) once again.
+Please take another closer look at the [Architecture](Architecture-and-data-flow).
 
-- AcraServer and it's dependencies should stay on separate server / virtual machine. 
-- AcraProxy can run in container or in separate user on the same machine as main application. 
+- AcraServer and its dependencies should stay on a separate server / virtual machine. 
+- AcraProxy can run in a container or under separate user on the same machine as the main application. 
 
 # Install AcraServer
 
@@ -17,7 +17,7 @@ For each of the components, you will need the same set of dependencies.
 sudo apt-get install git golang libssl-dev make build-essential
 ```
 
-and set up your `$GOPATH` to somewhere where you will store the code.
+and set up your `$GOPATH` to someplace where you will store the code.
 
 ## Install [Themis](https://www.github.com/cossacklabs/themis) 
 
@@ -36,9 +36,9 @@ go get github.com/cossacklabs/acra/cmd/acra_genkeys
 
 Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Keymanagement#generating-acraserver--acraproxy-transport-keys) and distribute them across the infrastructure.
 
-## Set up environment for AcraServer
+## Set up the environment for AcraServer
 
-On a separate machine, create user for AcraServer:
+On a separate machine, create a user for AcraServer:
 ```
 sudo useradd -m acraserver
 sudo su acraserver
@@ -52,7 +52,7 @@ go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for acraserver
 
-Finally, you can run AcraServer now. 
+Now you can finally run AcraServer. 
 
 ## Running AcraServer
 
@@ -64,19 +64,19 @@ ssl = false
 
 ## Launching AcraServer
 
-> Warning. Syntax is subject to change in nearest version: right now it replicates first production prototype. If you bind anything to this syntax, mind of possible changes in nearest future.
+> Warning. The syntax is subject to change in the nearest version - right now it follows the first production prototype. If you bind anything to this syntax, remember about the possible changes in nearest future.
 
-> Warning. AcraServer works only when ssl=false in postgresql.conf
+> Warning. AcraServer only works when ssl=false in postgresql.conf
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 
 ```
 
-> You can complement command above with `--db_port=5432 -v` to adjust listener port and add logs to quickly get going. For all CLI parameters, please refer to corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
+> You can complement the command above with `--db_port=5432 -v` to adjust the listener port and add logs to get going quickly. For all the available CLI parameters, please refer to the corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
 
-Also you can run with options from config. You can copy example config 
+You can also run with the options from config. You can copy the example config 
 (`$REPO_DIR/configs/acraserver.conf` or from GOPATH 
-`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate yourself.
+`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate it yourself.
 
 ```
 $GOPATH/bin/acraserver --dumpflags > acraserver.conf
@@ -98,15 +98,15 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
 ```
 
-It is used as an identifier for Secure Session between AcraProxy and AcraServer, can be used to check the correctness of AcraProxy setup.
+It is used as an identifier for Secure Session between AcraProxy and AcraServer, and can also be used for checking the correctness of AcraProxy setup.
 
-### Listen on custom port
+### Listen on custom port:
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
 ```
 
-AcraServer listen port 9393 as default
+AcraServer listens to port 9393 by default.
 
 ### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
@@ -114,13 +114,12 @@ AcraServer listen port 9393 as default
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
 ```
 
-Before PostgreSQL 9 only `escape_bytea` mode was present. Now `hex` mode is 
-default during install.
+Before PostgreSQL 9 only `escape_bytea` mode was present. Now the `hex` mode is present by default during install.
 
 ### Additional features: 
 
-* [Launching AcraServer in zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
-* [Controlling AcraServer behavior with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion detection#controlling-acraserver-behavior-with-poison-records)
+* [Launching AcraServer in a zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
+* [Controlling AcraServer behaviour with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion detection#controlling-acraserver-behavior-with-poison-records)
 
 # AcraProxy
 
@@ -136,7 +135,7 @@ export GOPATH=`pwd`
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
-Place `someid` and `someid_server.pub` keys to .acrakeys directory for acraproxy
+Put `someid` and `someid_server.pub` keys into .acrakeys directory for acraproxy
 
 ## Running AcraProxy
 ```
@@ -147,9 +146,9 @@ AcraProxy is now listening on localhost port **9494**.
 
 # Write an app with AcraWriter
 
-Read a bit about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter). 
+Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter). 
 
-Create user for app
+Create a user for the app
 ```
 sudo useradd -m application
 sudo su application
@@ -157,8 +156,8 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-Copy AcraServer public key with suffix `_storage`for app.
-Write own or adapt our examples to your settings.
+Copy AcraServer public key with suffix `_storage` for the app.
+Write your own or adapt our examples to your settings.
 
 ```
 go get github.com/cossacklabs/acra/examples...
