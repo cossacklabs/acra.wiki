@@ -31,7 +31,7 @@ Prerequisites:
 - The application talks to PostgreSQL database via some language-specific framework. **Use non-SSL mode for Acra, Acra will provide much more security for Acra-encrypted records and comparable security for non-Acra-encrypted**. 
 - Themis and language wrapper for your language are installed on your machine. Also, you have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.
 
-**Quick start** ([read the reference for a quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)]:
+**Quick start** ([read the reference for a quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)):
 - [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
 - [Generate keypair](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys), which will identify this AcraProxy using `acra_genkeys` utility. AcraServer will recognise this AcraProxy instance by the (previously) specified <client_id>.
 - Deploy [AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter):
