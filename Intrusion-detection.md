@@ -1,18 +1,18 @@
-Let's make a few steps back to see the bigger picture: client application generates requests, sends them through the chain of Acra services to receive plaintext decrypts in the end. 
+Let's take a few steps back to see the bigger picture: the client application generates requests and sends them through the chain of Acra's services to receive decrypted plaintext in the end. 
 
-What if attackers compromise the app deep enough to alter it's behavior? From simple SQL injection to remote/local code execution errors, there are threats which make your application a risk source once it's compromised. Our idea is that since AcraServer is the only entity which decrypts senstive data and sees all requests to it, it is AcraServer's responsibility to tell good behavior from bad and take appropriate source of action.
+What if the attackers compromise the app deep enough to alter its behaviour? From a simple SQL injection to remote/local code execution errors, there are threats, which make your application a source of risk once it's compromised. Our idea is that since AcraServer is the only entity that decrypts sensitive data and sees all the requests to it, it is AcraServer's responsibility to tell good behaviour from bad and to take appropriate action.
 
 ## Poison records
 
-Poison records are specifically crafted records, which users never query, yet they are included in outputs of `SELECT *` requests, and, upon passing AcraServer, informs it of untypical behavior. The goal is simple - detect adversaries who will try to download full tables / full database from application server or run full scans in their injected queries.
+Poison records are specifically crafted records, which users never query, yet they are included in the outputs of `SELECT *` requests, and, upon passing AcraServer, inform it of untypical behaviour. The goal is simple - detect adversaries trying to download full tables / full database from the application server or trying to run full scans in their injected queries.
 
-Poison records is a first of many database self-defense features planned for Acra.
+Poison records is the first of many database self-defense features planned for Acra.
 
-**The idea**: in a regular environment, users never query all records will full-scan requests, and their selects are filtered by certain WHERE clauses. If this is your case, poison records are for you. Poison record is a flawed AcraStruct, encrypted with a special zone key. This design ensures that matching happens on cryptographic layer, but without significant computational expenses.
+**The idea**: in a regular environment, users never query all the records will full-scan requests, and their select statements are filtered by certain WHERE clauses. If this is your case, using poison records is for you. Poison record is a flawed AcraStruct, encrypted with a special zone key. This design ensures that matching happens in the cryptographic layer, but without significant computational expenses.
 
 ## How does it work? 
 
-AcraServer's key storage contains special key, which is used to recognize poison records. This key is generated either after any query passes through Acra server, or upon running poison record generation utility `acra_genpoisonrecord` (but you will have to move keys into Acra server's key directory manually).
+AcraServer's key storage contains special key, which is used for recognition of poison records. This key is generated either after a query passes through Acra server, or upon running poison record generation utility `acra_genpoisonrecord` (but you will have to move keys into Acra server's key directory manually).
 
 ## How to use poison records?
 
@@ -30,23 +30,23 @@ Running:
 $GOPATH/bin/acra_genpoisonrecord
 ```
 
-In output you will get something like:
+Your output you will look something like this:
 
 ```
 IiIiIiIiIiJVRUMyAAAALQ82fbECADRBA5i8JVvnrhnoazCXTtw2pce45Yo5su+HNDEOD5EgJwQmVAAAAAABAUAMAAAAEAAAACAAAABebWIj5GhhfAQ0lLAUrahrjcuI9Yjb14QFGaPBamWDVuq/EiAu8peBK17tpzuD+EDhOnyn1A5dUVAvhIlwAAAAAAAAAAABAUAMAAAAEAAAAEQAAACVs0EIAERyZhAD4FKSAaJqyMUTZ1tt97XDSxIwG+A5Njvd5q7aISgVQmhD6Fdgsnp98OkRSqSbK3ykgPwBIlFhCwm/Zcz5DRCDu+LV+1LDBPHwSgPS3o+OnOck5CXz8r0=
 ```
 
-It's base64 encoded poison record that you should decode and insert into your data in db as binary data
+It's base64 encoded poison record that you should decode and insert into your data in the database as binary data.
 
 **NOTE**: For `acra_genpoisonrecord` to work, key folder has to have proper permissions (as set originally by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
 * folder 700
 * private keys 600
 
-It is desireable to keep this utility and corresponding keys on AcraServer.
+It is desirable to keep this utility and the corresponding keys on AcraServer.
 
-## Controlling AcraServer behavior with Poison records
+## Controlling AcraServer behaviour with Poison records
 
-Poison records are useful signals to control system behavior: 
+Poison records are useful signals for controlling the system behavior: 
 
 * Shut down if poison record is detected:
 
@@ -54,7 +54,7 @@ Poison records are useful signals to control system behavior:
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonshutdown
 ```
 
-* Run a script if poison record is matched in input stream:
+* Run a script if poison record is matched in the input stream:
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file
@@ -68,7 +68,7 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file --poison
 
 ## Some notes
 
-`acra_genpoisonrecord` has additional parameter `--data_length` that will change the size of generated random data in poison record. You should use this option to adapt data inside poison records to your typical data. Ideally, poison records should look like any other record in your database. And if you store data 1k-2k then you should use this option:
+`acra_genpoisonrecord` has additional parameter `--data_length` that will change the size of generated random data in the poison record. You should use this option to adapt the data inside poison records to your typical data. Ideally, poison records should look like any other record in your database. And if you store 1k-2k data, you should use this option:
 
 ```
 $GOPATH/bin/acra_genpoisonrecord --data_length=100500
