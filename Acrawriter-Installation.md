@@ -1,8 +1,8 @@
 # Installing AcraWriter - Building AcraWriter for your language
 
-Acra uses [Themis](https://www.github.com/cossacklabs/themis) to perform cryptographic computations. AcraWriter is basically Themis + high level code to generate [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from input data and public key.
+Acra uses [Themis](https://www.github.com/cossacklabs/themis) for performing cryptographic computations. AcraWriter is basically Themis + high level code that generates [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from input data and public key.
 
-There are many languages / architectures Themis supports, and eventually most of them will support Acra, too. 
+There are many languages / architectures supported by Themis, and eventually, most of them will support Acra, too. 
 
 # Common steps
 
@@ -127,8 +127,8 @@ Output
 ```
 work
 ```
-Now use `acra/wrappers/php/acrawriter.php` in your project. In the future 
-`acrawriter` will contain composer.json and added to packagist
+Now use `acra/wrappers/php/acrawriter.php` in your project. In future 
+`acrawriter` will contain composer.json and will be added to packagist.
 
 ## Examples
 [With zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example_with_zone.php) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example.php)
