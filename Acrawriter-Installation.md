@@ -1,4 +1,4 @@
-# Installing AcraWriter
+# Installing AcraWriter - Building AcraWriter for your language
 
 Acra uses [Themis](https://www.github.com/cossacklabs/themis) to perform cryptographic computations. AcraWriter is basically Themis + high level code to generate [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from input data and public key.
 
