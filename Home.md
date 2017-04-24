@@ -24,7 +24,7 @@ Security design goals are rather simple (the guarantees are further explained an
 
 ## Getting started with Acra
 
-Installing Acra is fairly simple. While in future most of these actions might be covered by package installer, early adopters will need to explore this by hand, like our fathers did when conquered new continents. 
+Installing Acra is fairly simple. While in future most of these actions might be covered by package installer, early adopters will need to explore this by hand, like our fathers did when they conquered new continents. 
 
 Prerequisites: 
 - An application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
