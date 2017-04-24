@@ -1,10 +1,10 @@
 # Integrating Acra with DjangoProject
 
-This tutorial shows a typical process for integrating Acra into Python web app. More specifically, an app running on Django framework. It is based on popular example many Django users start their development journey with - [djangoproject.com repository](https://github.com/django/djangoproject.com). 
+This tutorial shows a typical process for integrating Acra into a Python web app. More specifically - an app running on Django framework. It is based on the popular example many Django users start their development journey with - [djangoproject.com repository](https://github.com/django/djangoproject.com). 
 
-Here we will integrate AcraWriter to protect blog posts. 
+We will be integrating AcraWriter to protect blog posts. 
 
-This tutorial implies that you have AcraServer up'n'running and PostgreSQL up and running.
+This tutorial implies that you have both AcraServer and PostgreSQL up and running.
 
 You may browse the modified repository [here](https://github.com/django/djangoproject.com).
 
@@ -97,4 +97,4 @@ Sphinx==1.4.9
 acrawriter==1.0.0
 ```
 
-## Voila!
+## Voila! You've integrated Acra.
