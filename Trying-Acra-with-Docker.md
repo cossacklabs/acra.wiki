@@ -1,16 +1,16 @@
 # Acra vs Docker
 
-Reading through the docs, what about my precious beloved containers, you might ask? The answer is yes you can - it works with Docker, we've put some effort to help you run Acra within Docker, yet we do not advise to do this in production environments. 
+If you've reached this far in reading the docs, you might start wondering -  what about my beloved containers?Can I use them? The answer is yes you can. Acra works with Docker as we've put some effort into helping you run Acra within Docker. However, we don't advise doing this in the real-world production environments. 
 
-This is why this document is called Trying Acra with Docker, not Using Acra with Docker in production. 
+This is why this document is called "Trying Acra with Docker", not "Using Acra with Docker in Production". 
 
 ## Precautions
 
-**Storing keys safely is problematic**. Why is that? Because Docker is immutable, and zones/keys are not. Which means you might want to attach some storage and end up keeping keys accessible to attackers. There are multiple ways to solve this problem, and we will address it in future releases in a convenient, yet secure fashion. Just not yet.
+**Safely storing the keys is problematic**. Why is that so? Because Docker is immutable, and zones/keys are not. This means you might want to attach some storage and end up leaving keys accessible to attackers. There are multiple ways to solve this problem, and we will address it in future releases in a convenient, yet secure fashion. Just not yet.
 
 ## Using Acra in Docker
 
-This example relies on pre-made config files and pre-made examples. They're rather simple, and posess no magic: you can use them as reference when integrating Acra into your application.
+This example relies on pre-made config files and pre-made examples. They're rather simple, and possess no magic: you can use them as a reference when integrating Acra into your application.
 
 ### Download Acra
 ```
@@ -34,11 +34,11 @@ docker-compose -f docker/docker-compose.yml up -d
 * `-f` use specified docker-compose.yml file
 * `-d` run in background
 
-After running this command, you will have running postgresql with `postgres:postgres` user:password with forwarded 5432 port, acraserver with keys that you generated above and acraproxy which forward port 9494
+After executing this command, you will have a running postgresql with `postgres:postgres` user:password with forwarded 5432 port, acraserver with keys that you generated above, and acraproxy that forwards port 9494.
 
-By default, Docker will create 3 containers with next names: `docker_acraserver_1`, `docker_acraproxy_1` and `docker_pg_1`
+By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acraproxy_1`, and `docker_pg_1`
 
-### Install example application dependencies
+### Install the example application dependencies:
 ```
 python3 -m venv acra_env
 source acra_env/bin/activate
@@ -48,12 +48,12 @@ cd -
 pip install -r examples/python/requirements.txt
 ```
 
-### Create database
+### Create a database:
 ```
 echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres
 ```
 
-### Usage without zones
+### Use without zones:
 
 **Print data in db**
 ```
@@ -77,31 +77,31 @@ python examples/python/save_without_zone.py --public_key=.acrakeys/client_storag
 
 You will see some unreadable data like `b'""""""""UEC2\x00\x00\x00-d\x18e\xbc\x03.\x9fi\xecc\xbb\xfe\xa0...`
 
-To be sure that data is really encrypted, you can connect to db directly and make pure `select`
-in psql terminal:
+To be sure that the data is really encrypted, you can connect to the databaseb directly and make pure `select`
+in the psql terminal:
 ```
 echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
 ```
 
-It's encrypted data. Let's read data through acraproxy by **specifying port 9494 instead 5432**
+Not it is encrypted data. Let's read the data through acraproxy by **specifying port 9494 instead of 5432**
 
 ```
 python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
 ```
 
-Now you will see decrypted data via Acra in `data` column like `b'data1'`
+Now you will see the decrypted data via Acra in the `data` column, i.e. `b'data1'`
 
 ### Using Acra in Docker with zones
 
-**WARNING**: Before executing shutdown previous containers `docker-compose -f docker/docker-compose.yml down`
+**WARNING**: Shutdown previous containers first! Use: `docker-compose -f docker/docker-compose.yml down`
 
-To running AcraServer with zone support we should use another .yml file:
+To AcraServer with zone support, we should use another .yml file:
 
 ```
 docker-compose -f docker/docker-compose-with-zones.yml up -d
 ```
 
-This command does the same as above, but AcraProxy will forward one more port: 9191. This port should be used for requests to http api (adding [zones](Zones))
+This command does the same thing as the command above, but AcraProxy will forward one more port: 9191. This port should be used for requests to http api (adding [zones](Zones))
 
 **Create database**
 
@@ -132,7 +132,7 @@ zone: DDDDDDDDmufclpqHJfnTDJZW
 saved with zone: DDDDDDDDmufclpqHJfnTDJZW
 ```
 
-This script made request to http api of Acraserver through Acraproxy to add a new zone and used response (zone id and zone public key) for encrypting data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is zone id that should used for [fetching decrypted data](AcraProxy-and-AcraWriter#reading) via Acraserver.
+This script made a request to http api of Acraserver through Acraproxy to add a new zone, and used response (zone id and zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the zone id that should be used for [fetching decrypted data](AcraProxy-and-AcraWriter#reading) via Acraserver.
 
 **Let's print the data now**
 ```
@@ -145,31 +145,31 @@ id  - zone - data -   raw_data
 ```
 Here `b'without zone'` is hardcoded string in example script for demonstrating usage without zones. 
 
-**Let's try print using Acraproxy port 9494**
+**Let's try print for using Acraproxy port 9494**
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
 ```
-We will see the same because Acraserver can't match zone id and decrypt data. The only logging that happens now happens on AcraServer to make sure that attackers will not be able to figure out what in their attempts fails the decryption.
+We will see that nothing happened because AcraServer now fails to match zone id and so it doesn't decrypt the data. The only logging that happens now happens on AcraServer. This needs to be done to make sure that the attackers will not be able to figure out what exactly is wrong with their attempts to perform decryption.
 
-**Let's try print using Acraproxy port 9494 and pass correct zone id**
+**Let's try print for using Acraproxy port 9494 and passing the correct zone id**
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
 ```
-*Note: use your generated zone id here, it should be different than one in example*
+*Note: Use your own generated zone id here, it should be different than the one in the example*
 
-Now we can see decrypted data:
+Now we can see the decrypted data:
 ```
 use zone_id:  DDDDDDDDmufclpqHJfnTDJZW
 id  - zone - data -   raw_data
 92075 - b'DDDDDDDDmufclpqHJfnTDJZW' - data1 - (zone: DDDDDDDDmufclpqHJfnTDJZW) - data1
 ```
 
-Let's see how data is stored in db:
+Let's see how the data is stored in the database:
 ```
 echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
 ```
 
-Now let's try print data with incorrect zone id through Acraproxy:
+Now let's try print for the data with incorrect zone id through Acraproxy:
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
 ```
@@ -177,5 +177,4 @@ You will see that Acraserver couldn't decrypt and passed the data as is.
 
 ## Important: key distribution
 
-In this example we generated keys via `go run cmd/acra_genkeys/acra_genkeys.go` and then this keys was copied to Acraserver and Acraproxy containers. Additionaly Acraproxy deleted all unneeded keys (private keys that should 
-store only Acraserver). After that all keys should be stored only on Acraserver side because only AcraServer should access and manipulate these keys. And no one should have access to private keys of Acraserver, they're the crown of jewels of the whole trust model.
+In this example we generated the keys via `go run cmd/acra_genkeys/acra_genkeys.go`, and then these keys were copied to Acraserver and Acraproxy containers. Additionally, Acraproxy deleted all the no longer needed keys (private keys that should only be stored by Acraserver). After that, all the keys should only be stored on the Acraserver's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of Acraserver as they are the crown jewels of the whole trust model.
