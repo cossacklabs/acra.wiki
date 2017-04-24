@@ -23,7 +23,7 @@ cd acra
 go run cmd/acra_genkeys/acra_genkeys.go
 ```
 
-### Start Acraserver, Acraproxy, Postgresql
+### Start AcraServer, Acraproxy, PostgreSQL
 
 ... in separate Docker containers. 
 
@@ -34,7 +34,7 @@ docker-compose -f docker/docker-compose.yml up -d
 * `-f` use specified docker-compose.yml file
 * `-d` run in background
 
-After executing this command, you will have a running postgresql with `postgres:postgres` user:password with forwarded 5432 port, acraserver with keys that you generated above, and acraproxy that forwards port 9494.
+After executing this command, you will have a running PostgreSQL with `postgres:postgres` user:password with forwarded 5432 port, AcraServer with keys that you generated above, and AcraProxy that forwards port 9494.
 
 By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acraproxy_1`, and `docker_pg_1`
 
@@ -77,13 +77,13 @@ python examples/python/save_without_zone.py --public_key=.acrakeys/client_storag
 
 You will see some unreadable data like `b'""""""""UEC2\x00\x00\x00-d\x18e\xbc\x03.\x9fi\xecc\xbb\xfe\xa0...`
 
-To be sure that the data is really encrypted, you can connect to the databaseb directly and make pure `select`
+To be sure that the data is really encrypted, you can connect to the database directly and make pure `select`
 in the psql terminal:
 ```
 echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
 ```
 
-Not it is encrypted data. Let's read the data through acraproxy by **specifying port 9494 instead of 5432**
+Not it is encrypted data. Let's read the data through AcraProxy by **specifying port 9494 instead of 5432**
 
 ```
 python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
@@ -101,7 +101,7 @@ To AcraServer with zone support, we should use another .yml file:
 docker-compose -f docker/docker-compose-with-zones.yml up -d
 ```
 
-This command does the same thing as the command above, but AcraProxy will forward one more port: 9191. This port should be used for requests to http api (adding [zones](Zones))
+This command does the same thing as the command above, but AcraProxy will forward one more port: 9191. This port should be used for requests to HTTP API (adding [zones](Zones))
 
 **Create database**
 
@@ -132,7 +132,7 @@ zone: DDDDDDDDmufclpqHJfnTDJZW
 saved with zone: DDDDDDDDmufclpqHJfnTDJZW
 ```
 
-This script made a request to http api of Acraserver through Acraproxy to add a new zone, and used response (zone id and zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the zone id that should be used for [fetching decrypted data](AcraProxy-and-AcraWriter#reading) via Acraserver.
+This script made a request to HTTP API of AcraServer through AcraProxy to add a new zone and used response (zone id and zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the zone id that should be used for [fetching decrypted data](AcraProxy-and-AcraWriter#reading) via AcraServer.
 
 **Let's print the data now**
 ```
@@ -145,13 +145,13 @@ id  - zone - data -   raw_data
 ```
 Here `b'without zone'` is hardcoded string in example script for demonstrating usage without zones. 
 
-**Let's try print for using Acraproxy port 9494**
+**Let's try print for using AcraProxy port 9494**
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
 ```
 We will see that nothing happened because AcraServer now fails to match zone id and so it doesn't decrypt the data. The only logging that happens now happens on AcraServer. This needs to be done to make sure that the attackers will not be able to figure out what exactly is wrong with their attempts to perform decryption.
 
-**Let's try print for using Acraproxy port 9494 and passing the correct zone id**
+**Let's try print for using AcraProxy port 9494 and passing the correct zone id**
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
 ```
@@ -169,12 +169,12 @@ Let's see how the data is stored in the database:
 echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
 ```
 
-Now let's try print for the data with incorrect zone id through Acraproxy:
+Now let's try print for the data with incorrect zone id through AcraProxy:
 ```
 python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
 ```
-You will see that Acraserver couldn't decrypt and passed the data as is.
+You will see that AcraServer couldn't decrypt and passed the data as is.
 
 ## Important: key distribution
 
-In this example we generated the keys via `go run cmd/acra_genkeys/acra_genkeys.go`, and then these keys were copied to Acraserver and Acraproxy containers. Additionally, Acraproxy deleted all the no longer needed keys (private keys that should only be stored by Acraserver). After that, all the keys should only be stored on the Acraserver's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of Acraserver as they are the crown jewels of the whole trust model.
+In this example, we generated the keys via `go run cmd/acra_genkeys/acra_genkeys.go`, and then these keys were copied to AcraServer and AcraProxy containers. Additionally, AcraProxy deleted all the no longer needed keys (private keys that should only be stored on the AcraServer's side). After that, all the keys should only be stored on the AcraServer's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of AcraServer as they are the crown jewels of the whole trust model.
