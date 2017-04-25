@@ -22,7 +22,7 @@ To generate the keys for AcraServer and AcraProxy:
 $GOPATH/bin/acra_genkeys --client_id=someid
 ```
 
-Run this on AcraServer to make sure that private keys for Acra never go outside of the server.
+Carry out this operation on the machine with AcraServer to make sure that private keys for Acra never leak from the server.
 
 The generator will generate and place 4 keys to the .acrakeys directory (you can change 
 this with `--output` argument):
