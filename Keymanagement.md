@@ -24,7 +24,7 @@ $GOPATH/bin/acra_genkeys --client_id=someid
 
 Carry out this operation on the machine with AcraServer to make sure that private keys for Acra never leak outside from the server.
 
-The generator will generate and place 4 keys to the .acrakeys directory (you can change 
+The generator will generate and place 6 keys to the .acrakeys directory (you can change 
 this with `--output` argument):
 
 ```
