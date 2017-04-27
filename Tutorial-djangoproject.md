@@ -4,7 +4,7 @@ This tutorial shows a typical process for integrating Acra into a Python web app
 
 We will be integrating AcraWriter to protect blog posts. 
 
-This tutorial implies that you have both AcraServer and PostgreSQL up and running.
+This tutorial assumes that you have both AcraServer and PostgreSQL up and running.
 
 You may browse the modified repository [here](https://github.com/django/djangoproject.com).
 
