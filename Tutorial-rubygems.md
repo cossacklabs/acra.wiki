@@ -1,10 +1,10 @@
 # Integrating Acra with RubyGems
 
-This tutorial shows a typical process for integrating Acra into Ruby web app. More specifically, an app running on Ruby on Rails framework. It is based on popular example many Ruby users start their development learning with - [rubygems.org repository](https://github.com/rubygems/rubygems.org).
+This tutorial shows a typical process of integrating Acra into a Ruby web app (more specifically, an app running on Ruby on Rails framework). It is based on the popular example many Ruby users start their development learning with - [rubygems.org repository](https://github.com/rubygems/rubygems.org).
 
-Here we will integrate AcraWriter to protect gem descriptions.
+Here we will integrate AcraWriter to protect the gem descriptions.
 
-This tutorial implies that you have AcraServer up'n'running and PostgreSQL up and running.
+This tutorial assumes that you have both AcraServer and PostgreSQL up and running.
 
 You may browse the modified repository [here](https://github.com/cossacklabs/rubygems.org).
 
@@ -12,13 +12,13 @@ You may browse the modified repository [here](https://github.com/cossacklabs/rub
 ```
 git clone https://github.com/cossacklabs/rubygems.org.git
 ```
-## Step 2. Install acrawriter
-[Install acrawriter how-to](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation#ruby)
+## Step 2. Install AcraWriter
+[AcraWriter installation how-to](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation#ruby)
 
-## Step 2-bis. Install activerecord_acrawriter
-This gem adds new type to active record for transparent encryption
+## Step 2.1 Install activerecord_acrawriter
+This gem adds a new type to Active Record for transparent encryption
 
-*Note: works only with ruby > 2.2 because active record has such requirement*
+*Note: works only with Ruby > 2.2 because that is requirement by Active Record*
 ```
 sudo apt install ruby ruby-dev
 git clone https://github.com/cossacklabs/acra.git
@@ -35,9 +35,9 @@ development:
   acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64
 ```
 
-## Step 4. Use AcraType on fields that you want to encrypt
+## Step 4. Use AcraType on the fields that you want to encrypt
 
-Encrypt unresolved_name field in Dependency model
+Encrypt unresolved_name field in Dependency model:
 ```
 # app/models/dependency.rb
 require 'activerecord_acrawriter'
@@ -48,7 +48,7 @@ class Dependency < ActiveRecord::Base
     . . .
 ```
 
-Encrypt authors, description and summary fields in Version model
+Encrypt authors, description, and summary fields in the Version model:
 ```
 require 'activerecord_acrawriter'
 . . .
@@ -70,7 +70,7 @@ class Version < ActiveRecord::Base
     attribute :summary, AcraType.new
 ```
 
-## Step 5. Add activerecord_acrawriter to Gemfile
+## Step 5. Add activerecord_acrawriter to Gemfile:
 ```
 . . .
 gem 'sprockets-rails', '~> 3.1.0'
@@ -83,4 +83,5 @@ group :development, :test do
 end
 . . .
 ```
-# Done
+# Finish
+Congratulations, you've integrated Acra with Ruby Gems.
