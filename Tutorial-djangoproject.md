@@ -14,7 +14,7 @@ You may browse the modified repository [here](https://github.com/django/djangopr
 git clone https://github.com/django/djangoproject.com.git
 ```
 
-## Step 2. Install Acrawriter
+## Step 2. Install AcraWriter
 ```
 pip install acrawriter
 ```
@@ -89,7 +89,7 @@ Now your app should connect to local AcraProxy. Run AcraProxy on the same port a
 }
 ```
 
-## Step 7. Add acrawriter to requirements/common.txt
+## Step 7. Add AcraWriter to requirements/common.txt
 ```
 . . .
 stripe==1.43.0
