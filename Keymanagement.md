@@ -38,7 +38,7 @@ this with `--output` argument):
 
 - **AcraProxy**: Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
 - **AcraServer**: Put `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;
-- **AcraWriter**: Put `.acrakeys/someid_storage.pub` to any folder where your AcraWriter's function can access it.
+- **AcraWriter**: Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's function can access it.
 
 **NOTE**: For `acra` to work properly, the key folders have to have proper permissions as set by `acra_genkeys`:
 * folder 700
