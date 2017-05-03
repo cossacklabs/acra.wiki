@@ -16,7 +16,7 @@ One of the key design goals for Acra was to ensure that engineering behind the s
 - high level of abstraction in the database usage patterns in the app code.
 
 Security design goals are rather simple (the guarantees are further explained and explored in [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)): 
-- No amount of data and/or secrets leaked from AcraServer could be sufficient for decryption of the data stolen from the database. This should be achieved through cryptography rather than through general system design. 
+- No amount of data and/or secrets leaked from AcraProxy and database server could be sufficient for decryption of the data stolen from the database. This should be achieved through cryptography rather than through general system design. 
 - Sometimes even a well-behaved and trusted client (which is supposed to receive decrypted responses from AcraServer) might become compromised. However, any alteration of the app's data consumption in an unauthorised manner should be noticed, reported and prevented: 
    - Acra provides a number of alarm triggers to detect potentially suspicious behaviour and requests from the application. Those triggers are configurable and allow creating unique sets of detection rules specific to the workflow and the app.
    - Acra provides a number of panic scripts, which either shut down the decryption, shut down the database connection, or provide other threat isolation methods.
