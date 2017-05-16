@@ -48,7 +48,7 @@ Prerequisites:
 - Integrate AcraWriter: 
   - Make `client_id_storage.pub` accessible to AcraWriter code. 
   - Integrate AcraWriter closely following the [examples](https://github.com/cossacklabs/acra/tree/master/examples) and using either AcraProxy (if available on this machine) or direct database connection.
-- Testing everything: 
+- Test everything: 
   1. Connect AcraProxy to AcraServer, send a regular request to your database through AcraProxy. _Result_: If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
   2. Upon integrating AcraWriter into your code, try generating an AcraStruct from some payload. _Result_: If you succeed in running AcraWriter code, Themis library is installed properly and some of the keys are located in the expected place. 
   3. Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: If you see decrypted payload in the response, the scheme works properly.
