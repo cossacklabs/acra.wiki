@@ -77,7 +77,7 @@ python examples/python/save_without_zone.py --public_key=.acrakeys/client_storag
 
 You will see some unreadable data like `b'""""""""UEC2\x00\x00\x00-d\x18e\xbc\x03.\x9fi\xecc\xbb\xfe\xa0...`
 
-To be sure that the data is really encrypted, you can connect to the database directly and make pure `select`
+To make sure that the data is really encrypted, you can connect to the database directly and make pure `select`
 in the psql terminal:
 ```
 echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
