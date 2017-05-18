@@ -83,7 +83,7 @@ in the psql terminal:
 echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
 ```
 
-Not it is encrypted data. Let's read the data through AcraProxy by **specifying port 9494 instead of 5432**
+Now it is encrypted data. Let's read the data through AcraProxy by **specifying port 9494 instead of 5432**
 
 ```
 python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
