@@ -95,7 +95,7 @@ Now you will see the decrypted data via Acra in the `data` column, i.e. `b'data1
 
 **WARNING**: Shutdown previous containers first! Use: `docker-compose -f docker/docker-compose.yml down`
 
-To AcraServer with zone support, we should use another .yml file:
+To start AcraServer with zone support, we should use another .yml file:
 
 ```
 docker-compose -f docker/docker-compose-with-zones.yml up -d
