@@ -1,6 +1,6 @@
 # Acra vs Docker
 
-If you've reached this far in reading the docs, you might start wondering -  what about my beloved containers? Can I use them? The answer is yes you can. Acra works with Docker as we've put some effort into helping you run Acra within Docker. However, we don't advise doing this in the real-world production environments. 
+If you've reached this far in reading the docs, you might start wondering -  what about using containers? The answer is yes you can use them. Acra works with Docker as we've put some effort into helping you run Acra within Docker. However, we don't advise doing this in the real-world production environments. 
 
 This is why this document is called "Trying Acra with Docker", not "Using Acra with Docker in Production". 
 
