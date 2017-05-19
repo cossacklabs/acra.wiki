@@ -57,7 +57,7 @@ echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U p
 
 **Print data in db**
 ```
-python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
 ```
 
 You should see nothing.
@@ -65,14 +65,14 @@ You should see nothing.
 **Let's add some data!**
 
 ```
-python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
-python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data2"
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data2"
 ```
 
 And print now:
 
 ```
-python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
 ```
 
 You will see some unreadable data like `b'""""""""UEC2\x00\x00\x00-d\x18e\xbc\x03.\x9fi\xecc\xbb\xfe\xa0...`
@@ -86,7 +86,7 @@ echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostg
 Now it is encrypted data. Let's read the data through AcraProxy by **specifying port 9494 instead of 5432**
 
 ```
-python examples/python/save_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
 ```
 
 Now you will see the decrypted data via Acra in the `data` column, i.e. `b'data1'`
@@ -111,17 +111,17 @@ echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U p
 
 **Print data in db**
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
 ```
 
 Should be nothing
 
 **Let's now add some data**
 
-Let's run a python script `save_with_zone.py` for that:
+Let's run a python script `example_with_zone.py` for that:
 
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
 ```
 
 This script will print:
@@ -136,7 +136,7 @@ This script made a request to HTTP API of AcraServer through AcraProxy to add a 
 
 **Let's print the data now**
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
 ```
 We should see something like:
 ```
@@ -147,13 +147,13 @@ Here `b'without zone'` is hardcoded string in example script for demonstrating u
 
 **Let's try print for using AcraProxy port 9494**
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
 ```
 We will see that nothing happened because AcraServer now fails to match Zone ID and so it doesn't decrypt the data. The only logging that happens now happens on AcraServer. This needs to be done to make sure that the attackers will not be able to figure out what exactly is wrong with their attempts to perform decryption.
 
 **Let's try print for using AcraProxy port 9494 and passing the correct Zone ID**
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
 ```
 *Note: Use your own generated Zone ID here, it should be different than the one in the example*
 
@@ -171,7 +171,7 @@ echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Upostgres
 
 Now let's try print for the data with incorrect Zone ID through AcraProxy:
 ```
-python examples/python/save_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
 ```
 You will see that AcraServer couldn't decrypt and passed the data as is.
 
