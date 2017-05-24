@@ -6,7 +6,7 @@ We will be integrating AcraWriter to protect blog posts.
 
 This tutorial assumes that you have both AcraServer and PostgreSQL up and running.
 
-You may browse the modified repository [here](https://github.com/django/djangoproject.com).
+You may browse the modified repository [here](https://github.com/cossacklabs/djangoproject.com).
 
 
 ## Step 1. Clone repo
