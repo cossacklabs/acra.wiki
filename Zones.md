@@ -4,7 +4,7 @@ Zones are the way to cryptographically compartmentalise records in an already-en
 
 The idea is very simple (yet quite specific to some use-cases): when we store sensitive data, it's frequently related to users / companies / some other binding entities. These entities could be described through some real-world identifiers, or (preferably) random identifiers, which have no computable relationship with the protected data.
 
-Acra uses this identifier to also identify, which key to use for decryption of a corresponding AcraStruct. 
+Acra uses this identifier to also identify which key to use for decryption of a corresponding AcraStruct. 
 
 ## How zones work
 
