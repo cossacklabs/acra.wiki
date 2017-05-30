@@ -8,7 +8,7 @@ Acra uses this identifier to also identify, which key to use for decryption of a
 
 ## How zones work
 
-When analysing the database output stream, Acra server searches for certain strings called Zone IDs. They let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs. It will only work if the user explicitly formats the output for Zone ID to precede the AcraStruct.
+When analysing the database output stream, Acra Server searches for certain strings called Zone IDs. They let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs. It will only work if the user explicitly formats the output for Zone ID to precede the AcraStruct.
 
 ## Default zone
 
