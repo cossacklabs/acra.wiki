@@ -210,7 +210,118 @@ AcraWriter comes into play next. It is basically [Themis](https://www.github.com
 
 AcraWriter should have AcraServer's public key. This is necessary for encryption of AcraStructs in such a way that would only be read by AcraServer.
 
+And AcraServer’s public key(s) to the public storage keys need to be given to AcraWriter. This is used for decryption of AcraStructs that AcraWriter has produced.
+Put `.acrakeys/yourID_storage.pub` into any folder where your AcraWriter's function can access it.
 
+To continue with the correct key distribution for our purposes, you need to save AcraServer’s public key to settings as `ACRA_SERVER_PUBLIC_KEY` through executing the following:
+
+```
+# djangoproject/settings/common.py
+import json
+import os
+from base64 import b64decode
+.
+.
+.
+ACRA_SERVER_PUBLIC_KEY = b64decode(SECRETS.get('acra_server_public_key'))
+```
+
+This AcraServer public key needs to be copied and pasted into a conf/secrets.json created for this purpose in a form of a base64 string:
+
+```
+{
+    . . .
+    "acra_server_public_key": "VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T"
+    . . .
+}
+
+```
+
+Next, use model fields from acrawriter.django module:
+
+```
+# blog/models.py
+. . .
+import acrawriter.django
+. . .
+
+class Entry(models.Model):
+    . . .
+    headline = acrawriter.django.CharField(max_length=200)
+    summary = acrawriter.django.TextField()
+    summary_html = acrawriter.django.TextField()
+    body = acrawriter.django.TextField()
+    body_html = acrawriter.django.TextField()
+    author = acrawriter.django.CharField(max_length=100)
+    . . .
+
+```
+
+Continued:
+
+```
+# members/models.py
+. . .
+import acrawriter.django
+. . . 
+ 
+ 
+class IndividualMember(models.Model):
+    email = acrawriter.django.EmailField(unique=True)
+    contact_email = acrawriter.django.EmailField()
+    billing_email = acrawriter.django.EmailField(blank=True, help_text='If different from contact email.',)
+    . . .
+```
+
+Run migrations to bring it all together:
+
+    python manage.py makemigrations
+    python manage.py migrate
+
+If you’ve been successful with implementing all the previous steps, your Django app should now be connecting to your local AcraProxy. To proceed with integration, run AcraProxy on port 5432 and now change db_host/trac_db_host in your conf/secrets.conf to 127.0.0.1 like this:
+
+```
+
+{ 
+  "secret_key": "xyz",
+  "db_host": "127.0.0.1",
+  "trac_db_host": "127.0.0.1",
+  "acra_server_public_key": "VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T"
+}
+```
+
+The final step in the process of integration Acra with Djangoproject is adding AcraWriter to requirements/common.txt:
+
+```
+. . .
+stripe==1.43.0
+Sphinx==1.4.9
+acrawriter==1.0.0
+```
+
+This completes the process of integrating a fully operational Acra into your Django web app in a real-life setup that uses different machines/users. 
+
+## Result
+To test your Acra setup:
+
+
+- Connect AcraProxy to AcraServer, send a regular request to your database through AcraProxy. If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
+
+
+- Upon integrating AcraWriter into your code, try generating an AcraStruct from some payload. If you succeed in running AcraWriter code, Themis library is installed properly and the keys are located in the expected places.
+
+
+- Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. If you see the decrypted payload in the response, the scheme works properly.
+
+To test the work of Acra on your DjangoProject web app, launch it locally, and go to 127.0.0.1:8000/admin/. Add a new `Entry` post or a new `IndividualMember` and make sure that everything is displayed correctly in the list of objects. Then connect to the database and see for yourself that the data from the table has turned into unintelligible encrypted text - use:
+
+    psql -h127.0.0.1 -p 5432 -U postgres --dbname=djangoproject -c "select * from blog_entry;" 
+
+>Note: AcraProxy must listen on 5432.
+
+If the database returns all the data it contains in encrypted form, everything is working properly and you’ve successfully integrated Acra into your Django app!
+
+## If You Want to Try Acra in Containers First
 
 
  
