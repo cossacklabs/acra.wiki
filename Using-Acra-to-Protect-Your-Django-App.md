@@ -36,3 +36,24 @@ With Acra we strive to provide 2 main programmatic security guarantees:
 
 
 - G2: If the attacker alters the app’s behaviour in such a way that makes it request all the protected (encrypted) data from the database, AcraServer detects it and reacts accordingly by triggering pre-set alarms and panic blocks. This is currently carried out with the help of poison records in the database, which would never have been called up - except for an event of a hack/breach. In the future, more intrusion detection features besides poison records are planned.
+
+If it is explicitly stated that the output for Zone ID must precede the AcraStruct, Acra Server will search for certain strings called [Zone IDs (“Zones”)](https://github.com/cossacklabs/acra/wiki/Zones) when analysing the database output stream. 
+Zones let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs.  
+
+Zones are the way to cryptographically compartmentalise records in an already-encrypted environment. They rely on different private keys on the server side. When using Zone keys, you get an additional 3rd guarantee:
+
+- G3: If the attacker manages to compromise the system and modify the app to extract all the records protected by Zone keys, he/she will have to reverse-engineer both the storage model and the Zone identification to be able to request all of them correctly.
+
+## Deploying infrastructure 
+In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Django web app. This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described] in the end of this tutorial). 
+
+In this detailed architectural scheme we see how components of Acra, application, and database relate and interact with each other:
+[[https://github.com/cossacklabs/acra/wiki/Images/acra-entities.png]]
+
+Put simply, the application talks to AcraProxy. AcraProxy pretends to be a database listener that uses standard PostgreSQL protocol and send the request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). AcraServer sends a request to the database using the regular PostgreSQL protocol and receives an answer.
+If AcraServer detects the presence of AcraStruct while parsing the answer, it attempts to decrypt it and replace AcraStruct with a plaintext result in the answer (if decryption is unsuccessful, AcraServer will forward the answer as is). AcraServer returns the data to AcraProxy which returns it to the application.
+If Zones are used, AcraServer will use a corresponding private key to decrypt the next detected AcraStruct upon detecting ZoneID. AcraServer will ignore the AcraStruct if no Zone ID is detected before the AcraStruct.
+
+All the dependencies mentioned in this tutorial need to be installed on all the machines/containers running Acra (or for both separate users of AcraServer and AcraProxy), unless it’s explicitly specified that some Acra components should only be installed for a separate user/machine running AcraServer or AcraProxy. All the commands starting with 'go' are meant to be executed from 'acra' folder (the folder with the repository code) on any machine.
+
+In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with Python environment and Django framework installed). 
