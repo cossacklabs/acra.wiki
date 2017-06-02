@@ -56,4 +56,27 @@ If Zones are used, AcraServer will use a corresponding private key to decrypt th
 
 All the dependencies mentioned in this tutorial need to be installed on all the machines/containers running Acra (or for both separate users of AcraServer and AcraProxy), unless it’s explicitly specified that some Acra components should only be installed for a separate user/machine running AcraServer or AcraProxy. All the commands starting with 'go' are meant to be executed from 'acra' folder (the folder with the repository code) on any machine.
 
-In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with Python environment and Django framework installed). 
+In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with Python environment and Django framework installed).
+It’s also crucial that you have libssl-dev installed with libcrypto.so in `$PATH` before proceeding. 
+
+> Note that before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is used by default. If your PostgreSQL uses `escape_bytea`, set this parameter during the installation process using the following command:
+`$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea`
+
+>Note that SSL mode is redundant as Acra provides much better security for Acra-encrypted records and a comparable level of security for non-Acra-encrypted data. So please use the non-SSL mode for Acra:
+`# postgresql.conf   `
+`ssl = false`
+
+This might seem daunting, but in reality, Acra is easy to install. Let’s go!
+
+### Step 1. Install GoLang dependencies:
+    sudo apt-get install git golang libssl-dev make build-essential   
+and set your `$GOPATH` to the place where you will store the code.
+
+### Step 2. Install [Themis](https://www.github.com/cossacklabs/themis):
+
+    git clone https://github.com/cossacklabs/themis.git
+    cd themis
+    make
+    sudo make install
+
+### Step 3. Build keygenerator:
