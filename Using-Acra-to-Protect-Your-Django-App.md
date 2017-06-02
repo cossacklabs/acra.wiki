@@ -103,6 +103,53 @@ The generator will generate and place 6 keys into the .acrakeys directory (you c
 For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
 
 ## AcraServer
+
+>Yet another reminder that AcraServer needs to be installed on a separate computer/virtual machine/container and with SSL turned off in PostgreSQL. 
+
 ### Step 5. Build AcraServer  
+
+The installation starts with adding a new user for AcraServer:
+
+    sudo useradd -m acraserver
+    sudo su acraserver
+    cd ~/
+    export GOPATH=`pwd`
+
+Now build AcraServer:
+
+    go get github.com/cossacklabs/acra/cmd/acraserver
+
+AcraServer should have AcraProxy's public transport key,  and  Acra Server's public transport key must be given to AcraProxy.This is necessary for accepting connections via Secure Session from clients.
+
+Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraProxy and AcraWriter keys are the same).
+
+Launch AcraServer with:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1
+
+The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Django app, the default parameters will do.
+
+You can also run with the options from config. Copy the example config:
+    $REPO_DIR/configs/acraserver.conf
+or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`)
+
+Or generate the config yourself:
+
+    $GOPATH/bin/acraserver --dumpflags > acraserver.conf
+
+and run:
+    
+    $GOPATH/bin/acraserver --config=acraserver.conf
+
+Proper logging is set with:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
+
+You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraProxy and AcraServer:
+
+
+
+ 
+
 
 
