@@ -80,3 +80,29 @@ and set your `$GOPATH` to the place where you will store the code.
     sudo make install
 
 ### Step 3. Build keygenerator:
+
+    go get github.com/cossacklabs/acra/cmd/acra_genkeys
+
+It’s preferable to build the keygenerator and generate the keys on the machine that’s going to host AcraServer. This is the secure way to deal with the keys, as according to Acra’s threat model, we expect that any data stored outside of AcraServer can be compromised.  Which is why we strongly advise against using all the components of Acra on a single machine (i.e. with the help of Docker containers) for anything more serious than testing and tinkering. 
+
+### Step 4. Generate the transport and storage keys:
+
+    $GOPATH/bin/acra_genkeys --client_id=yourID
+
+Here `yourID`  is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
+
+The generator will generate and place 6 keys into the .acrakeys directory (you can change this with `--output` argument):
+
+    .acrakeys/yourID
+    .acrakeys/yourID.pub
+    .acrakeys/yourID_server
+    .acrakeys/yourID_server.pub
+    .acrakeys/yourID_storage
+    .acrakeys/yourID_storage.pub
+
+For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
+
+## AcraServer
+### Step 5. Build AcraServer  
+
+
