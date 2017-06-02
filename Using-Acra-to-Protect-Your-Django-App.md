@@ -408,5 +408,82 @@ Shut down the previous active Docker containers before proceeding with this meth
     docker-compose -f docker/docker-compose.yml down
 
 Use this .yml file to start AcraServer that supports Zones:
+  
+    docker-compose -f docker/docker-compose-with-zones.yml up -d
+
+This command is similar to the command used for starting AcraServer without the support of Zones, but now AcraServer will also forward port 9191, which should be used for requests to HTTP API (adding Zones).
+
+Create the database:
+    echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres
+
+Print the data contained in the database:
+
+    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+
+Just like in the example above (using Docker with Acra without Zones), the command should print nothing, but let’s now add some data by running a Python script `example_with_zone.py` for that:
+
+    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+
+The script will print:
+
+```
+data: data1
+zone: DDDDDDDDmufclpqHJfnTDJZW
+saved with zone: DDDDDDDDmufclpqHJfnTDJZW
+```
+
+It made a request to HTTP API of AcraServer through AcraProxy to add a new Zone and used the response (Zone ID and Zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the Zone ID that should be used for fetching decrypted data via AcraServer.
+
+If we print the data now, we will see something like this:
+
+```
+python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+id  - zone - data -   raw_data
+92075 - b'without zone' - b'""""""""UEC2\x00\x00\x00-E\xf90\x93\x031]\xb8\xd9\x04\xf3\xc1R\x95U1sd\xcd\xe6\xca\xef4\x14K.\xd3\xa7\xbb\x8d\x80\x18\x84v4o\x1d \'\x04&T\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00 \x00\x00\x00Ri\xf0,\x91\xe8\xb3Y\x861\xaend\x10\x89t\xe3\xa6\x8e\xe3\xbf8+."\x17\xd2s\xd3\xc4m\xa5\xbf+\xce\x85G9\xca\x15\x01X\xd3\x87;$2\xed\xd5\xca7\xec!\x07\xcb\xee\xd9\xd7\xd8Y1\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00\x05\x00\x00\x00\x9f\xd0\x1f\x7fkZ\xaah\xb9\xe2s\x15\xwj2\x0b[o\r\x01\xcf\xacC\xdbt\x86\xae\xd4\xb2\xb8' - (zone: DDDDDDDDmufclpqHJfnTDJZW) - data1
+```
+
+Here `b'without zone'` is a hardcoded string in example script for demonstrating usage without Zones.
+
+Now let’s try to print what’s happening on port 9494 (used by AcraProxy):
+
+    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+
+Nothing will happen because now AcraServer fails to match Zone ID and it doesn’t decrypt the data. All the logging happens on AcraServer only. This needs to be done to make sure that attackers are unable to figure out what exactly is wrong with their attempts at performing decryption. 
+
+With a correct Zone ID and AcraProxy listening on port 9494 everything will work correctly (use your own Zone ID, it must be different from the one provided in the example below):
+
+    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
+
+Now we’ll be able to see the decrypted data:
+
+```
+use zone_id:  DDDDDDDDmufclpqHJfnTDJZW
+id  - zone - data -   raw_data
+92075 - b'DDDDDDDDmufclpqHJfnTDJZW' - data1 - (zone: DDDDDDDDmufclpqHJfnTDJZW) - data1
+```
+
+Let’s see how the data is stored in the database:
+
+    echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
+
+And if we try to print the data with incorrect Zone ID through AcraProxy, we’ll see that AcraServer didn’t decrypt it and passed the data as is:
+
+    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
+
+Congratulations! Acra is now working with Zones! 
+
+## Conclusion
+As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative, and that you will be using Acra in the future.  If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
+
+
+
+
+
+
+
+
+    
+
+
 
 
