@@ -352,6 +352,61 @@ And start AcraServer, Acraproxy, and PostgreSQL in separate Docker containers:
 
 After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraProxy that forwards port 9494.
 
-> Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port. 
+> Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port.
+
+By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acraproxy_1`, and `docker_pg_1`.
+
+Install the example application dependencies:
+
+```
+virtualenv --python3=python acra_env
+source acra_env/bin/activate
+pip install -r examples/python/requirements.txt 
+```
+Create a database:
+
+    echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres
+
+You’ll be asked to input the password for PostgreSQL (`postgres`) and you’re ready to proceed.
+
+### Using Acra in Docker Without Implementing Zones:
+Let’s print  the contents of the database: 
+
+    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+
+You should see nothing because there is no data in the database. But let’s add something:
+
+```
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data2"
+```
+
+And let’s try printing now:
+
+```
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+```
+
+You will see an unreadable mishmash of numbers and letters - something like this: 
+
+    b'""""""""UEC2\x00\x00\x00-d\x18e\xbc\x03.\x9fi\xecc\xbb\xfe\xa0...   
+
+To make sure that the data is really encrypted, you can connect directly to the database and make pure select in the PostgreSQL terminal:
+
+     echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
+
+Now the data is encrypted and you know it. Let's read the data through AcraProxy by specifying port 9494 instead of 5432:
+
+    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+
+You will see the decrypted data via Acra in the `data` column, i.e. `b'data1'`. Acra is working!
+
+### Using Acra in Docker with Zones:
+Shut down the previous active Docker containers before proceeding with this method! Use:
+
+    docker-compose -f docker/docker-compose.yml down
+
+Use this .yml file to start AcraServer that supports Zones:
 
 
