@@ -147,6 +147,70 @@ Proper logging is set with:
 
 You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraProxy and AcraServer:
 
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=server_id_name_of_your_choice
+
+If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraProxy using:
+
+    $GOPATH/bin/acraproxy.go --acra_id=server_id_name_of_your_choice
+
+By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraProxy further in this tutorial) if there is a need:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
+
+Here “3000” is the customizable part.
+
+### Step 6. Build AcraProxy
+AcraProxy should run under a separate user on the same machine as your Django web app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
+
+Install AcraProxy:
+
+    go get github.com/cossacklabs/acra/cmd/acraproxy
+
+Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraProxy’s key folder (`.acrakeys` or anything you chose in `--output`). AcraProxy’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
+
+Upon launch with the default settings, AcraProxy will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
+
+    bin/acraproxy --acra_host=127.0.0.1 --client_id=yourID -v
+
+Let’s change the port AcraProxy is listening on:
+
+    $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --port=5432
+
+Now AcraProxy will be listening on port **5432** (your custom port).
+This is important if you want the launch of AcraProxy to be transparent for the app (if your app connected to PostgreSQL on **5432**).
+
+You can also launch AcraProxy with the options from example config - just copy it from:
+
+    $REPO_DIR/configs/acraproxy.conf
+
+or from:
+
+      $GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf
+
+If you want, you can generate an example config yourself. Use: 
+
+    $GOPATH/bin/acraproxy --dumpflags > acraproxy.conf
+
+And run:
+
+    $GOPATH/bin/acraproxy --config=acraproxy.conf
+
+These instructions should be enough to get you up and running with AcraProxy, and you can proceed to the actual integration of Acra into a Django web app. For more advanced ways of setting up and launching AcraProxy, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter).
+
+## Integration
+
+### Step 7. Integrating Acra with Django
+Since in our example we’ll be integrating Acra into DjangoProject to protect blog posts, you need to clone DjangoProject’s repository (to the same machine/container that is running AcraProxy) with:
+
+    git clone https://github.com/django/djangoproject.com.git
+
+AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with keys you've made available to AcraWriter. You can encrypt sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records. Install AcraWriter:
+
+    pip install acrawriter
+
+AcraWriter should have AcraServer's public key. This is necessary for encryption of AcraStructs in such a way that would only be read by AcraServer.
+
+
 
 
  
