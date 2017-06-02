@@ -45,7 +45,7 @@ Zones are the way to cryptographically compartmentalise records in an already-en
 - G3: If the attacker manages to compromise the system and modify the app to extract all the records protected by Zone keys, he/she will have to reverse-engineer both the storage model and the Zone identification to be able to request all of them correctly.
 
 ## Deploying infrastructure 
-In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Django web app. This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described] in the end of this tutorial). 
+In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Django web app. This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Django-App/_edit#if-you-want-to-try-acra-in-containers-first) in the end of this tutorial). 
 
 In this detailed architectural scheme we see how components of Acra, application, and database relate and interact with each other:
 [[https://github.com/cossacklabs/acra/wiki/Images/acra-entities.png]]
@@ -322,9 +322,36 @@ To test the work of Acra on your DjangoProject web app, launch it locally, and g
 If the database returns all the data it contains in encrypted form, everything is working properly and you’ve successfully integrated Acra into your Django app!
 
 ## If You Want to Try Acra in Containers First
+We’ve made some special effort to make Acra work with Docker. However, please remember that using Acra with containers is violating its basic security guarantee. Docker is immutable, and zones/keys are not. This means you might want to attach some storage and end up leaving keys accessible to attackers. So use Acra with Docker for testing purposes only. 
 
+To simply test the waters of using Acra, you can use pre-made config files and examples below - they can also serve as a reference for integrating Acra with a Django app. 
 
+In these examples, we generate the keys via:
+
+    go run cmd/acra_genkeys/acra_genkeys.go
+
+and then these keys are copied to AcraServer and AcraProxy containers.
+
+Additionally, AcraProxy deletes all the keys that are no longer needed (i.e. private keys that should only be stored on the AcraServer's side). After that, all the keys should only be stored on the AcraServer's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of AcraServer as they are the keystone of the whole trust model.
  
+You’ll need to download Acra, just like it was described above:
 
+    git clone https://github.com/cossacklabs/acra
+    cd acra
+
+Generate the keys:
+
+    go run cmd/acra_genkeys/acra_genkeys.go
+
+And start AcraServer, Acraproxy, and PostgreSQL in separate Docker containers:
+
+    docker-compose -f docker/docker-compose.yml up -d
+
+- `-f`  use specified docker-compose.yml file
+- `-d`  run in background
+
+After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraProxy that forwards port 9494.
+
+> Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port. 
 
 
