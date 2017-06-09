@@ -254,11 +254,10 @@ This gem adds a new type to Active Record for transparent encryption:
 ### Step 8. Add AcraServer public key to config/secrets.yml
 To proceed with integrating Acra into your Rails app, you need to add the AcraServer public key into your [rubygems.org/config/secrets.yml file](https://github.com/rubygems/rubygems.org/blob/master/config/secrets.yml), like this:       
 
-    Development:
+`Development:
       secret_key_base: 
-  
-  01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
-      acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64    
+ 01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
+      acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64`    
 
 ### Step 9. Use AcraType on the gem fields that you want to encrypt  
 Encrypt the unresolved_name field in the Dependency model:     
