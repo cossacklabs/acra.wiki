@@ -243,9 +243,7 @@ The output of rake should look something like this:
 > Note: This only works with Ruby > 2.2 because that is a requirement of Active Record
 
 This gem adds a new type to Active Record for transparent encryption:
-
-    sudo apt install ruby ruby-dev
-    git clone https://github.com/cossacklabs/acra.git
+ 
     cd acra/wrappers/ruby/activerecord_acrawriter
     gem build activerecord_acrawriter.gemspec
     gem install --user-install activerecord_acrawriter-1.0.0.gem
