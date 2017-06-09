@@ -210,6 +210,9 @@ To protect similar fields in your own gems, you need to start with cloning the [
    
     git clone https://github.com/rubygems/rubygems.org.git
 
+Visit your local [RubyGems sign up page](http://127.0.0.1:3000/users/new) and register with your email address, username, and a password. After the registration, verify your email using the following command: `psql -h127.0.0.1 --dbname=acra -Upostgres -c 'update users set email_confirmed=TRUE where id = (select max(id) from users);'`
+
+
 AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with keys you've made available to AcraWriter. You can encrypt sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records. Install AcraWriter:    
 
     sudo apt install ruby ruby-dev
@@ -258,7 +261,7 @@ To proceed with integrating Acra into your Rails app, you need to add the AcraSe
   01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
       acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64    
 
-### Step 9. Step 9. Use AcraType on the gem fields that you want to encrypt  
+### Step 9. Use AcraType on the gem fields that you want to encrypt  
 Encrypt unresolved_name field in the Dependency model:     
     
     require 'activerecord_acrawriter'
@@ -323,7 +326,7 @@ And now let’s test the whole setup through pushing a gem with its info protect
 
 To publish version 0.1.0 of a new gem named ‘my-protected-gem’:
 
-    $ gem push my-protected-gem-0.1.0.gem
+    gem push my-protected-gem --host=http://127.0.0.1:3000
     Enter your RubyGems.org credentials.
     Don't have an account yet? Create one at https://rubygems.org/sign_up
        Email:   email@thatyouregistred.with
