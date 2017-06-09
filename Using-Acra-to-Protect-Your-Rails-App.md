@@ -2,7 +2,7 @@
 > This tutorial is an extensive step-by-step guide for those who have never used Themis and Acra before. If you have had some experience in using Themis/Acra, you can find a [much shorter version](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems) in our GitHub Wiki. If it’s your very first encounter with Acra, keep reading.
 
 ## Intro
-Acra is database security suite, which protects you against data leaks and many typical application threats through strong selective encryption and intrusion detection capabilities. 
+Acra is a database security suite, which protects you against data leaks and many typical application threats through strong selective encryption and intrusion detection capabilities. 
 It is built on our [Themis](https://www.cossacklabs.com/themis/) cryptographic library with extreme security and usability for developers in mind.
 
 Acra is most useful for:
@@ -159,7 +159,7 @@ By default, AcraServer listens on port 9393, but you can set a custom port (just
 
     $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
 
-Here “3000” is the customizable part.
+Here “3000” is that customizable part.
 
 ### Step 6. Build AcraProxy
 AcraProxy should run under a separate user on the same machine as your Rails app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
@@ -202,7 +202,7 @@ These instructions should be enough to get you up and running with AcraProxy, an
 ## Integration     
  
 ### Step 7. Integrating Acra with Rails
-Since in our example we’ll be integrating Acra into a Ruby web app - namely an app running on Ruby on Rails framework - to protect the gem descriptions, i.e. name of the app author, email, summary, license, app description, etc.. Here, for example, is what [our own rubygem](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/acrawriter.gemspec) specification for Acra looks like:
+Since in our example we’ll be integrating Acra into a Ruby web app - namely RubyGems app running on Ruby on Rails framework - to protect the gem descriptions, i.e. name of the app author, email, summary, license, app description, etc.. Here, for example, is what [our own rubygem](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/acrawriter.gemspec) specification for Acra looks like:
 
 [[https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/rubygem_exmpl.png]]
 
@@ -213,7 +213,7 @@ To protect similar fields in your own gems, you need to start with cloning the [
 Visit your local [RubyGems sign up page](http://127.0.0.1:3000/users/new) and register with your email address, username, and a password. After the registration, verify your email using the following command: `psql -h127.0.0.1 --dbname=acra -Upostgres -c 'update users set email_confirmed=TRUE where id = (select max(id) from users);'`
 
 
-AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with keys you've made available to AcraWriter. You can encrypt sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records. Install AcraWriter:    
+AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with the keys you've made available to AcraWriter. You can encrypt your sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records (in our case - gem descriptions). Install AcraWriter:    
 
     sudo apt install ruby ruby-dev
     cd wrappers/ruby/acrawriter
@@ -221,7 +221,7 @@ AcraWriter comes into play next. It is basically [Themis](https://www.github.com
     gem install --user-install acrawriter-1.0.0.gem
     cd -
 
-To test if your installation is successful with a rake test: 
+To test if your installation is successful, you can use a rake test: 
 
     gem install --user-install minitest rake
     rake test
@@ -261,7 +261,7 @@ To proceed with integrating Acra into your Rails app, you need to add the AcraSe
       acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64    
 
 ### Step 9. Use AcraType on the gem fields that you want to encrypt  
-Encrypt unresolved_name field in the Dependency model:     
+Encrypt the unresolved_name field in the Dependency model:     
     
     require 'activerecord_acrawriter'
     . . .
@@ -293,7 +293,7 @@ Encrypt authors, description, and summary fields in the Version model:
 
 ### Step 10. Add activerecord_acrawriter to your gemfile
 
-Add the `activerecord_acrawriter` dependencies to project:    
+Add the `activerecord_acrawriter` dependencies to the project:    
 
     . . .
     gem 'sprockets-rails', '~> 3.1.0'
@@ -338,7 +338,7 @@ Now you need to open the gem at:
 
     http://127.0.0.1:3000/gems/my-protected-gem
 
-It should return you plaintext data that you’ve entered (author, email, etc). To see that everything is, in fact, encrypted and Acra works properly, send these 2 queries directly to the database, they should return an “incomprehensible” mishmash of symbols in which the data turns after the encryption:
+It should return you the plaintext data that you’ve entered (author, email, etc). To see that everything is, in fact, encrypted and Acra works properly, send these 2 queries directly to the database, they should return an “incomprehensible” mishmash of symbols in which the data turns after the encryption:
 
     select authors, description, summary from versions where rubygem_id=(select max(id) from rubygems);
      
@@ -346,14 +346,12 @@ It should return you plaintext data that you’ve entered (author, email, etc). 
 
 If the database returns all the data it contains in encrypted form, everything is working properly and you’ve successfully integrated Acra into your Ruby app!
 
-> Note - a gem can have dependencies, and if those are missing from rubygems.org or locally, the names of the unresolved dependencies go to the “unresolved_name”. So the latter example will only return the encrypted data for “unresolved_name” field if there are some names of dependencies. Otherwise, it will return nothing.
+> Note - a gem can have dependencies, and if those are missing from rubygems.org or locally, the names of the unresolved dependencies go to the “unresolved_name”. So the latter example will only return the encrypted data for “unresolved_name” field if there are some names of dependencies added to "unresolved_name". Otherwise, it will return nothing.
 
 
 
 ## If You Want to Try Acra in Containers
 We’ve made some special effort to make Acra work with Docker. However, please remember that using Acra with containers is violating its basic security guarantee. Docker is immutable, and zones/keys are not. This means you might want to attach some storage and end up leaving keys accessible to attackers. So use Acra with Docker for testing purposes only. 
-
-We’ve made some special effort to make Acra work with Docker. However, please remember that using Acra with containers is violating its basic security guarantee. Docker is immutable, and zones/keys are not. This means you might want to attach some storage and end up leaving keys accessible to attackers. So use Acra with Docker for testing purposes only.
 
 To simply test the waters of using Acra, you can use pre-made config files and examples below - they can also serve as a reference for integrating Acra with a Ruby app.
 In these examples, we generate the keys via:
@@ -361,8 +359,10 @@ In these examples, we generate the keys via:
     go run cmd/acra_genkeys/acra_genkeys.go
 
 
-and then these keys are copied to AcraServer and AcraProxy containers.
+and then these keys are copied to AcraServer and AcraProxy containers.    
+
 Additionally, AcraProxy deletes all the keys that are no longer needed (i.e. private keys that should only be stored on the AcraServer's side). After that, all the keys should only be stored on the AcraServer's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of AcraServer as they are the keystone of the whole trust model.
+
 You’ll need to download Acra, just like it was described above:
 
     git clone https://github.com/cossacklabs/acra
@@ -386,9 +386,10 @@ After executing this command, you will have a running PostgreSQL with `postgres:
 By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acraproxy_1`, and `docker_pg_1`.
 
 Install the example application dependencies:
-cd examples/ruby
-gem install bundler
-bundle install
+
+    cd examples/ruby
+    gem install bundler
+    bundle install
  
 Create a database:
 
