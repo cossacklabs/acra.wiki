@@ -237,6 +237,7 @@ The output of rake should look something like this:
     1 runs, 0 assertions, 0 failures, 0 errors, 0 skips         
 
 
+
 ### Step 7.1 Install activerecord_acrawriter
 > Note: This only works with Ruby > 2.2 because that is a requirement of Active Record
 
@@ -248,3 +249,25 @@ This gem adds a new type to Active Record for transparent encryption:
     gem build activerecord_acrawriter.gemspec
     gem install --user-install activerecord_acrawriter-1.0.0.gem
     cd -
+
+
+### Step 8. Add AcraServer public key to config/secrets.yml
+To proceed with integrating Acra into your Rails app, you need to add the AcraServer public key into your [rubygems.org/config/secrets.yml file](https://github.com/rubygems/rubygems.org/blob/master/config/secrets.yml), like this:       
+
+    Development:
+      secret_key_base: 
+  
+  01ade4a4dc594f4e2f1711f225adc0ad38b1f4e0b965191a43eea8a658a97d8d5f7a1255791c491f14ca638d4bbc7d82d8990040e266e3d898670605f2e5676f
+      acra_public_key: VUVDMgAAAC1w3M1uArNP+AWNhmOi6+bR6SXadlPbAh3XFnBuOnLziPeHn70T # base64    
+
+### Step 9. Step 9. Use AcraType on the gem fields that you want to encrypt  
+Encrypt unresolved_name field in the Dependency model:     
+    
+    require 'activerecord_acrawriter'
+    . . .
+    class Dependency < ActiveRecord::Base
+        . . .
+        attribute :unresolved_name, AcraType.new
+        . . .
+
+Encrypt authors, description, and summary fields in the Version model:
