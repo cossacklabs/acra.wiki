@@ -48,7 +48,7 @@ Zones are the way to cryptographically compartmentalise records in an already-en
 
 ## Deploying infrastructure 
 In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Rails app. 
-This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described]() in the end of this tutorial).       
+This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App#if-you-want-to-try-acra-in-containers) in the end of this tutorial).       
 
 In this detailed architectural scheme we see how components of Acra, application, and database relate and interact with each other:
 [[https://github.com/cossacklabs/acra/wiki/Images/acra-entities.png]]
@@ -129,7 +129,7 @@ Launch AcraServer with:
 
     $GOPATH/bin/acraserver --db_host=127.0.0.1
 
-The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Django app, the default parameters will do.
+The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Ruby app, the default parameters will do.
 
 You can also run with the options from config. Copy the example config:
     $REPO_DIR/configs/acraserver.conf
@@ -162,7 +162,7 @@ By default, AcraServer listens on port 9393, but you can set a custom port (just
 Here “3000” is the customizable part.
 
 ### Step 6. Build AcraProxy
-AcraProxy should run under a separate user on the same machine as your Django web app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
+AcraProxy should run under a separate user on the same machine as your Rails app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
 
 Install AcraProxy:
 
