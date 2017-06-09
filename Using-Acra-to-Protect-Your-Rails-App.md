@@ -219,6 +219,7 @@ AcraWriter comes into play next. It is basically [Themis](https://www.github.com
     cd wrappers/ruby/acrawriter
     gem build acrawriter.gemspec
     gem install --user-install acrawriter-1.0.0.gem
+    cd -
 
 To test if your installation is successful with a rake test: 
 
@@ -244,7 +245,7 @@ The output of rake should look something like this:
 
 This gem adds a new type to Active Record for transparent encryption:
  
-    cd acra/wrappers/ruby/activerecord_acrawriter
+    cd wrappers/ruby/activerecord_acrawriter
     gem build activerecord_acrawriter.gemspec
     gem install --user-install activerecord_acrawriter-1.0.0.gem
     cd -
