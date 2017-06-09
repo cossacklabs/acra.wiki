@@ -413,8 +413,8 @@ Use this .yml file to start AcraServer that supports Zones:
 
 This command is similar to the command used for starting AcraServer without the support of Zones, but now AcraServer will also forward port 9191, which should be used for requests to HTTP API (adding Zones).
 
-Create the database:
-    echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres
+Create the database:     
+    `echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres`
 
 Print the data contained in the database:
 
