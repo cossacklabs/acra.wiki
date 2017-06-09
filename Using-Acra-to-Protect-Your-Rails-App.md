@@ -69,4 +69,152 @@ In this tutorial, we assume that you have a fully operational [PostgreSQL](https
 `ssl = false`
 
 This might appear complicated, but in reality, Acra is easy to install. Let’s go!
+
+### Step 1. Install GoLang dependencies:
+    sudo apt-get install git golang libssl-dev make build-essential   
+and set your `$GOPATH` to the place where you will store the code.
+
+### Step 2. Install [Themis](https://www.github.com/cossacklabs/themis):
+
+    git clone https://github.com/cossacklabs/themis.git
+    cd themis
+    make
+    sudo make install
+
+### Step 3. Build keygenerator:
+
+    go get github.com/cossacklabs/acra/cmd/acra_genkeys
+
+It’s preferable to build the keygenerator and generate the keys on the machine that’s going to host AcraServer. This is the secure way to deal with the keys, as according to Acra’s threat model, we expect that any data stored outside of AcraServer can be compromised.  Which is why we strongly advise against using all the components of Acra on a single machine (i.e. with the help of Docker containers) for anything more serious than testing and tinkering. 
+
+### Step 4. Generate the transport and storage keys:
+
+    $GOPATH/bin/acra_genkeys --client_id=yourID
+
+Here `yourID`  is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
+
+The generator will generate and place 6 keys into the .acrakeys directory (you can change this with `--output` argument):
+
+    .acrakeys/yourID
+    .acrakeys/yourID.pub
+    .acrakeys/yourID_server
+    .acrakeys/yourID_server.pub
+    .acrakeys/yourID_storage
+    .acrakeys/yourID_storage.pub
+
+For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
+
+## AcraServer
+
+>Yet another reminder that AcraServer needs to be installed on a separate computer/virtual machine/container and with SSL turned off in PostgreSQL. 
+
+### Step 5. Build AcraServer  
+
+The installation starts with adding a new user for AcraServer:
+
+    sudo useradd -m acraserver
+    sudo su acraserver
+    cd ~/
+    export GOPATH=`pwd`
+
+Now build AcraServer:
+
+    go get github.com/cossacklabs/acra/cmd/acraserver
+
+AcraServer should have AcraProxy's public transport key,  and  Acra Server's public transport key must be given to AcraProxy.This is necessary for accepting connections via Secure Session from clients.
+
+Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraProxy and AcraWriter keys are the same).
+
+Launch AcraServer with:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1
+
+The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Django app, the default parameters will do.
+
+You can also run with the options from config. Copy the example config:
+    $REPO_DIR/configs/acraserver.conf
+or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`)
+
+Or generate the config yourself:
+
+    $GOPATH/bin/acraserver --dumpflags > acraserver.conf
+
+and run:
+    
+    $GOPATH/bin/acraserver --config=acraserver.conf
+
+Proper logging is set with:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
+
+You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraProxy and AcraServer:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=server_id_name_of_your_choice
+
+If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraProxy using:
+
+    $GOPATH/bin/acraproxy.go --acra_id=server_id_name_of_your_choice
+
+By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraProxy further in this tutorial) if there is a need:
+
+    $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
+
+Here “3000” is the customizable part.
+
+### Step 6. Build AcraProxy
+AcraProxy should run under a separate user on the same machine as your Django web app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
+
+Install AcraProxy:
+
+    go get github.com/cossacklabs/acra/cmd/acraproxy
+
+Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraProxy’s key folder (`.acrakeys` or anything you chose in `--output`). AcraProxy’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
+
+Upon launch with the default settings, AcraProxy will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
+
+    bin/acraproxy --acra_host=127.0.0.1 --client_id=yourID -v
+
+Let’s change the port AcraProxy is listening on:
+
+    $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --port=5432
+
+Now AcraProxy will be listening on port **5432** (your custom port).
+This is important if you want the launch of AcraProxy to be transparent for the app (if your app connected to PostgreSQL on **5432**).
+
+You can also launch AcraProxy with the options from example config - just copy it from:
+
+    $REPO_DIR/configs/acraproxy.conf
+
+or from:
+
+      $GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf
+
+If you want, you can generate an example config yourself. Use: 
+
+    $GOPATH/bin/acraproxy --dumpflags > acraproxy.conf
+
+And run:
+
+    $GOPATH/bin/acraproxy --config=acraproxy.conf
+
+These instructions should be enough to get you up and running with AcraProxy, and you can proceed to the actual integration of Acra into a Rails app. For more advanced ways of setting up and launching AcraProxy, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter).
+
+## Integration     
  
+### Step 7. Integrating Acra with Rails
+Since in our example we’ll be integrating Acra into a Ruby web app - namely an app running on Ruby on Rails framework - to protect the gem descriptions, i.e. name of the app author, email, summary, license, app description, etc.. Here, for example, is what [our own rubygem](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/acrawriter.gemspec) specification for Acra looks like:   
+  Gem::Specification.new do |gem|
+  gem.name        = 'acrawriter'
+  gem.version     = '1.0.0'
+  gem.date        = '2016-10-10'
+  gem.summary     = "Wrapper for acra"
+  gem.description = "Wrapper for acra"
+  gem.authors     = ["Cossack Labs"]
+  gem.email       = 'dev@cossacklabs.com'
+  gem.files       = ["lib/acrawriter.rb"]
+  gem.test_files  = ["test/test_acrawriter.rb"]
+  gem.homepage    = 'http://cossacklabs.com/'
+  gem.license     = 'Apache 2.0'
+  gem.add_runtime_dependency 'rubythemis'
+  gem.requirements << 'libthemis, v0.9.3'
+end
