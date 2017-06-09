@@ -210,8 +210,6 @@ To protect similar fields in your own gems, you need to start with cloning the [
    
     git clone https://github.com/rubygems/rubygems.org.git
 
-And visit the RubyGems [sign up page](https://rubygems.org/users/new) to register with your email address, username, and a password.
-
 AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with keys you've made available to AcraWriter. You can encrypt sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records. Install AcraWriter:    
 
     sudo apt install ruby ruby-dev
