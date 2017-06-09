@@ -234,7 +234,8 @@ The output of rake should look something like this:
 
     Finished in 0.003829s, 261.1501 runs/s, 0.0000 assertions/s.
 
-    1 runs, 0 assertions, 0 failures, 0 errors, 0 skips
+    1 runs, 0 assertions, 0 failures, 0 errors, 0 skips         
+
 
 ### Step 7.1 Install activerecord_acrawriter
 > Note: This only works with Ruby > 2.2 because that is a requirement of Active Record
