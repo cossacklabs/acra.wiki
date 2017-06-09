@@ -271,3 +271,49 @@ Encrypt unresolved_name field in the Dependency model:
         . . .
 
 Encrypt authors, description, and summary fields in the Version model:
+
+    require 'activerecord_acrawriter'
+    . . .
+    class Version < ActiveRecord::Base
+        . . .
+        class AuthorType < AcraType
+          def cast_value(value)
+             if value.is_a?(Array)
+                value = value.join(', ')
+                super(value)
+            else
+              super
+            end
+          end
+        end
+     
+        attribute :authors, AuthorType.new
+        attribute :description, AcraType.new
+        attribute :summary, AcraType.new
+
+### Step 10. Add activerecord_acrawriter to your gemfile
+
+Add the `activerecord_acrawriter` dependencies to project:
+    . . .
+    gem 'sprockets-rails', '~> 3.1.0'
+    gem 'rack-attack'
+    gem 'activerecord_acrawriter'
+    
+    group :development, :test do
+      gem 'rubocop', require: false
+      gem 'toxiproxy', '~> 0.1.3'
+    end
+    . . .
+  
+This completes the process of integrating a fully operational Acra into your Ruby on Rails app in a real-life setup that uses different machines/users.
+
+## Result and testing
+To test your Acra setup:
+
+- Connect AcraProxy to AcraServer, send a regular request to your database through AcraProxy. If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
+
+
+- Upon integrating AcraWriter into your code, try generating an AcraStruct from some payload. If you succeed in running AcraWriter code, Themis library is installed properly and the keys are located in the expected places.
+
+
+- Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. If you see the decrypted payload in the response, the scheme works properly.
