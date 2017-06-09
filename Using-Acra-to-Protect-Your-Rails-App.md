@@ -203,18 +203,18 @@ These instructions should be enough to get you up and running with AcraProxy, an
  
 ### Step 7. Integrating Acra with Rails
 Since in our example we’ll be integrating Acra into a Ruby web app - namely an app running on Ruby on Rails framework - to protect the gem descriptions, i.e. name of the app author, email, summary, license, app description, etc.. Here, for example, is what [our own rubygem](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/acrawriter.gemspec) specification for Acra looks like:   
-  Gem::Specification.new do |gem|
-  gem.name        = 'acrawriter'
-  gem.version     = '1.0.0'
-  gem.date        = '2016-10-10'
-  gem.summary     = "Wrapper for acra"
-  gem.description = "Wrapper for acra"
-  gem.authors     = ["Cossack Labs"]
-  gem.email       = 'dev@cossacklabs.com'
-  gem.files       = ["lib/acrawriter.rb"]
-  gem.test_files  = ["test/test_acrawriter.rb"]
-  gem.homepage    = 'http://cossacklabs.com/'
-  gem.license     = 'Apache 2.0'
-  gem.add_runtime_dependency 'rubythemis'
-  gem.requirements << 'libthemis, v0.9.3'
-end
+`  Gem::Specification.new do |gem|`
+  `gem.name        = 'acrawriter'`
+  `gem.version     = '1.0.0'`
+  `gem.date        = '2016-10-10'`
+  `gem.summary     = "Wrapper for acra"`
+  `gem.description = "Wrapper for acra"`
+  `gem.authors     = ["Cossack Labs"]`
+  `gem.email       = 'dev@cossacklabs.com'`
+  `gem.files       = ["lib/acrawriter.rb"]`
+  `gem.test_files  = ["test/test_acrawriter.rb"]`
+  `gem.homepage    = 'http://cossacklabs.com/'`
+  `gem.license     = 'Apache 2.0'`
+  `gem.add_runtime_dependency 'rubythemis'`
+  `gem.requirements << 'libthemis, v0.9.3'`
+`end`
