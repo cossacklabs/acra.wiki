@@ -344,4 +344,11 @@ It should return you plaintext data that you’ve entered (author, email, etc). 
      
     select unresolved_name from dependencies where rubygem_id = (select max(id) from rubygems);
 
-A gem can have dependencies, and if those are missing from rubygems.org or locally, the names of the unresolved dependencies go to the “unresolved_name”. So The latter example will only return the encrypted data for “unresolved_name” field if there are some names of dependencies. Otherwise it will return nothing.
+If the database returns all the data it contains in encrypted form, everything is working properly and you’ve successfully integrated Acra into your Ruby app!
+
+> Note - a gem can have dependencies, and if those are missing from rubygems.org or locally, the names of the unresolved dependencies go to the “unresolved_name”. So the latter example will only return the encrypted data for “unresolved_name” field if there are some names of dependencies. Otherwise, it will return nothing.
+
+
+
+## If You Want to Try Acra in Containers First
+We’ve made some special effort to make Acra work with Docker. However, please remember that using Acra with containers is violating its basic security guarantee. Docker is immutable, and zones/keys are not. This means you might want to attach some storage and end up leaving keys accessible to attackers. So use Acra with Docker for testing purposes only. 
