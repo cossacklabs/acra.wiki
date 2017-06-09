@@ -293,7 +293,8 @@ Encrypt authors, description, and summary fields in the Version model:
 
 ### Step 10. Add activerecord_acrawriter to your gemfile
 
-Add the `activerecord_acrawriter` dependencies to project:
+Add the `activerecord_acrawriter` dependencies to project:    
+
     . . .
     gem 'sprockets-rails', '~> 3.1.0'
     gem 'rack-attack'
