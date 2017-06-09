@@ -21,3 +21,52 @@ Acra consists of:
 - AcraProxy - a client-side daemon that runs under a separate user / in a separate container, and which acts as a database listener that redirects all the queries to AcraServer and feeds the results back to the app.
  
 [[https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/acra_simple_scheme.png]]
+
+This tutorial guides you through a typical process of integrating Acra into an app running on Ruby on Rails framework. It is based on the popular example many Ruby users start their development learning with - [rubygems.org repository](https://github.com/rubygems/rubygems.org). 
+[RubyGems](https://rubygems.org/) is a package manager for Ruby that provides a standard format for distributing Ruby programs and libraries in a self-contained format called a "gem".
+We’ll integrate Acra into it to provide cryptographic protection of the gem descriptions - i.e. author name, email, app description, etc. 
+
+## Security model
+Acra provides selective encryption and only protects the records you want to protect. 
+With AcraWriter, the records to be encrypted are wrapped in a function that outputs an AcraStruct (cryptographic container decryptable by AcraServer). AcraStruct is then stored in a database.
+
+In Acra’s threat model, we assume that anything but AcraServer can be compromised and that any piece of data can leak outside. For Acra to stay secure, only AcraServer must stay secure. However, if AcraServer is compromised, the whole implementation of Acra will make no sense. 
+
+With Acra we strive to provide 2 main programmatic security guarantees: 
+
+- G1: Even if all the other parts of the system are compromised, as long as AcraServer is secure, the attacker won’t collect enough data for decryption of the protected materials (database entries in our case). 
+
+
+- G2: If the attacker alters the app’s behaviour in such a way that makes it request all the protected (encrypted) data from the database, AcraServer detects it and reacts accordingly by triggering pre-set alarms and panic blocks. This is currently carried out with the help of poison records in the database, which would never have been called up - except for an event of a hack/breach. In the future, more intrusion detection features besides poison records are planned.
+
+If it is explicitly stated that the output for Zone ID must precede the AcraStruct, Acra Server will search for certain strings called [Zone IDs (“Zones”)](https://github.com/cossacklabs/acra/wiki/Zones) when analysing the database output stream. 
+Zones let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs.  
+
+Zones are the way to cryptographically compartmentalise records in an already-encrypted environment. They rely on different private keys on the server side. When using Zone keys, you get an additional 3rd guarantee:
+
+- G3: If the attacker manages to compromise the system and modify the app to extract all the records protected by Zone keys, he/she will have to reverse-engineer both the storage model and the Zone identification to be able to request all of them correctly.
+
+## Deploying infrastructure 
+In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Rails app. 
+This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described]() in the end of this tutorial).       
+
+In this detailed architectural scheme we see how components of Acra, application, and database relate and interact with each other:
+[[https://github.com/cossacklabs/acra/wiki/Images/acra-entities.png]]
+
+Put simply, the application talks to AcraProxy. AcraProxy pretends to be a database listener that uses standard PostgreSQL protocol and send the request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). AcraServer sends a request to the database using the regular PostgreSQL protocol and receives an answer.
+If AcraServer detects the presence of AcraStruct while parsing the answer, it attempts to decrypt it and replace AcraStruct with a plaintext result in the answer (if decryption is unsuccessful, AcraServer will forward the answer as is). AcraServer returns the data to AcraProxy which returns it to the application.
+If Zones are used, AcraServer will use a corresponding private key to decrypt the next detected AcraStruct upon detecting ZoneID. AcraServer will ignore the AcraStruct if no Zone ID is detected before the AcraStruct.
+
+All the dependencies mentioned in this tutorial need to be installed on all the machines/containers running Acra (or for both separate users of AcraServer and AcraProxy), unless it’s explicitly specified that some Acra components should only be installed for a separate user/machine running AcraServer or AcraProxy. All the commands starting with 'go' are meant to be executed from 'acra' folder (the folder with the repository code) on any machine.
+
+In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with with Ruby environment and Rails framework installed). It’s also crucial that you have libssl-dev installed with libcrypto.so in $PATH before proceeding.
+
+> Note that before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is used by default. If your PostgreSQL uses `escape_bytea`, set this parameter during the installation process using the following command:
+`$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea`
+
+>Note that SSL mode is redundant as Acra provides much better security for Acra-encrypted records and a comparable level of security for non-Acra-encrypted data. So please use the non-SSL mode for Acra:
+`# postgresql.conf   `
+`ssl = false`
+
+This might appear complicated, but in reality, Acra is easy to install. Let’s go!
+ 
