@@ -318,3 +318,30 @@ To test your Acra setup:
 
 
 - Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. If you see the decrypted payload in the response, the scheme works properly.
+
+And now let’s test the whole setup through pushing a gem with its info protected by Acra. Use the username, email, and password you entered during the registration.
+
+>Note: RubyGems saves the credentials in ~/.gem/credentials so you only need to log in once.
+
+To publish version 0.1.0 of a new gem named ‘my-protected-gem’:
+
+    $ gem push my-protected-gem-0.1.0.gem
+    Enter your RubyGems.org credentials.
+    Don't have an account yet? Create one at https://rubygems.org/sign_up
+       Email:   email@thatyouregistred.with
+    Password:
+    Signed in.
+    Pushing gem to RubyGems.org...
+    Successfully registered gem: my-protected-gem (0.1.0)
+
+Now you need to open the gem at:
+
+    http://127.0.0.1:3000/gems/my-protected-gem
+
+It should return you plaintext data that you’ve entered (author, email, etc). To see that everything is, in fact, encrypted and Acra works properly, send these 2 queries directly to the database, they should return an “incomprehensible” mishmash of symbols in which the data turns after the encryption:
+
+    select authors, description, summary from versions where rubygem_id=(select max(id) from rubygems);
+     
+    select unresolved_name from dependencies where rubygem_id = (select max(id) from rubygems);
+
+A gem can have dependencies, and if those are missing from rubygems.org or locally, the names of the unresolved dependencies go to the “unresolved_name”. So The latter example will only return the encrypted data for “unresolved_name” field if there are some names of dependencies. Otherwise it will return nothing.
