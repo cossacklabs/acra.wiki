@@ -473,7 +473,7 @@ And if we try to print the data with incorrect Zone ID through AcraProxy, we’l
 Congratulations! Acra is now working with Zones! 
 
 ## Conclusion
-As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative, and that you will be using Acra in the future.  If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
+As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative and that you will be using Acra in the future.  If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
 
 
 
