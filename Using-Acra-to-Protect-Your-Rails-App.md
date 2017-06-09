@@ -408,14 +408,63 @@ To test that the database contains only encrypted data, use:
  
 It will return the data in an encrypted form:
 
-    data | raw_data
+`    data | raw_data
     FXIYCZZT | FXIYCZZT
     psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test"
     id | data | raw_data
      28215 | 
-`\x2222222222222222554543320000002d0950cb9003c7809eb6371e3bf0609821119b3340cd9e06168f10613d9859773cba97d9c9ca2027042654000000000101400c0000001000000020000000328887e
+\x2222222222222222554543320000002d0950cb9003c7809eb6371e3bf0609821119b3340cd9e06168f10613d9859773cba97d9c9ca2027042654000000000101400c0000001000000020000000328887e
 e14cd2e91c934286e4d47256dc7c5b9bb8bfb42ccee37c6eaa329f03afad64fd87dce9040ee4656108e9a1befedf5ffe70b70a8324ca1ccfe3400000000000000000101400c0000001000000008000000dab41aa5830
 54653d79645c723070b7a2e55b9643abbad47cc02843b62e81249ed15ee31 | FXIYCZZT`    
 
+Now the data is encrypted and you see it. Acra is working!
 
+### Using Acra in Docker with Zones:
+Shut down the previous active Docker containers before proceeding with this method! Use:
 
+    docker-compose -f docker/docker-compose.yml down
+
+Use this .yml file to start AcraServer that supports Zones:
+  
+    docker-compose -f docker/docker-compose-with-zones.yml up -d
+
+Create the database in a new container:
+    psql -h127.0.0.1 -U postgres -c "create database acra with encoding 'utf8'";
+ 
+> By default, AcraProxy will listen on port 5432.
+ 
+Add a new ZoneID:
+
+    docker exec docker_acraserver_1 acra_addzone --output_dir=/keys
+ 
+The output will look something like this:
+
+`{"id":"DDDDDDDDdwjzKTZyKnIprHdc","public_key":"VUVDMgAAAC31i9rcAnNZFHkqfHnbgMQqJWjcXOYGhxAjYHJ5Rh7mMEC5dyjT"}`
+ 
+Now you need to copy the info for your "id" and "public key" from the output to the `example_with_zone.rb` and replace the existing examples `example_with_zone.rb` with your own data.
+ 
+`zone_data = JSON.parse('{"id":"DDDDDDDDhydxgNoxWYxYRZzf","public_key":"VUVDMgAAAC11q5/TAmIAS42yyuNISRCsbl56D/yBH0iSZ9nmVfhdaOP0mwSH"}')`
+ 
+ 
+Let’s run the example: 
+
+    ruby example_with_zone.rb    
+ 
+The output will be:
+
+    zone | data | raw_data
+    DDDDDDDDdwjzKTZyKnIprHdc | HDDNXEIU | HDDNXEIU    
+
+And finally let’s test that the database only contains encrypted data:
+
+    psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test2"
+
+`id| zone |data | raw_data 
+45387 | \x444444444444444464776a7a4b545a794b6e497072486463 | \x2222222222222222554543320000002de7f416d202f70fcae099312ce72ce603d4ed7129cb3f2aca484c572c19a03e81e90a907d5420
+27042654000000000101400c0000001000000020000000dd51dcaa49820982611b4544466c4d5422edd0fde075bad9febbcdbbfc4ae61064e8a27ba6935e3d655707f76392bea54ebd14497d56fc07b3e6eb3a340000
+0000000000000101400c00000010000000080000005d2cb195d8d0258079b4c5542da9184dc58ae21ce537f61dec7ea457ade32521731dfbdf | HDDNXEIU`
+
+Congratulations! Acra is now working with Zones!
+
+## Conclusion
+As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative and that you will be using Acra in the future. If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
