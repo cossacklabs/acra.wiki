@@ -212,3 +212,4 @@ To protect similar fields in your own gems, you need to start with cloning the [
 
 And visit the RubyGems [sign up page](https://rubygems.org/users/new) to register with your email address, username, and a password.
 
+
