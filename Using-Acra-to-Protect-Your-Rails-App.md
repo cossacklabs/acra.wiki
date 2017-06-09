@@ -139,7 +139,7 @@ Or generate the config yourself:
 
     $GOPATH/bin/acraserver --dumpflags > acraserver.conf
 
-and run:
+And run:
     
     $GOPATH/bin/acraserver --config=acraserver.conf
 
@@ -185,7 +185,7 @@ You can also launch AcraProxy with the options from example config - just copy i
 
     $REPO_DIR/configs/acraproxy.conf
 
-or from:
+Or from:
 
       $GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf
 
@@ -465,7 +465,7 @@ And finally let’s test that the database only contains encrypted data:
 27042654000000000101400c0000001000000020000000dd51dcaa49820982611b4544466c4d5422edd0fde075bad9febbcdbbfc4ae61064e8a27ba6935e3d655707f76392bea54ebd14497d56fc07b3e6eb3a340000
 0000000000000101400c00000010000000080000005d2cb195d8d0258079b4c5542da9184dc58ae21ce537f61dec7ea457ade32521731dfbdf | HDDNXEIU`
 
-Congratulations! Acra is now working with Zones!
+You see the data in an encrypted form. Congratulations! Acra is now working with Zones!
 
 ## Conclusion
 As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative and that you will be using Acra in the future. If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
