@@ -399,7 +399,7 @@ config/database.yml file afterwards. Use this database name in all the following
 
 You’ll be asked to input the password for PostgreSQL (postgres) and you’re ready to proceed. Copy the keys that we generated previously:
  
-    cp -r ../../.acrakeys .
+    cp -r ../../.acrakeys
     ruby example.rb
  
 To test that the database contains only encrypted data, use:
@@ -413,10 +413,9 @@ It will return the data in an encrypted form:
     psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test"
     id | data | raw_data
      28215 | 
-  
-  \x2222222222222222554543320000002d0950cb9003c7809eb6371e3bf0609821119b3340cd9e06168f10613d9859773cba97d9c9ca2027042654000000000101400c0000001000000020000000328887e
+`\x2222222222222222554543320000002d0950cb9003c7809eb6371e3bf0609821119b3340cd9e06168f10613d9859773cba97d9c9ca2027042654000000000101400c0000001000000020000000328887e
 e14cd2e91c934286e4d47256dc7c5b9bb8bfb42ccee37c6eaa329f03afad64fd87dce9040ee4656108e9a1befedf5ffe70b70a8324ca1ccfe3400000000000000000101400c0000001000000008000000dab41aa5830
-54653d79645c723070b7a2e55b9643abbad47cc02843b62e81249ed15ee31 | FXIYCZZT    
+54653d79645c723070b7a2e55b9643abbad47cc02843b62e81249ed15ee31 | FXIYCZZT`    
 
 
 
