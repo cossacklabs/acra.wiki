@@ -26,5 +26,6 @@
 - [PostgreSQL notes](https://github.com/cossacklabs/acra/wiki/PgSQL)
 - [Integration example: DjangoProject - short tutorial](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject)
 - [Integration example: DjangoProject - step-by-step tutorial](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Django-App)
-- [Integration example: RubyGems](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems)
+- [Integration example: RubyGems - short tutorial](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems)
+- [Integration example: RubyGems - step-by-step tutorial](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App)
 - [Contributing to Acra](https://github.com/cossacklabs/acra/wiki/Contributing-to-Acra)
