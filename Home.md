@@ -54,6 +54,7 @@ Prerequisites:
   3. Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: If you see decrypted payload in the response, the scheme works properly.
 - Thoroughly read the documentation.
 - Use Acra!
+- *P.S.* Feel free to raise an [Issue](https://github.com/cossacklabs/acra/issues) or contact us at info@cossacklabs.com.
 
 # Acra and Themis
 
