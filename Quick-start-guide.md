@@ -79,7 +79,7 @@ You can also run with the options from config. You can copy the example config
 `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate it yourself.
 
 ```
-$GOPATH/bin/acraserver --dumpflags > acraserver.conf
+$GOPATH/bin/acraserver --dumpconfig --config=acraserver.conf
 ```
 and run
 ```
