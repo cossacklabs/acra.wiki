@@ -4,7 +4,7 @@ Although Acra is an in-house-developed product by [Cossack Labs Limited](https:/
 
 We highly encourage you to: 
 
-  - Report any bugs and request features via [GitHub Issues](https://github.com/cossacklabs/acra/issues).
+  - Report bugs and request features via [GitHub Issues](https://github.com/cossacklabs/acra/issues).
   - Report a bug and fix it with a patch via our [GitHub Pull request](https://github.com/cossacklabs/acra/pulls) (after creating a corresponding issue and leaving a link to the pull there).
   - Add something new to Acra. There is a certain design scheme according to which we'd like to keep developing Acra. If your contributions fall along with it, we'd be glad to accept some fundamental additions. It's better to discuss the subject using email before taking action (see below).
 
