@@ -42,5 +42,5 @@ Upon detecting ZoneID, AcraServer will use a corresponding private key to decryp
 ## Data flow with zones: writing data
 
 - Add a zone through Acra (either via console utility or using HTTP API through AcraProxy);
-- Encrypt your sensitive piece of data with `create_acrastruct` somewhere in the code, ORM, or in the prepared statement handler using zone key + ID as an argument ([Django example](Tutorial-djangoproject), [RoR example](Tutorial-rubygems));
+- Encrypt your sensitive piece of data with `create_acrastruct` somewhere in the code, ORM, or in the prepared statement handler using zone key + ID as an argument ([Django example](Tutorial-djangoproject), [Ruby on Rails example](Tutorial-rubygems));
 - Write the result to the database (similarly to a default zone).
