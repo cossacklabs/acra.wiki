@@ -28,7 +28,7 @@ The goal was to never exceed 10x performance penalty (typical for using interpre
 
 ### Wholecell vs Injectedcell
 
-- Performance-wise, `wholecell` is much faster than `injectedcell` because it doesn]t require scanning the whole byte stream. 
+- Performance-wise, `wholecell` is much faster than `injectedcell` because it doesn't require scanning the whole byte stream. 
 - If you're using `injectedcell` mode, you might want to limit the length of your database response - the longer it is, the longer it scans for AcraStruct. 
 
 ### Zones
