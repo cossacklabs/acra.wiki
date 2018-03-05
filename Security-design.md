@@ -52,9 +52,9 @@ Due to the deep integration of Acra into the application's data flow, Acra can d
 
 Currently, we've implemented the first few sample triggers to outline the methodology: 
 - Attempts to extract whole tables with sensitive data by "poisoning" them with records that would never be selected unless SELECT * is used.
-- Inaccurate connection attempts to AcraProxy from processes that don't match the expected conditions (if the users running AcraProxy / App itself are on the same VM / physical machine). Such expected conditions can be process names, name substrings, etc. 
+- Inaccurate connection attempts to AcraProxy from the processes that don't match the expected conditions (if the users running AcraProxy / App itself are on the same VM / physical machine). Such expected conditions can be process names, name substrings, etc. 
 
-More triggers are planned for inclusion into the future releases. 
+We plan to include more triggers into the future releases. 
 
 Once the trigger is triggered, an automatic reaction can be executed. You can choose to either:
 - notify a 3rd party monitoring / alarm system or
@@ -66,4 +66,4 @@ By differentiating the sensitive data via [Zones](https://github.com/cossacklabs
 - Zone keys are used for encrypting the AcraStruct's RK section. In this case, AcraServer will only be able to pick the right key and decrypt the data by knowing the correct zone. This limits the leak scope for every private key, even if AcraServer is partially compromised.
 - Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
-Zone data is supplied to an app via json like {"id": "...", "public_key": "..."} from [[http api | AcraProxy-and-AcraWriter]] or [[console utility | AcraProxy-and-AcraWriter ]].  
+Zone data is supplied to an app via json (i.e. {"id": "...", "public_key": "..."}) from [[http api | AcraProxy-and-AcraWriter]] or [[console utility | AcraProxy-and-AcraWriter ]].  
