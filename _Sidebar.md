@@ -8,7 +8,7 @@
 - [Architecture and data flow](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow)
 - [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
-- [Intrusion detection](https://github.com/cossacklabs/acra/wiki/Intrusion-detection)
+- [Intrusion detection(Poison rerords)](https://github.com/cossacklabs/acra/wiki/Intrusion-detection)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
 
 **Using Acra**
