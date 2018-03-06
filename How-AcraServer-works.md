@@ -1,25 +1,14 @@
 # AcraServer
 
-AcraServer is a very important part of Acra - it is the server responsible for decrypting all database responses and forwarding them back to clients.
+AcraServer is a very important part of Acra — it is the server responsible for decrypting all the database responses and forwarding them back to clients.
 
 # How AcraServer works
 
-- Upon first AcraProxy connection, AcraServer does not connect to the database and sits in wait mode.
-- When first AcraProxy connection arrives, AcraServer initializes Secure Session. During the initialization, AcraProxy sends its id within Secure Session protocol, whereas AcraServer tries to find public key `<id>.pub` and private key `<id>_server`, which should be in `.acrakeys` or wherever `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection. 
-- After a successful session initialization, AcraServer creates database connection
- via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming 
- from AcraProxy into the database. Upon receiving the answer, AcraServer attempts
-  to decrypt Zone_id and AcraStruct. If zones are disabled, stream gets parsed 
-  only for AcraStruct. If AcraStruct was not detected, database response will be 
-  passed 'as is'.
-- If AcraStruct was recognised (with or without zone), AcraServer will attempt to 
-unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace 
-the AcraStruct with the decrypted payload, change the packet length, and return the answer
- to the application via AcraProxy. Acra allows users to combine several zones and 
- zone-dependent AcraStructs into one query - the only rule is that for each AcraStruct 
- an attempt at decryption will be made, using the zone key that corresponds to the latest preceding matching zone_id. 
-- If AcraServer detects poison record within AcraStruct decryption stream, 
-depending on the pre-set parameters, AcraServer will either shut down the decryption, run an alarm script, or do both. 
+- Upon the first AcraProxy connection, AcraServer does not connect to the database and sits in wait mode instead.
+- When the first AcraProxy connection arrives, AcraServer initialises [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). During the initialisation, AcraProxy sends its ID within Secure Session protocol, whereas AcraServer tries to find the public key `<id>.pub` and private key `<id>_server`, which should be in `.acrakeys` or wherever the `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection. 
+- After a successful initialisation of the session, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraProxy into the database. Upon receiving the answer, AcraServer attempts to decrypt Zone_id and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
+- If AcraStruct was recognised (with or without a Zone), AcraServer will attempt to unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace the AcraStruct with the decrypted payload, change the packet's length, and return the answer to the application via AcraProxy. Acra allows users to combine several Zones and Zone-dependent AcraStructs into one query — the only rule is that for each AcraStruct an attempt at decryption will be made (using the Zone key that corresponds to the latest preceding matching zone_id). 
+- If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer will either shut down the decryption, run an alarm script, or do both, depending on the pre-set parameters.  
 - Loop, repeat.
 
 # AcraServer CLI reference
@@ -67,7 +56,7 @@ depending on the pre-set parameters, AcraServer will either shut down the decryp
 
 ## Configuration files
 
-All these parameters are available via YAML-file, which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy the example config ($REPO_DIR/configs/acraserver.conf or from GOPATH $GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf), or generate one yourself. Use: 
+All these parameters are available via a YAML-file which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy the example config ($REPO_DIR/configs/acraserver.conf or from GOPATH $GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf), or generate one yourself. Use: 
 
 ```
 $GOPATH/bin/acraserver --dumpflags > acraserver.conf
