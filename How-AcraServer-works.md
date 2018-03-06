@@ -56,7 +56,8 @@ AcraServer is a very important part of Acra — it is the server responsible for
 
 ## Configuration files
 
-All these parameters are available via a YAML-file which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy the example config ($REPO_DIR/configs/acraserver.conf or from GOPATH $GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf), or generate one yourself. Use: 
+All these parameters are available via a YAML-file which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy the example config (`$REPO_DIR/configs/acraserver.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`), or generate one yourself.       
+Use: 
 
 ```
 $GOPATH/bin/acraserver --dumpflags > acraserver.conf
