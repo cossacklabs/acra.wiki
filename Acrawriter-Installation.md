@@ -1,10 +1,10 @@
-# Installing AcraWriter - Building AcraWriter for your language
+# Installing AcraWriter — Building AcraWriter for your language
 
-Acra uses [Themis](https://www.github.com/cossacklabs/themis) for performing cryptographic computations. AcraWriter is basically Themis + high level code that generates [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from input data and public key.
+Acra uses [Themis](https://www.github.com/cossacklabs/themis) for performing cryptographic computations. AcraWriter is basically Themis + high-level code that generates [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from the input data and public key.
 
-There are many languages / architectures supported by Themis, and eventually, most of them will support Acra, too. 
+There are many languages / architectures supported by Themis, and eventually, most of them will be supported by Acra, too. 
 
-# Common steps
+# Installation steps common for all available languages
 
 ## Install dependencies
 
@@ -131,7 +131,7 @@ Now use `acra/wrappers/php/acrawriter.php` in your project. In future
 `acrawriter` will contain composer.json and will be added to packagist.
 
 ## Examples
-[With zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example_with_zone.php) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example.php)
+[With Zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example_with_zone.php) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example.php)
 
 # Golang
 ## Installation
@@ -152,4 +152,4 @@ ok  	github.com/cossacklabs/acra/acrawriter	0.112s
 ```
 
 ## Examples
-[With zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go)
+[With Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go)
