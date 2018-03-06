@@ -1,16 +1,18 @@
 # Keys in Acra
 
 There are two types of keys used in Acra: 
-* Transport (Secure Session) keys for protection of transport between AcraServer and AcraProxy.
-* Storage keys, which AcraWriter uses for data encryption (the data is to be decrypted by AcraServer later). There can be either: 
-  * One main AcraServer key ([default zone mode](https://github.com/cossacklabs/acra/wiki/Zones)).
-  * A set of zone keys ([multiple zones mode](https://github.com/cossacklabs/acra/wiki/Zones)).
+* Transport ([Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)) keys for protection of transport between AcraServer and AcraProxy.
+* Storage keys, which AcraWriter uses for data encryption (later the data is decrypted by AcraServer).      
 
-Each Acra component has to have its own key folder (`.acrakeys` by default), containing a set of keys necessary for the correct functioning of the components: 
+There can be either: 
+  * One main AcraServer key ([default Zone mode](https://github.com/cossacklabs/acra/wiki/Zones)).
+  * A set of Zone keys ([multiple Zone mode](https://github.com/cossacklabs/acra/wiki/Zones)).
+
+Each Acra component has to have its own key folder (by default it is `.acrakeys`) that contains a set of keys necessary for the correct functioning of the components: 
 
 - AcraProxy should have its own private key and server's public key to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection with AcraServer. 
 - AcraServer should have: 
-  - AcraProxy's public transport key and a private key for server's public key given to AcraProxy. This is necessary for accepting connections via Secure Session from clients. 
+  - AcraProxy's public transport key and a private key for server's public key provided to AcraProxy. This is necessary for accepting connections via Secure Session from clients. 
   - AcraServer private key(s) to the public storage keys given to AcraWriter(s). This is used for decryption of AcraStructs that AcraWriter has produced.
 - AcraWriter should have AcraServer's public key. This is necessary for encryption of AcraStructs in such a way that would only be read by AcraServer.
 
