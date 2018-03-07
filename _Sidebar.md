@@ -17,7 +17,7 @@
 - [Building AcraWriter for your language](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [Managing the keys](https://github.com/cossacklabs/acra/wiki/Key-Management)
-- [Rolling back your database](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
+- [Rolling back your database (Acra rollback)](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
 
 **Extras & Examples**
 
