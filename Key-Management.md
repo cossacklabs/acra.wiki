@@ -13,7 +13,7 @@ Each Acra component has to have its own key folder (by default it is `.acrakeys`
 - AcraProxy should have its own private key and server's public key to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection with AcraServer. 
 - AcraServer should have: 
   - AcraProxy's public transport key and a private key for server's public key provided to AcraProxy. This is necessary for accepting connections via Secure Session from clients. 
-  - AcraServer private key(s) to the public storage keys given to AcraWriter(s). This is used for decryption of AcraStructs that AcraWriter has produced.
+  - AcraServer's private key(s) to the public storage keys given to AcraWriter(s). This is used for decryption of AcraStructs that AcraWriter has produced.
 - AcraWriter should have AcraServer's public key. This is necessary for encryption of AcraStructs in such a way that would only be read by AcraServer.
 
 ## Generating all the Acra keys in one go!
@@ -24,7 +24,7 @@ To generate the keys for AcraServer and AcraProxy:
 $GOPATH/bin/acra_genkeys --client_id=someid
 ```
 
-Carry out this operation on the machine with AcraServer to make sure that private keys for Acra never leak outside from the server.
+Carry out this operation on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
 
 The generator will generate and place 6 keys to the .acrakeys directory (you can change 
 this with `--output` argument):
@@ -43,8 +43,8 @@ this with `--output` argument):
 - **AcraWriter**: Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's function can access it.
 
 **NOTE**: For `acra` to work properly, the key folders have to have proper permissions as set by `acra_genkeys`:
-* folder 700
-* private keys 600
+* folder 700.
+* private keys 600.
 
 ## (Re)Generating only some of the keys
 
