@@ -1,10 +1,10 @@
-Acra was built not just to provide optimal security model out of the box, but also to provide a number of ways for controlling (and sometimes programmatically reconfiguring) some of security and performance properties. 
+Acra is designed to provide optimal security model out of the box, as well as provide a number of ways for controlling (and sometimes programmatically reconfiguring) some of security and performance properties.
 
 ## Strategies for increased security
 
-### Wholecell vs Injectedcell 
+### WholeCell vs InjectedCell 
 
-- `Injectedcell` (`--injectedcell` CLI parameter) can be used as a means of [security through obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity): you can hide AcraStruct in a large JPEG picture, and store it, thus increasing the complexity of locating sensitive data. 
+- `Injectedcell` (`--injectedcell` CLI parameter) can be used as a means of [security through obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity): you can hide AcraStruct in a large JPEG picture, and store it, thus increasing the complexity of locating the sensitive data. 
 
 ### Zones
 
@@ -24,9 +24,9 @@ During the feature freeze of [0.75](https://github.com/cossacklabs/acra/releases
 |with zone, no encrypted records|22.799269264 sec|-|
 |with zone, all encrypted records|37.159501001 sec| 74.951257645 sec|
 
-The goal was to never exceed 10x performance penalty (typical for using interpreted languages with random quality libraries and poor concurrency). Writes are 2x slower, reads are 6 times slower max. It is worth mentioning that compiling [Themis](https://www.github.com/cossacklabs/themis), while changing the [underlying cryptography backend](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors) to some more robust implementations of crypto primitives can significantly improve Acra performance.
+The goal was to never exceed the 10x performance penalty (typical for using interpreted languages with random quality libraries and poor concurrency). Writes could be 2x slower and reads — 6 times slower max. It is worth mentioning that compiling [Themis](https://www.github.com/cossacklabs/themis), while changing the [underlying cryptography backend](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors) to some more robust implementations of crypto primitives can significantly improve Acra performance.
 
-### Wholecell vs Injectedcell
+### WholeCell vs InjectedCell
 
 - Performance-wise, `wholecell` is much faster than `injectedcell` because it doesn't require scanning the whole byte stream. 
 - If you're using `injectedcell` mode, you might want to limit the length of your database response - the longer it is, the longer it scans for AcraStruct. 
