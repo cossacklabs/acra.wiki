@@ -14,44 +14,62 @@ AcraServer is a very important part of Acra — it is the server responsible for
 # AcraServer CLI reference
 
 ```
-  --commands_port int
-        Port for AcraServer for http api (default 9090)
-  --config string
-        path to config
-  -d    Turn on debug logging
-  --db_host string
-        Host to db
-  --db_port int
-        Port to db (default 5432)
-  --disable_zone_api
-        Disable zone http api
-  -ds
-        Turn on http debug server
-  --dumpconfig
-        dump config
-  --escape_bytea
-        Escape format for Postgresql bytea data
-  --hex_bytea
-        Hex format for Postgresql bytea data (default)
-  --host string
-        Host for AcraServer (default "0.0.0.0")
-  --injectedcell
-        Acrastruct may be injected into any place of data cell
-  --keys_dir string
-        Folder from which will be loaded keys (default ".acrakeys")
-  --poisonscript string
-        Execute script on detecting poison record
-  --poisonshutdown
-        Stop on detecting poison record
-  --port int
-        Port for AcraServer (default 9393)
-  --server_id string
-        Id that will be sent in secure session (default "acra_server")
-  -v    Log to stdout
-  --wholecell
-        Acrastruct will stored in whole data cell (default true)
-  --zonemode
-        Turn on zone mode
+  --client_id
+  	Expected client id of acraproxy in mode without encryption
+--commands_port
+  	Port for AcraServer for http api (default 9090)
+--config
+  	path to config
+--connection_api_string
+  	Connection string for api like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://0.0.0.0:9090/")
+--connection_string
+  	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://0.0.0.0:9393/")
+-d	Turn on debug logging
+--db_host
+  	Host to db
+--db_port
+  	Port to db (default 5432)
+--disable_http_api
+  	Disable http api
+-ds
+  	Turn on http debug server
+--dumpconfig
+  	dump config
+--escape_bytea
+  	Escape format for Postgresql bytea data
+--hex_bytea
+  	Hex format for Postgresql bytea data (default)
+--host
+  	Host for AcraServer (default "0.0.0.0")
+--injectedcell
+  	Acrastruct may be injected into any place of data cell
+--keys_dir
+  	Folder from which will be loaded keys (default ".acrakeys")
+--no_encryption
+  	Use raw transport (tcp/unix socket) between acraserver and acraproxy/client (don't use this flag if you not connect to database with ssl/tls
+--poisonscript
+  	Execute script on detecting poison record
+--poisonshutdown
+  	Stop on detecting poison record
+--port
+  	Port for AcraServer (default 9393)
+--server_id
+  	Id that will be sent in secure session (default "acra_server")
+--tls
+  	Use tls to encrypt transport between acraserver and acraproxy/client
+--tls_ca
+  	Path to root certificate
+--tls_cert
+  	Path to tls server certificate
+--tls_key
+  	Path to tls server key
+--tls_sni
+  	Expected Server Name (SNI)
+-v	Log to stdout
+--wholecell
+  	Acrastruct will stored in whole data cell (default true)
+--zonemode
+  	Turn on zone mode
 ```
 
 ## Configuration files
