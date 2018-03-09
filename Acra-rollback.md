@@ -42,24 +42,28 @@ By default, the data will be put into the [hex](https://www.postgresql.org/docs/
 Here's `acra_rollback` CLI syntax:
 
 ```
---client_id string
-    Client ID should be the name of the file with a private key.
---connection_string string
-    The connection string for the database (sslmode=disable parameter will be added automatically).
+--client_id
+  	Client id should be name of file with private key
+--config
+  	path to config
+--connection_string
+  	Connection string for db
+--dumpconfig
+  	dump config
 --escape
-    Escape bytea format.
+  	Escape bytea format
 --execute
-    Execute inserts.
---insert string
-    Query for insertion of decrypted data with placeholders (pg: $1).
---keys_dir string
-    Folder from which the keys will be loaded (default ".acrakeys").
---output_file string
-    File for storing inserts' queries (default "decrypted.sql").
---select string
-    Query for fetching data for decryption.
+  	Execute inserts
+--insert
+  	Query for insert decrypted data with placeholders (pg: $n)
+--keys_dir
+  	Folder from which the keys will be loaded (default ".acrakeys")
+--output_file
+  	File for store inserts queries (default "decrypted.sql")
+--select
+  	Query to fetch data for decryption
 --zonemode
-    Turn on the Zone mode
+  	Turn on zone mode
 ```
 
 * `--client_id` — ID of client, which was used for encryption. Example: `--client_id=someid`.
