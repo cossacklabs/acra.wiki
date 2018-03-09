@@ -62,10 +62,6 @@ It’s also crucial that you have libssl-dev installed with libcrypto.so in `$PA
 > Note that before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is used by default. If your PostgreSQL uses `escape_bytea`, set this parameter during the installation process using the following command:
 `$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea`
 
->Note that SSL mode is redundant as Acra provides much better security for Acra-encrypted records and a comparable level of security for non-Acra-encrypted data. So please use the non-SSL mode for Acra:
-`# postgresql.conf   `
-`ssl = false`
-
 This might seem daunting, but in reality, Acra is easy to install. Let’s go!
 
 ### Step 1. Install GoLang dependencies:
@@ -101,10 +97,6 @@ The generator will generate and place 6 keys into the .acrakeys directory (you c
     .acrakeys/yourID_storage.pub
 
 For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
-
-## AcraServer
-
->Yet another reminder that AcraServer needs to be installed on a separate computer/virtual machine/container and with SSL turned off in PostgreSQL. 
 
 ### Step 5. Build AcraServer  
 
