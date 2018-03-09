@@ -52,21 +52,11 @@ export GOPATH=`pwd`
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for AcraServer.
-Now you can finally run AcraServer. 
-
-## Running AcraServer
-
-Turn off SSL in PostgreSQL:
-```
-# postgresql.conf
-ssl = false
-```
+Now you can finally launch the AcraServer. 
 
 ## Launching AcraServer
 
 > Warning. The syntax is subject to change in the nearest version. It currently follows the first production prototype. If you bind anything to this syntax, remember about the possible changes in nearest future.
-
-> Warning. AcraServer only works with ssl=false in postgresql.conf
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 
