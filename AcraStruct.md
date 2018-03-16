@@ -1,6 +1,6 @@
 ## AcraStruct container format
 
-**AcraStruct = BEGIN_TAG + PUBLIC_KEY + ENCRYPTED_RANDOM_KEY + DATA_LENGTH + ENCRYPTED_DATA**
+```AcraStruct = BEGIN_TAG + PUBLIC_KEY + ENCRYPTED_RANDOM_KEY + DATA_LENGTH + ENCRYPTED_DATA```
 
 - BEGIN_TAG[8] — 8 bytes, header tag (can be changed);
 - PUBLIC_KEY[45] — generated Temp_Writer_Public;
