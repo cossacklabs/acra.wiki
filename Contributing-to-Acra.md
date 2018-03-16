@@ -10,7 +10,7 @@ We highly encourage you to:
 
 Every commit that goes into the master branch is audited and reviewed by somebody from Cossack Labs, so don't be surprised if it takes a bit long. 
 
-If you'd like to participate in the core development more deeply, get in touch. 
+If you'd like to participate in the core development more deeply, get in touch. We're friendly.
 
 ### Getting in touch
 
