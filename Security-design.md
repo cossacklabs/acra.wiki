@@ -27,6 +27,8 @@ To provide Guarantee 1, we've composed a special cryptosystem based on well-know
 
 Before generating each AcraStruct, AcraWriter generates a keypair of throwaway keys that are used in the encryption process and then get zeroed (turned into zeros) in the memory once the process is over.
 
+Read more details about [AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct), including implementation examples.
+
 AcraStruct contains three meaningful bits of data:
 - [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem)-encrypted input with a random key RK.
 - [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)-encrypted RK, with AcraServer's Public Key (or Zone key - see Zones in [Client Side](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter) document) and one-time random Throwaway Private Key.
