@@ -84,14 +84,14 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --acra_port=
 
 Or use alternative syntax for receiving acra/api requests:
 ```
---connectionString
---connectionAPIString
+--connection_string
+--connection_api_string
 in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 ```
 For destination acraserver you can use:
 ```
---acraConnectionString
---acraApiConnectionString
+--acra_connection_string
+--acra_api_connection_string
 in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 ```
 
