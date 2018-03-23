@@ -50,9 +50,9 @@ The generated keypair client_name and client_name.pub will appear in .acrakeys (
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host
 ```
-You can run with the options from config. Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or it generate yourself:
+You can run with the options from config. Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or generate it yourself:
 ```
-$GOPATH/bin/acraproxy --dumpflags > acraproxy.conf
+$GOPATH/bin/acraproxy --dumpconfig --config=<path_to_config_file>
 ```
 and run:
 ```
@@ -65,13 +65,13 @@ AcraProxy will start listening on port `9494`, and will attempt to connect to Ac
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --port=5432
 ```
-**--zonemode**: Start AcraProxy with HTTP API to add new Zones by sending request to http://127.0.0.1:9191/getNewZone. You will receive a json file {"id": "zoneid", "public_key": "base 64 encoded zone public key"} in the response.
+**--enable_http_api**: Start AcraProxy with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With former you will receive a json file {"id": "zoneid", "public_key": "base 64 encoded zone public key"} in the response.
 ```
-$GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --zonemode
+$GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --enable_http_api
 ```
 **--command_port**: You can change the port for HTTP API:
 ```
-$GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --zonemode --command_port=12345
+$GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --enable_http_api --command_port=12345
 ```
 
 If you're running AcraProxy from the same machine that contains your app's code (and remember - **you must run AcraProxy from a different user!**), you can connect to `locahost:5432` from your app to have a normal database experience. 
@@ -80,6 +80,19 @@ If you're running AcraProxy from the same machine that contains your app's code 
 
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --acra_port=10000
+```
+
+Or use alternative syntax for receiving acra/api requests:
+```
+--connectionString
+--connectionAPIString
+in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
+```
+For destination acraserver you can use:
+```
+--acraConnectionString
+--acraApiConnectionString
+in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 ```
 
 **--keys_dir**: Custom key directory location: 
