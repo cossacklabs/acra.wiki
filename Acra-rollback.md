@@ -14,6 +14,8 @@ Installing:
 go get github.com/cossacklabs/acra/cmd/acra_rollback
 ```
 
+> Note: since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) `acra_rollback` requires Go version >= 1.8.
+
 Running: 
 
 ```
