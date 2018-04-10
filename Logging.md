@@ -1,0 +1,81 @@
+# Logging configuration
+
+Acra supports three different logging formats since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) release: 
+* plaintext, 
+* [CEF](https://kc.mcafee.com/resources/sites/MCAFEE/content/live/CORP_KNOWLEDGEBASE/78000/KB78712/en_US/CEF_White_Paper_20100722.pdf),
+* json.
+
+
+Logging mode and verbosity level can be configured for AcraServer, AcraProxy and AcraConfigUI in corresponded `yaml` files or passed as CLI parameter.
+
+Possible meanings for `logging_format` are: `plaintext` or `cef` or `json` (case independent). Verbosity level is enabled by changing `v` to `true`.
+
+As example, check the default configuration of AcraServer in [`acraserver.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml#L50).
+
+# Logging output
+
+Default output is `stderr`. Examples of output:
+
+#### plaintext:
+
+Nothing special, bonus is color-formatted output when connected to terminal.
+
+```
+INFO[2018-04-10T20:03:59+03:00] Starting service                             
+INFO[2018-04-10T20:03:59+03:00] Validating service configuration             
+INFO[2018-04-10T20:03:59+03:00] Initialising keystore                        
+INFO[2018-04-10T20:03:59+03:00] Selecting transport: use Secure Session transport wrapper 
+INFO[2018-04-10T20:03:59+03:00] Start listening to connections. Current PID: 66579 
+INFO[2018-04-10T20:03:59+03:00] Start listening API: unix:///tmp/acra_api_unix_socket_10004 
+INFO[2018-04-10T20:03:59+03:00] Start listening connection: unix:///tmp/unix_socket_10003 
+INFO[2018-04-10T20:03:59+03:00] Got new connection to acraserver:            
+INFO[2018-04-10T20:03:59+03:00] Handle new connection                        
+ERRO[2018-04-10T20:03:59+03:00] Can't wrap connection from acraproxy          code=538 error=EOF
+```
+
+#### json:
+
+Json log contains many useful fields like: `product` and `versions`, which define Acra component; `timestamp` in RFC3339 and `unixTime` to be compatible with variety of log analysis tools. The log `levels` could be debug/info/warning/error/panic. We log both error code and message if error occurs (`code` and `error` fields respectively).
+
+```
+{"level":"info","msg":"Validating service configuration","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.311","version":"0.76"}
+{"level":"info","msg":"Initialising keystore","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.311","version":"0.76"}
+{"level":"info","msg":"Selecting transport: use Secure Session transport wrapper","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.311","version":"0.76"}
+{"level":"info","msg":"Start listening to connections. Current PID: 67309","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.311","version":"0.76"}
+{"level":"info","msg":"Start listening API: unix:///tmp/acra_api_unix_socket_10004","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.312","version":"0.76"}
+{"level":"info","msg":"Start listening connection: unix:///tmp/unix_socket_10003","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.312","version":"0.76"}
+{"level":"info","msg":"Got new connection to acraserver: ","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.386","version":"0.76"}
+{"level":"info","msg":"Handle new connection","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.386","version":"0.76"}
+{"code":538,"error":"EOF","level":"error","msg":"Can't wrap connection from acraproxy","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.387","version":"0.76"}
+```
+
+#### CEF:
+
+CEF logger is compliant to [CEF protocol](https://kc.mcafee.com/resources/sites/MCAFEE/content/live/CORP_KNOWLEDGEBASE/78000/KB78712/en_US/CEF_White_Paper_20100722.pdf) revision 16 from July 22, 2010, except we are using custom Dictionary Extension fields (like `unixTime`) because we found them very useful for log analysis. Pay attention that severity levels are from 0 (debug level) to 10 (panic level), see severity mapping function in [loggin/cef_formatter](https://github.com/cossacklabs/acra/blob/master/logging/cef_formatter.go#L188).
+
+```
+CEF:0|cossacklabs|acraserver|0.76|100|Validating service configuration|1|unixTime=1523380315.046 
+CEF:0|cossacklabs|acraserver|0.76|100|Initialising keystore|1|unixTime=1523380315.046 
+CEF:0|cossacklabs|acraserver|0.76|100|Selecting transport: use Secure Session transport wrapper|1|unixTime=1523380315.046 
+CEF:0|cossacklabs|acraserver|0.76|100|Start listening to connections. Current PID: 68099|1|unixTime=1523380315.046 
+CEF:0|cossacklabs|acraserver|0.76|100|Start listening connection: unix:///tmp/unix_socket_10003|1|unixTime=1523380315.047 
+CEF:0|cossacklabs|acraserver|0.76|100|Start listening API: unix:///tmp/acra_api_unix_socket_10004|1|unixTime=1523380315.047 
+CEF:0|cossacklabs|acraserver|0.76|100|Got new connection to acraserver:|1|unixTime=1523380315.133 
+CEF:0|cossacklabs|acraserver|0.76|100|Handle new connection|1|unixTime=1523380315.134 
+CEF:0|cossacklabs|acraserver|0.76|538|Can't wrap connection from acraproxy|6|error=EOF unixTime=1523380315.134 
+CEF:0|cossacklabs|acraproxy|0.76|100|Got new connection to acraproxy:|1|unixTime=1523380315.167 
+CEF:0|cossacklabs|acraserver|0.76|100|Got new connection to acraserver:|1|unixTime=1523380315.168 
+```
+
+
+# Error codes
+
+Most errors logged by Acra have their own error code. You can find table of error code in [logging/event_codes.go](https://github.com/cossacklabs/acra/blob/master/logging/event_codes.go). 
+
+We plan to use unique event code for every system event, not only for errors, but these updates are not ready yet. Currently default event code is `100` for all events (except errors).
+
+
+# Implementing a new logging format
+
+If you think that Acra is missing any logging format feel free to open an [Issue](https://github.com/cossacklabs/acra/issues) and describe why you think it's important. Alternatively, you can add required log formatter ([logging](https://github.com/cossacklabs/acra/tree/master/logging) folder is a good place to start) and open a [Pull Request](https://github.com/cossacklabs/acra/pulls).<br/>
+We are grateful for contributions.
