@@ -1,0 +1,39 @@
+# AcraCensor
+
+## AcraCensor — Acra’s firewall
+
+AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). AcraCensor works as a part of AcraServer. 
+
+To start AcraCensor, you need to add the `--firewall_config` flag and set the path to the configuration file. The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy.    
+
+## Whitelist and blacklist
+
+There are two basic settings types for AcraCensor: 
+- The **whitelist**, which allows something and restricts/forbids everything else and 
+- The **blacklist**, which allows everything and forbids something specific.    
+
+For each list, there the settings available that regulate:
+- Queries, 
+- Tables,
+- Rules.
+
+You can setup the whitelist and the blacklist separately or simultaneously. 
+The order of priority for the lists is defined by their order in the configuration file.
+Priority of work for one of the lists is the following: `queries`, followed by `tables`, followed by `rules`. 
+
+### Queries 
+Queries work in the following manner: the queries that are addressed to the database are alternately checked (lines are compared) for matching the queries that the firewall needs to block. If there is a match, the query that addresses the database is blocked and a corresponding error is returned (if it’s AcraCensor’s blacklist at work) or the query is allowed through (if it matches a record in the whitelist of AcraCensor).     
+    
+There are no restrictions for the query types (`select`, `insert`, `union`, etc.).
+
+### Tables
+
+Tables work in the following manner: names of tables are alternately extracted from the queries that address the database and each table is compared with the list of tables contained in the firewall. If a matching table is detected, the query is blocked and the corresponding error is returned (if it is AcraCensor’s blacklist at work) or allowed (if it matches a record in the whitelist of AcraCensor).    
+
+There is a restriction for query types: only `select` and `insert` types are allowed, other query types are not supported.
+
+### Rules
+
+Rules work in the following manner: when a query addressing the database is checked, each `rule` (if any is detected) is parsed alongside with the incoming query. Parsing extracts the `where` node, tables, and columns from the body of the rule. If the rule and the query have matching nodes, the tables are checked. If matches for tables are detected, columns are checked. When separate columns match, a decision to block (through blacklist) or to allow (through whitelist) the query is made.
+
+Query type restriction applies: only the `select` type is allowed. The rest of the queries are not supported. 
