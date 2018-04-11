@@ -13,6 +13,25 @@ This enforces maximum secrecy, uses authentication that is easy to manage (pre-s
 
 ## Getting started with AcraProxy
 
+### 1a. Launch using Docker (recommended)
+
+Clone repository, build images and start docker compose with PostgreSQL, AcraServer, AcraProxy and Secure Session between them:
+
+```
+git clone https://github.com/cossacklabs/acra.git
+make docker
+docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-proxy.yml up
+```
+
+Good, basic infrastructure is set up, all components are connected and keys are places in required folder.
+
+Now [launch AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#launching-acraproxy).
+
+
+### 1b. Manual launch
+
+> Note: Skip it if you used Docker version above.
+
 - Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) cryptographic library: 
 
 ```
@@ -45,12 +64,71 @@ The generated keypair client_name and client_name.pub will appear in .acrakeys (
   - You should put public key client_name.pub into the corresponding folder (.acrakeys) on AcraServer. 
   - You should put AcraServer's public key (called client_name_server.pub) to AcraProxy's key folder (`.acrakeys` or anything you chose in `--output`).
 
-### Launching AcraProxy
+### 2. Launching AcraProxy
+
+Easy as this:
 
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host
 ```
-You can run with the options from config. Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or generate it yourself:
+
+#### AcraProxy CLI reference
+
+```
+--acra_api_connection_string
+  	Connection string to Acra's API like tcp://x.x.x.x:yyyy or unix:///path/to/socket
+--acra_commands_port
+  	Port of acra http api (default 9090)
+--acra_connection_string
+  	Connection string to Acra server like tcp://x.x.x.x:yyyy or unix:///path/to/socket
+--acra_host
+  	IP or domain to acra daemon
+--acra_id
+  	Expected id from acraserver for Secure Session (default "acra_server")
+--acra_port
+  	Port of acra daemon (default 9393)
+--client_id
+  	Client id
+--command_port
+  	Port for acraproxy http api (default 9191)
+--config
+  	path to config
+--connection_api_string
+  	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9191/")
+--connection_string
+  	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9494/")
+--disable_user_check
+  	Disable checking that connections from app running from another user
+--dumpconfig
+  	dump config
+--enable_http_api
+  	Enable HTTP API
+--keys_dir
+  	Folder from which will be loaded keys (default ".acrakeys")
+--logging_format
+  	Logging format: plaintext, json or CEF (default "plaintext")
+--no_encryption
+  	Use raw transport (tcp/unix socket) between acraserver and acraproxy/client (don't use this flag if you not connect to database with ssl/tls
+--port
+  	Port fo acraproxy (default 9494)
+--tls
+  	Use tls to encrypt transport between acraserver and acraproxy/client
+--tls_ca
+  	Path to root certificate
+--tls_cert
+  	Path to tls client's certificate
+--tls_key
+  	Path to tls client's key
+--tls_sni
+  	Expected Server Name (SNI)
+-v	Log to stderr
+```
+
+#### Changing configuration options
+
+You can run with the options from config or using CLI parameters above. 
+
+Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or generate it yourself:
 ```
 $GOPATH/bin/acraproxy --dumpconfig --config=<path_to_config_file>
 ```
@@ -60,23 +138,29 @@ $GOPATH/bin/acraproxy --config=acraproxy.conf
 ```
 AcraProxy will start listening on port `9494`, and will attempt to connect to AcraServer on port `9393`. 
 
-**--port**: You can change the port AcraProxy is listening on: 
+**`--port`**:<br/>
+You can change the port AcraProxy is listening on: 
 
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --port=5432
 ```
-**--enable_http_api**: Start AcraProxy with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With former you will receive a json file {"id": "zoneid", "public_key": "base 64 encoded zone public key"} in the response.
+
+**`--enable_http_api`**:<br/>
+Start AcraProxy with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With former you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --enable_http_api
 ```
-**--command_port**: You can change the port for HTTP API:
+
+**`--command_port`**:<br/>
+You can change the port for HTTP API:
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --enable_http_api --command_port=12345
 ```
 
 If you're running AcraProxy from the same machine that contains your app's code (and remember - **you must run AcraProxy from a different user!**), you can connect to `locahost:5432` from your app to have a normal database experience. 
 
-**--acra_port**: If you're running AcraServer on a custom port: 
+**`--acra_port`**: <br/>
+If you're running AcraServer on a custom port: 
 
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --acra_port=10000
@@ -95,14 +179,21 @@ For destination acraserver you can use:
 in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 ```
 
-**--keys_dir**: Custom key directory location: 
+**`--keys_dir`**:<br/>
+Custom key directory location: 
 
 By default, AcraProxy is looking for keys in .acrakeys, but you can specify another location.
 
-**--disable_user_check**: Turn off the test that checks if AcraProxy has started from under a user different from the one running the app. This option was only added to simplify your tests!
+**`--disable_user_check`**: Turn off the test that checks if AcraProxy has started from under a user different from the one running the app. This option was only added to simplify your tests!
  ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --disable_user_check
 ```
+
+**`--logging_format`**:<br/>
+Change logging format to plaintext, CEF or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
+
+**`--tls`**:<br/>
+Set to `true` to enable using TLS between AcraProxy and AcraServer. AcraProxy requires path to keys and certificates: `tls_ca` is path to root certificate; `tls_cert` path to tls server certificate and `tls_key` is path to tls server key.
 
 # AcraWriter
 
@@ -118,7 +209,9 @@ You can use our libraries for [Golang](https://github.com/cossacklabs/acra/tree/
 
 Or you can take a look at our examples: [Golang](https://github.com/cossacklabs/acra/tree/master/examples/golang/src), [Python](https://github.com/cossacklabs/acra/tree/master/examples/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/examples/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/examples/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/examples/nodejs). 
 
-Currently, Acra only works with PostgreSQL (but the list will be expanding in the next versions) so BYTEA binary type should be used for this container. 
+If you plan to use Acra with 
+- PostgreSQL — use BYTEA binary type;
+- MySQL — use mysql binary type. 
 
 ## Usage scenario
 
@@ -132,7 +225,7 @@ However, if your code is a huge family of microservices where some of them just 
 
 For example, we're aware of a setup where AcraStructs are sent down the Kafka stream and emerge in the database at some further point in the future.
 
-## Client-side without zones
+## Client-side without zones for PostgreSQL
 
 ### Writes
 
@@ -147,9 +240,9 @@ AcraProxy for communicating with AcraServer.
 
 Read requests are the same as the regular reads, but their remote address is AcraProxy instead of your database listener. A typical PostgreSQL connection address would look like this: `postgresql://user:password@127.0.0.1:9494/db_name`. 
 
-> Note for **PostgreSQL**: In the current layout, you don't need to use SSL when trying to connect to the database. Transport protection for sensitive (decrypted) data is provided between AcraServer and AcraProxy via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). 
+> Note for **PostgreSQL**: In the current layout, you aren't required to use SSL when trying to connect to the database. Transport protection for sensitive (decrypted) data is provided between AcraServer and AcraProxy via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). However, you can setup using SSL connection as well.
 
-## Client-side with zones
+## Client-side with zones for PostgreSQL
 
 Zone-based encryption is the best way to cryptographically compartmentalise the data that comes from different sources, by user's choice. Cryptographically, the Zones are a mechanism for modifying the AcraServer key according to the Zone ID and for mapping Zone's private keys during the decryption. In theory, you could use a new key for every record. However, it would introduce an unwanted overhead on AcraServer's performance. 
 
@@ -162,7 +255,7 @@ To write AcraStruct with Zone keys, you need to:
 
 There are two ways you can generate the keys: 
 
-1. Build `go build addzone` utility On AcraServer using Acra repository. When you run it, you should get JSON object that looks something like this: 
+1. Build `go build acra_addzone` utility in AcraServer using Acra repository. When you run it, you should get JSON object that looks something like this: 
 
 ```
 {"id":"DDDDDDDDQHpbUSOgYTzqCktp","public_key":"VUVDMgAAAC3yMBGsAmK/wBXZkL8iBv/C+7hqoQtSZpYoi4fZYMafkJbWe2dL"}
