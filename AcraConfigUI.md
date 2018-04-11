@@ -34,12 +34,12 @@ Users/passwords are stored in an encrypted file and are managed by *acra_genauth
 To add user/password:  
 ```
 cd $GOPATH
-$GOPATH/bin/acra_genauth --set --user=&lt;user&gt; --pwd=&lt;password&gt;
+$GOPATH/bin/acra_genauth --set --user=<user> --pwd=<password>
 ```
 To remove user/password:
 ```
 cd $GOPATH
-$GOPATH/bin/acra_genauth --remove --user=&lt;user&gt;
+$GOPATH/bin/acra_genauth --remove --user=<user>
 ```
   
 Encrypted user/password-storage is stored in ```config/auth.keys```, use `--file` to change this.
