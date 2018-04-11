@@ -4,71 +4,84 @@ AcraServer is a very important part of Acra — it is the server responsible for
 
 # How AcraServer works
 
-- Upon the first AcraProxy connection, AcraServer does not connect to the database and sits in wait mode instead.
-- When the first AcraProxy connection arrives, AcraServer initialises [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). During the initialisation, AcraProxy sends its ID within Secure Session protocol, whereas AcraServer tries to find the public key `<id>.pub` and private key `<id>_server`, which should be in `.acrakeys` or wherever the `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection. 
-- After a successful initialisation of the session, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraProxy into the database. Upon receiving the answer, AcraServer attempts to decrypt Zone_id and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
+- Upon the first AcraProxy connection, AcraServer does not connect to the database and sits in wait mode instead. Type of database is defined by setting to true `postgresql` or `mysql` fields. By default, AcraServer is trying to connect to PostgreSQL.
+- When the first AcraProxy connection arrives, AcraServer initialises secure communication . 
+   - by default communication is based on [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). During the initialisation, AcraProxy sends its ID within Secure Session protocol, whereas AcraServer tries to find the public key `<id>.pub` and private key `<id>_server`, which should be in `.acrakeys` or wherever the `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection. 
+   - another option is to use TLS connection (can be enabled by setting `tls` flag to `true`). AcraServer requires path to keys and certificates: `tls_ca` is path to root certificate; `tls_cert` path to tls server certificate and `tls_key` is path to tls server key.
+- After a successful initialisation of the session, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraProxy into the database. Upon receiving the answer, AcraServer attempts to decrypt `zone_id` and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
 - If AcraStruct was recognised (with or without a Zone), AcraServer will attempt to unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace the AcraStruct with the decrypted payload, change the packet's length, and return the answer to the application via AcraProxy. Acra allows users to combine several Zones and Zone-dependent AcraStructs into one query — the only rule is that for each AcraStruct an attempt at decryption will be made (using the Zone key that corresponds to the latest preceding matching Zone_id). 
 - If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer will either shut down the decryption, run an alarm script, or do both, depending on the pre-set parameters.  
+- Every incoming request to AcraServer is passed through [AcraCensor (AcraFirewall)](https://github.com/cossacklabs/acra/wiki/acracensor). AcraCensor will pass allowed queries and return error on forbidden ones. Rules are configured and stored in `yaml` file.
 - The cycle loops and repeats ∞.
 
 # AcraServer CLI reference
 
 ```
-  --client_id
+-auth_keys ./acra_genauth --set --user <user> --pwd <pwd>
+  	Path to basic auth passwords. To add user, use: ./acra_genauth --set --user <user> --pwd <pwd> (default "configs/auth.keys")
+-client_id string
   	Expected client id of acraproxy in mode without encryption
---commands_port
+-close_connections_timeout int
+  	Time that acraserver will wait (in seconds) on restart before closing all connections (default 10)
+-commands_port int
   	Port for AcraServer for http api (default 9090)
---config
+-config string
   	path to config
---connection_api_string
+-connection_api_string string
   	Connection string for api like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://0.0.0.0:9090/")
---connection_string
+-connection_string string
   	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://0.0.0.0:9393/")
 -d	Turn on debug logging
---db_host
+-db_host string
   	Host to db
---db_port
+-db_port int
   	Port to db (default 5432)
---disable_http_api
-  	Disable http api
 -ds
   	Turn on http debug server
---dumpconfig
+-dumpconfig
   	dump config
---escape_bytea
+-enable_http_api
+  	Enable HTTP API
+-escape_bytea
   	Escape format for Postgresql bytea data
---hex_bytea
+-hex_bytea
   	Hex format for Postgresql bytea data (default)
---host
+-host string
   	Host for AcraServer (default "0.0.0.0")
---injectedcell
+-injectedcell
   	Acrastruct may be injected into any place of data cell
---keys_dir
+-keys_dir string
   	Folder from which will be loaded keys (default ".acrakeys")
---no_encryption
+-logging_format string
+  	Logging format: plaintext, json or CEF (default "plaintext")
+-mysql
+  	Handle MySQL connections
+-no_encryption
   	Use raw transport (tcp/unix socket) between acraserver and acraproxy/client (don't use this flag if you not connect to database with ssl/tls
---poisonscript
+-poisonscript string
   	Execute script on detecting poison record
---poisonshutdown
+-poisonshutdown
   	Stop on detecting poison record
---port
+-port int
   	Port for AcraServer (default 9393)
---server_id
+-postgresql
+  	Handle Postgresql connections (default true)
+-server_id string
   	Id that will be sent in secure session (default "acra_server")
---tls
+-tls
   	Use tls to encrypt transport between acraserver and acraproxy/client
---tls_ca
+-tls_ca string
   	Path to root certificate
---tls_cert
+-tls_cert string
   	Path to tls server certificate
---tls_key
+-tls_key string
   	Path to tls server key
---tls_sni
+-tls_sni string
   	Expected Server Name (SNI)
--v	Log to stdout
---wholecell
+-v	Log to stderr
+-wholecell
   	Acrastruct will stored in whole data cell (default true)
---zonemode
+-zonemode
   	Turn on zone mode
 ```
 
