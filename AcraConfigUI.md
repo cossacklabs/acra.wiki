@@ -1,7 +1,7 @@
 ## About AcraConfigUI
 AcraConfigUI is a lightweight HTTP web server for managing AcraServer's certain configuration options.
 
-![](https://github.com/karenswry/tests_0/blob/master/acraconfigui_interface.png)
+![](https://github.com/karenswry/tests_0/blob/master/AcraConfigUI-interface.png)
 
 The interface of AcraConfigUI consists of the following elements:
  
