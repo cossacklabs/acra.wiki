@@ -1,21 +1,24 @@
 # AcraProxy
 
-AcraProxy is a (separate) service running alongside your application — it pretends to be a database listener, relays all the requests to AcraServer, receives the responses, and returns them to an app, just like a normal database listener would do.
+AcraProxy is a (separate) service running alongside your application — it pretends to be a database listener, relays all the requests to AcraServer, receives the responses, and returns them to an app, just like a normal database listener would do.    
+
 To talk to AcraServer, you'll need to run AcraProxy on the same host as your application, in a separate container or as a separate user. You'll also need to route database requests to its address. 
 
 ## Why use a special piece of software to talk to your other piece of software?
 
 Acra needs a trusted agent on the application's side to protect the sensitive decrypted responses, to provide basic channel authentication, and to enforce certain behaviours.
 
-AcraProxy acts as a local proxy that receives requests from the app and returns decrypted answers. AcraProxy provides encrypted and authenticated connection to AcraServer, which, in turn, fetches the request response from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraProxy via a secure connection. 
+AcraProxy acts as a local proxy that receives requests from the app and returns decrypted answers. AcraProxy provides encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraProxy via a secure connection. 
 
-This enforces maximum secrecy, uses authentication that is easy to manage (pre-shared private keys), and requires minimal intervention into your code for successful implementation!
+This enforces maximum secrecy, employing authentication that is easy to manage (pre-shared private keys), and requires minimal intervention into your code for successful implementation!
 
 ## Getting started with AcraProxy
 
-### 1a. Launch using Docker (recommended)
+### 1a. Launch using Docker (the fastest way to try AcraProxy)
+> Note: Using Docker is recommended for testing purposes only. Please don't rely on Docker in real-life production settings.    
+> Note: The following examples focus on using AcraProxy and AcraWriter with PostgreSQL, but Acra also supports MySQL.    
 
-Clone repository, build images and start docker compose with PostgreSQL, AcraServer, AcraProxy and Secure Session between them:
+Clone the Acra repository, build images and start Docker compose with PostgreSQL, AcraServer, AcraProxy, and Secure Session between them:
 
 ```
 git clone https://github.com/cossacklabs/acra.git
@@ -23,14 +26,14 @@ make docker
 docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-proxy.yml up
 ```
 
-Good, basic infrastructure is set up, all components are connected and keys are places in required folder.
+Okay, now the basic infrastructure is all set up, all components are connected, and keys are placed in the appropriate folder.
 
-Now [launch AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#launching-acraproxy).
+Now, [launch AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#launching-acraproxy).
 
 
 ### 1b. Manual launch
 
-> Note: Skip it if you used Docker version above.
+> Note: Skip this if you used the Docker method described above.
 
 - Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) cryptographic library: 
 
@@ -49,7 +52,7 @@ go get github.com/cossacklabs/acra/cmd/acraproxy
 
 > Note: Hereinafter all the commands starting with 'go' are meant to be executed from the 'acra' folder (the folder with the repository code).
 
-- Generate "client" proxy keypair:
+- Generate the "client" proxy keypair:
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
@@ -66,7 +69,7 @@ The generated keypair client_name and client_name.pub will appear in .acrakeys (
 
 ### 2. Launching AcraProxy
 
-Easy as this:
+A one-line command. Easy!
 
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host
@@ -126,9 +129,9 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host
 
 #### Changing configuration options
 
-You can run with the options from config or using CLI parameters above. 
+You can run with the options from config or you can use the CLI parameters above. 
 
-Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or generate it yourself:
+Copy the example config (`$REPO_DIR/configs/acraproxy.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf`), or generate the config yourself:
 ```
 $GOPATH/bin/acraproxy --dumpconfig --config=<path_to_config_file>
 ```
@@ -146,7 +149,7 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --por
 ```
 
 **`--enable_http_api`**:<br/>
-Start AcraProxy with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With former you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
+Start AcraProxy with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
 ```
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --enable_http_api
 ```
@@ -166,13 +169,13 @@ If you're running AcraServer on a custom port:
 $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --acra_port=10000
 ```
 
-Or use alternative syntax for receiving acra/api requests:
+Or use alternative syntax for receiving Acra/API requests:
 ```
 --connection_string
 --connection_api_string
 in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 ```
-For destination acraserver you can use:
+For AcraServer, you can use:
 ```
 --acra_connection_string
 --acra_api_connection_string
@@ -182,7 +185,7 @@ in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
 **`--keys_dir`**:<br/>
 Custom key directory location: 
 
-By default, AcraProxy is looking for keys in .acrakeys, but you can specify another location.
+By default, AcraProxy is looking for keys in `.acrakeys`, but you can specify another location.
 
 **`--disable_user_check`**: Turn off the test that checks if AcraProxy has started from under a user different from the one running the app. This option was only added to simplify your tests!
  ```
@@ -190,13 +193,13 @@ $GOPATH/bin/acraproxy --client_id=client_name --acra_host=127.0.0.1 --disable_us
 ```
 
 **`--logging_format`**:<br/>
-Change logging format to plaintext, CEF or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
+Change logging format to plaintext, CEF, or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
 
 **`--tls`**:<br/>
-Set to `true` to enable using TLS between AcraProxy and AcraServer. AcraProxy requires path to keys and certificates: `tls_ca` is path to root certificate; `tls_cert` path to tls server certificate and `tls_key` is path to tls server key.
+Set to `true` to enable using TLS between AcraProxy and AcraServer. AcraProxy requires path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate, and `tls_key` is the path to the TLS server key.
 
 **`--tls_sni`**:<br/> 
-If application client is connecting to the database with SSL enabled (sslmode values either allowed or required), you should define `tls_sni` as database hostname that AcraProxy checks during TLS handshake on the connection attempt.
+If an application the client is connecting to the database with is SSL enabled (i.e. sslmode values either allowed or required), you should define `tls_sni` as the database hostname that AcraProxy checks during TLS handshake on the connection attempt.
 
 # AcraWriter
 
@@ -212,7 +215,7 @@ You can use our libraries for [Golang](https://github.com/cossacklabs/acra/tree/
 
 Or you can take a look at our examples: [Golang](https://github.com/cossacklabs/acra/tree/master/examples/golang/src), [Python](https://github.com/cossacklabs/acra/tree/master/examples/python), [Ruby](https://github.com/cossacklabs/acra/tree/master/examples/ruby), [PHP](https://github.com/cossacklabs/acra/tree/master/examples/php), [Node.js](https://github.com/cossacklabs/acra/tree/master/examples/nodejs). 
 
-If you plan to use Acra with 
+If you plan to use Acra with: 
 - PostgreSQL — use BYTEA binary type;
 - MySQL — use mysql binary type. 
 
@@ -224,7 +227,7 @@ You can decrypt AcraStructs by sending database requests to AcraProxy and receiv
 
 Acra does not dictate a way of storing database requests in the database. If your code is a monolith running on one server as one service, it might make sense to point the writes into the same connections as reads, i.e. AcraProxy. 
 
-However, if your code is a huge family of microservices where some of them just write data and some just read, it is essential to be able to do it as you want it. You can write AcraStructs generated by AcraWriter directly into the database. So you don't need to carry all the AcraProxy keys with every piece of code on every machine. 
+However, if your code is a huge family of microservices where some of them just write data and some just read it, it is essential to be able to do it the way you want it. You can write AcraStructs generated by AcraWriter directly into the database. So you don't need to carry all the AcraProxy keys with every piece of code on every machine. 
 
 For example, we're aware of a setup where AcraStructs are sent down the Kafka stream and emerge in the database at some further point in the future.
 
@@ -243,11 +246,11 @@ AcraProxy for communicating with AcraServer.
 
 Read requests are the same as the regular reads, but their remote address is AcraProxy instead of your database listener. A typical PostgreSQL connection address would look like this: `postgresql://user:password@127.0.0.1:9494/db_name`. 
 
-> Note for **PostgreSQL**: In the current layout, you aren't required to use SSL when trying to connect to the database. Transport protection for sensitive (decrypted) data is provided between AcraServer and AcraProxy via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). However, you can setup using SSL connection as well.
+> Note for **PostgreSQL**: In the current layout, you aren't required to use SSL when trying to connect to the database. Transport protection for sensitive (decrypted) data is provided between AcraServer and AcraProxy via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). However, you can setup using SSL connection, too.    
 
 ## Client-side with zones for PostgreSQL
 
-Zone-based encryption is the best way to cryptographically compartmentalise the data that comes from different sources, by user's choice. Cryptographically, the Zones are a mechanism for modifying the AcraServer key according to the Zone ID and for mapping Zone's private keys during the decryption. In theory, you could use a new key for every record. However, it would introduce an unwanted overhead on AcraServer's performance. 
+Zone-based encryption is the best way to cryptographically compartmentalise the data that comes from different sources, following the user's choice. Cryptographically, the Zones are a mechanism for modifying the AcraServer key according to the Zone ID and for mapping Zone's private keys during the decryption. In theory, you could use a new key for every record. However, it would introduce an unwanted overhead on AcraServer's performance. 
 
 ### Writing
 
@@ -283,7 +286,7 @@ Both approaches provide identical results.
 
 ### Reading
 
-Reading with Zones happens just as without Zones. However, to point AcraServer to the exact Zone key it has to use, you need to structure your query in such a way that AcraStruct is preceded by the corresponding Zone ID in its answer. For example, you may want to store the Zone ID in  the preceding column and execute the query this way: 
+Reading with Zones takes place just as it does without Zones. However, to point AcraServer to the exact Zone key, it has to use, you need to structure your query in such a way that AcraStruct is preceded by the corresponding Zone ID in its answer. For example, you may want to store the Zone ID in the preceding column and execute the query in the following way: 
 
 ```
 SELECT id, lastname, zone, data, datetime FROM table;
@@ -297,7 +300,7 @@ If you keep the Zone ID in some other place (i.e. configuration file, other tabl
 SELECT id, lastname, 'DDDDDDDDQHpbUSOgYTzqCktp'::bytea, data, datetime FROM table;
 ```
 
-> It's worth noting that `::bytea` conversion is necessary for PostgreSQL to work properly.
+> Note: It's worth mentioning that `::bytea` conversion is necessary for PostgreSQL to work properly.
 
 
 
