@@ -10,16 +10,18 @@ For security reasons, we advise you to perform such procedures on AcraServer **e
 
 Installing:
 
-```
+```bash
 go get github.com/cossacklabs/acra/cmd/acra_rollback
 ```
 
 > Note: since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) `acra_rollback` requires Go version >= 1.8.
 
-Running: 
+Running (see full query example below): 
 
-```
-$GOPATH/bin/acra_rollback
+```bash
+$GOPATH/bin/acra_rollback --postgresql
+# or for MySQL database:
+$GOPATH/bin/acra_rollback --mysql
 ```
 
 **NOTE**: For `acra_rollback` to work, the key folder has to have the proper permissions (as originally set by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
@@ -57,11 +59,15 @@ Here's `acra_rollback` CLI syntax:
 --execute
   	Execute inserts
 --insert
-  	Query for insert decrypted data with placeholders (pg: $n)
+  	Query for insert decrypted data with placeholders (pg: $n, mysql: ?)
 --keys_dir
   	Folder from which the keys will be loaded (default ".acrakeys")
+--mysql
+  	Handle MySQL connections
 --output_file
   	File for store inserts queries (default "decrypted.sql")
+--postgresql
+  	Handle Postgresql connections
 --select
   	Query to fetch data for decryption
 --zonemode
@@ -69,34 +75,71 @@ Here's `acra_rollback` CLI syntax:
 ```
 
 * `--client_id` — ID of client, which was used for encryption. Example: `--client_id=someid`.
+* `--config` — path to configuration file (use config file instead CLI arguments, see example in [configs/configs/acra_rollback.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra_rollback.yaml)).
 * `--connection_string` — connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD>`.
 * `--escape` — change decrypted data output format from `hex` to `escape`.
 * `--execute` — with this flag all the `insert` queries will be executed.
 * `--insert` — insert SQL query for executing or writing to the file, replacing placeholder (`$1`) on the decrypted data. Example: `insert into decrypted_data_table (data) values ($1);`.
-* `--keys_dir` — path to the folder where the utility will search for private keys for decryption (using <client_id> or <zone_id>).
+* `--keys_dir` — path to the folder where the utility will search for private keys for decryption (using `<client_id>` or `<zone_id>`).
+* `--mysql` — use this flag to work with MySQL database.
 * `--output_file` — filename or path to the file which will be used for dump insert queries.
+* `--postgresql` — use this flag to work with PostgreSQL database.
 * `--select` — query that will be used for fetching data for decryption. The query should return two columns (Zone ID, encrypted data) with `--zonemode` flag and one column with encrypted data without this parameter (default).  
+* `--zonemode` tells the utility to fetch two columns and to use the first for decrypting with a Zone.
 
 Quote escaping for command line would turn a typical request into either:
 
 __(single-quote syntax with $ escaping)__
 
 ```
-./acra_rollback --client_id=client --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
+./acra_rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
 ```
 
 __(double-quote syntax)__
 
 ```
-./acra_rollback --client_id=client --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
+./acra_rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
 ```
 
 ## Sample queries
 
-Example without `--zonemode`: `select encrypted_data from some_table;`
+Example without `--zonemode`:<br/>
+`select encrypted_data from some_table;`
 
-Example with `--zonemode`: `select zone_id, encrypted_data from some_table;`
-* `--zonemode` tells the utility to fetch two columns and to use the first for decrypting with a Zone.
+Example with `--zonemode`:<br/>
+`select zone_id, encrypted_data from some_table;`
+
+## Decrypting AcraStructs encrypted without zones
+
+You need pass as arguments:
+* `postgresql` or `mysql` to select database type
+* select sql query for fetching data from db `-select "select data from data_table;"`
+* insert sql query with placeholder `$1` in which place will be inserted data or 
+binded for inserting directly to db (if you will use `-execute` param) `-insert 'insert into test_insert(data) values($1);`
+* client id for finding key `-client_id=onekey`
+* connection string that will be used to connect to db `-connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432"`
+
+Script will search key in `.acrakeys` folder with name <client_id>, generate sql 
+insert queries to file `decrypted.sql`. If you use `-execute` arg, script will 
+insert data to db too. If you need just insert to db without generating output file, pass empty filename like `-output=""`
+
+```
+./acra_rollback -postgresql -select "select data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -client_id=onekey
+```
+
+## Decrypting AcraStructs encrypted with zones
+
+Same as above, but:
+
+* use `-zonemode` parameter
+* you don't need pass client id
+* your SELECT sql query must fetch zone and data from db and zone should be first `-select "select zone, data from data_table;"`
+* all zone private keys should be placed in keys dir (.acrakeys default)
+
+```
+./acra_rollback -postgresql -select "select zone, data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -zonemode
+```
+
 
 ## Poison records
 
