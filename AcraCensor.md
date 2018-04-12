@@ -2,9 +2,9 @@
 
 ## AcraCensor — Acra’s firewall
 
-AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). AcraCensor works as a part of AcraServer. 
+AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcracensorInterface` and its implementation is called AcraCensor`. AcraCensor works as a part of AcraServer. 
 
-To start AcraCensor, you need to add the `--firewall_config` flag and set the path to the configuration file. The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy.    
+To start AcraCensor, you need to add the `--censor_config` flag and set the path to the configuration file. The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.    
 
 ## Whitelist and blacklist
 
