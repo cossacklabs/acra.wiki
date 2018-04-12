@@ -4,7 +4,9 @@
 
 AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcracensorInterface` and its implementation is called AcraCensor`. AcraCensor works as a part of AcraServer. 
 
-To start AcraCensor, you need to add the `--censor_config` flag and set the path to the configuration file. The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.    
+To start AcraCensor, you need to set path to Censor's configuration file using `--censor_config` parameter in [`acraserver.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.
+
+Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works) documentation page if you have problems with passing configuration parameters.
 
 ## Whitelist and blacklist
 
@@ -36,4 +38,4 @@ There is a restriction for query types: only `select` and `insert` types are all
 
 Rules work in the following manner: when a query addressing the database is checked, each `rule` (if any is detected) is parsed alongside with the incoming query. Parsing extracts the `where` node, tables, and columns from the body of the rule. If the rule and the query have matching nodes, the tables are checked. If matches for tables are detected, columns are checked. When separate columns match, a decision to block (through blacklist) or to allow (through whitelist) the query is made.
 
-Query type restriction applies: only the `select` type is allowed. The rest of the queries are not supported. 
+Query type restriction applies: only the `SELECT` type is allowed. The rest of the queries are still not supported. 
