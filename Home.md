@@ -30,7 +30,7 @@ Installing Acra is fairly simple. While in future most of these actions might be
 
 Prerequisites: 
 - An application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
-- The application talks to PostgreSQL or MySQL database via some language-specific framework (нou can use SSL or non-SSL mode for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used). 
+- The application talks to PostgreSQL or MySQL database via some language-specific framework (you can use SSL or non-SSL mode between AcraServer and AcraProxy for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used). 
 - Themis and language wrapper for your language are installed on your machine. Also, you have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.
 
 **Quick start** ([read the reference for a quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)):
