@@ -6,9 +6,11 @@ Acra is a database protection suite with special features:
 - single point of trust, which ensures minimal attack surface, ability to inspect all traffic that touches the attack surface, and consistent risk management.
 
 Acra provides two components with distinct security roles: 
-- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload.
+- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraConfigUI](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) web server.
 - the other (_AcraWriter_) encrypts the data in a way that will only be decryptable by AcraServer.
 - there is also a necessary assistant - (_AcraProxy_), which helps to integrate AcraServer connection into the app in the most user-friendly fashion while preserving the necessary level of security.
+
+Acra currently supports PostgreSQL and MySQL.
 
 One of the key design goals for Acra was to ensure that engineering behind the security guarantees is compatible with modern software development and reliability engineering practices, i.e.: 
 - with the typical division between application and database,
@@ -28,7 +30,7 @@ Installing Acra is fairly simple. While in future most of these actions might be
 
 Prerequisites: 
 - An application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
-- The application talks to PostgreSQL database via some language-specific framework. **Use non-SSL mode for Acra, Acra will provide much more security for Acra-encrypted records and comparable security for non-Acra-encrypted**. 
+- The application talks to PostgreSQL or MySQL database via some language-specific framework (нou can use SSL or non-SSL mode for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used). 
 - Themis and language wrapper for your language are installed on your machine. Also, you have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.
 
 **Quick start** ([read the reference for a quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)):
