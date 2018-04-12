@@ -5,7 +5,7 @@ There are two types of keys used in Acra:
 * Storage keys, which AcraWriter uses for data encryption (later the data is decrypted by AcraServer).      
 
 There can be either: 
-  * One main AcraServer key ([default Zone mode](https://github.com/cossacklabs/acra/wiki/Zones)).
+  * One keypair for each unique `client_id`([default Zone mode](https://github.com/cossacklabs/acra/wiki/Zones)), which is used for encryption by the app and by AcraProxy (so, in fact, there can be many such keypairs, one for each `client_id`).
   * A set of Zone keys ([multiple Zone mode](https://github.com/cossacklabs/acra/wiki/Zones)).
 
 Each Acra component has to have its own key folder (by default it is `.acrakeys`) that contains a set of keys necessary for the correct functioning of the components: 
@@ -18,13 +18,19 @@ Each Acra component has to have its own key folder (by default it is `.acrakeys`
 
 ## Generating all the Acra keys in one go!
 
-To generate the keys for AcraServer and AcraProxy:
-
+To generate the keys for AcraServer and AcraProxy:       
+1.1) You need to generate a 32-byte master key and write it into the environment variable `ACRA_MASTER_KEY`, encoding it to `base64`, i.e.: `export ACRA_MASTER_KEY="some base64 32 byte key"`.
+1.2) Use `acra_genkeys` to generate master key into `$GOPATH/bin/acra_genkeys --master_key=master.key` and write into the variable:
+``` 
+export ACRA_MASTER_KEY=`cat master.key | base64
+```
+2)  
 ```
 $GOPATH/bin/acra_genkeys --client_id=someid
 ```
+After this, the master key will be used by `acra_genkeys` for encryption of private keys before those are written to disk.
 
-Carry out this operation on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
+Carry out these operations on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
 
 The generator will generate and place 6 keys to the .acrakeys directory (you can change 
 this with `--output` argument):
