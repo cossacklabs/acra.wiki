@@ -34,7 +34,7 @@ Users/passwords are stored in an encrypted file and are managed by *acra_genauth
 To add user/password:  
 ```
 cd $GOPATH
-$GOPATH/bin/acra_genauth --set --user=<user> --pwd=<password>
+$GOPATH/bin/acra_genauth --set --user=<user> --password=<password>
 ```
 To remove user/password:
 ```
