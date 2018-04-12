@@ -195,6 +195,9 @@ Change logging format to plaintext, CEF or json. Read more about [analysing logs
 **`--tls`**:<br/>
 Set to `true` to enable using TLS between AcraProxy and AcraServer. AcraProxy requires path to keys and certificates: `tls_ca` is path to root certificate; `tls_cert` path to tls server certificate and `tls_key` is path to tls server key.
 
+**`--tls_sni`**:<br/> 
+If application client is connecting to the database with SSL enabled (sslmode values either allowed or required), you should define `tls_sni` as database hostname that AcraProxy checks during TLS handshake on the connection attempt.
+
 # AcraWriter
 
 After you have configured AcraProxy, your application can keep using your database handling code as before — all the extra work will now be taken care of by Acra's components.
@@ -255,7 +258,18 @@ To write AcraStruct with Zone keys, you need to:
 
 There are two ways you can generate the keys: 
 
-1. Build `go build acra_addzone` utility in AcraServer using Acra repository. When you run it, you should get JSON object that looks something like this: 
+1. First, please specify ACRA_MASTER_KEY:
+```
+export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
+```
+
+2. Then build addzone utility in AcraServer from Acra repository:
+
+```
+go build acra_addzone
+./acra_addzone
+``` 
+When you run it, you should get JSON object that looks something like this: 
 
 ```
 {"id":"DDDDDDDDQHpbUSOgYTzqCktp","public_key":"VUVDMgAAAC3yMBGsAmK/wBXZkL8iBv/C+7hqoQtSZpYoi4fZYMafkJbWe2dL"}
@@ -263,7 +277,7 @@ There are two ways you can generate the keys:
 
 By decoding base64-wrapped public key, you get the binary Zone key, which can be used for generating AcraStructs.
 
-2. AcraProxy locally provides HTTP API to add Zones and return public keys on `127.0.0.1:9191/getNewZone`. You can change the port via `--command_port` argument. 
+3. AcraProxy locally provides HTTP API to add Zones and return public keys on `127.0.0.1:9191/getNewZone`. You can change the port via `--command_port` argument. 
 
 Both approaches provide identical results. 
 
