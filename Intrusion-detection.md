@@ -24,6 +24,11 @@ Install this utility:
 go get github.com/cossacklabs/acra/cmd/acra_genpoisonrecord
 ```
 
+First, please specify ACRA_MASTER_KEY:
+```
+export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
+```
+
 Run `acra_genposionrecord`: 
 
 ```
@@ -43,6 +48,35 @@ It's base64 encoded poison record that you should decode and insert into your da
 * private keys 600.
 
 It is best to keep this utility and the corresponding keys on AcraServer.
+
+### Using poison records with zones
+
+If you're using zones, before running poison record generator you should add zone first:
+
+```
+go get github.com/cossacklabs/acra/cmd/acra_addzone
+./acra_addzone 
+{"id":"ZXChVYmCtQgasDlqtrz","public_key":"VUVDMgAAAC3e8NhhAjK+wyOntdyqlPg3c89Vu5z3JskxuxgAQVynNOLnel4c"}
+```
+
+Save decoded from base64 public key in file (for example ZXChVYmCtQgasDlqtrz.pub). For example:
+
+```
+echo VUVDMgAAAC3e8NhhAjK+wyOntdyqlPg3c89Vu5z3JskxuxgAQVynNOLnel4c | base64 --decode > ZXChVYmCtQgasDlqtrz.pub
+```
+
+Create poison record using zone public key
+```
+go build acra_genpoisonrecord
+[acra]$ ./acra_genpoisonrecord -acra_public=/path/to/ZXChVYmCtQgasDlqtrz.pub
+```
+
+Your output you will look something like this:
+```
+hSD7VUVDMgAAAC0GPZUAAtxiVBj7+LzTz5+qDQLuIF4MNIPpvuNOoGx5pMFHSmSRICcEJlQAAAAAAQFADAAAABAAAAAgAAAA+HNqMryNiASoXhFJdmkDieAWlfjBN7sOBbj4s96uS0i2PnKT9I9powzVn4CfHzFuCSNJceusSDV14GO1dwAAAAAAAAAAAQFADAAAABAAAABLAAAAofsRDZjjbVuC6pELSJEKLYoKEpYFk6xPQDKQLVFocUgTMM9gVPtKKVkr4AFH2lBTbG3+7+3b9Ebrczl8VLScsF2HDfOFQ2Oo0eUVJ+5d82SSTFmTjJEVOJ+XgXXRyI5bQamIwoYEhA==
+```
+It's base64 encoded poison record that you should decode and insert into your data in the database as binary data.
+
 
 ## Controlling AcraServer's behaviour with poison records
 
