@@ -6,7 +6,7 @@ AcraConfigUI is a lightweight HTTP web server for managing AcraServer's certain 
 The interface of AcraConfigUI consists of the following elements:
  
 * **AcraServer Settings** — managing AcraServer's settings.    
-* **AcraCensor** (Coming soon) — Firewall/Intrusion detection settings.    
+* **AcraCensor** (Coming soon) — firewall/Intrusion detection settings.    
 * **Zones** (Coming soon) — managing Zone keys.    
 
 ### Setup
