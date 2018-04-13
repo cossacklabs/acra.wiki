@@ -77,5 +77,5 @@ We plan to use unique event codes for every system event, not only for errors, b
 
 # Implementing a new logging format
 
-If you think that Acra is missing some handy logging formats, feel free to open an [Issue](https://github.com/cossacklabs/acra/issues) and describe why you think it's important. Alternatively, you can add the required log formatter ([logging](https://github.com/cossacklabs/acra/tree/master/logging) folder is a good place to start) and open a [Pull Request](https://github.com/cossacklabs/acra/pulls).<br/>
+If you think that Acra is missing some handy logging formats, feel free to open an [Issue](https://github.com/cossacklabs/acra/issues) and describe why you think it's important. Alternatively, you can add the required log formatter ([logging folder](https://github.com/cossacklabs/acra/tree/master/logging) is a good place to start) and open a [Pull Request](https://github.com/cossacklabs/acra/pulls).<br/>
 We are grateful for contributions.
