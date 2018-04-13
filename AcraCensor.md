@@ -39,3 +39,8 @@ There is a restriction for query types: only `select` and `insert` types are all
 Rules work in the following manner: when a query addressing the database is checked, each `rule` (if any is detected) is parsed alongside with the incoming query. Parsing extracts the `where` node, tables, and columns from the body of the rule. If the rule and the query have matching nodes, the tables are checked. If matches for tables are detected, columns are checked. When separate columns match, a decision to block (through blacklist) or to allow (through whitelist) the query is made.
 
 Query type restriction applies: only the `SELECT` type is allowed. The rest of the queries are still not supported. 
+
+## Logger
+
+AcraCensor has an additional logger feature. The logger allows registering all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. 
+The logger is activated by setting its name in the [yaml config file for AcraCensor](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml): `-handler: logger` and set the path to the file: `filepath: <path_to_file>`. 
