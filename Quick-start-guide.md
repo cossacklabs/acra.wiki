@@ -2,7 +2,7 @@
 
 We recommend starting with reading the [documentation](https://www.github.com/cossacklabs/acra/wiki). There are some fundamental concepts that we highly advise you to understand before proceeding even with this quick start guide.
 
-Please please pay attention to the [Architecture](Architecture-and-data-flow).
+Please pay attention to the [Architecture](Architecture-and-data-flow).
 
 - AcraServer and its dependencies should stay on a separate server / virtual machine. 
 - AcraProxy can run in a container or under a separate user on the same machine as the main application. 
