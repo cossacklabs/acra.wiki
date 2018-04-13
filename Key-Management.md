@@ -18,17 +18,29 @@ Each Acra component has to have its own key folder (by default it is `.acrakeys`
 
 ## Generating all the Acra keys in one go!
 
-To generate the keys for AcraServer and AcraProxy:       
-1.1) You need to generate a 32-byte master key and write it into the environment variable `ACRA_MASTER_KEY`, encoding it to `base64`, i.e.: `export ACRA_MASTER_KEY="some base64 32 byte key"`.
-1.2) Use `acra_genkeys` to generate master key into `$GOPATH/bin/acra_genkeys --master_key=master.key` and write into the variable:
-``` 
-export ACRA_MASTER_KEY=`cat master.key | base64`
+To generate the keys for AcraServer and AcraProxy:<br/>      
+
+First thing is to generate `ACRA_MASTER_KEY`, that is used to encrypt and decrypt private keys for all other Acra components. There are two ways of doing it:
+
+1.1. You need to generate a 32-byte master key manually and assign it into the environment variable `ACRA_MASTER_KEY`, encoding it to `base64`, i.e.: 
+
 ```
-2)  
+export ACRA_MASTER_KEY="some base64 32 byte key"
+```
+
+OR
+
+1.2. Use `acra_genkeys` to generate master key into `master.key` file and assign it into the environment variable like this:
+```
+$GOPATH/bin/acra_genkeys --master_key=master.key
+export ACRA_MASTER_KEY=`cat master.key | base64`
+``` 
+
+2. After this, the master key will be used by `acra_genkeys` for encryption of private keys before those are written to disk. Now let's generate keypairs for Acra services like this:
+
 ```
 $GOPATH/bin/acra_genkeys --client_id=someid
 ```
-After this, the master key will be used by `acra_genkeys` for encryption of private keys before those are written to disk.
 
 Carry out these operations on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
 
@@ -44,9 +56,12 @@ this with `--output` argument):
 .acrakeys/someid_storage.pub
 ``` 
 
-- **AcraProxy**: Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; 
-- **AcraServer**: Put `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;
-- **AcraWriter**: Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's function can access it.
+- **AcraProxy**: <br/>
+Put `.acrakeys/someid` + `.acrakeys/someid_server.pub` to AcraProxy key folder; <br/>
+- **AcraServer**: <br/>
+Put `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_storage` to AcraServer key folder;<br/>
+- **AcraWriter**: <br/>
+Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's function can access it.
 
 **NOTE**: For `acra` to work properly, the key folders have to have proper permissions as set by `acra_genkeys`:
 * folder 700.
@@ -54,8 +69,8 @@ this with `--output` argument):
 
 ## (Re)Generating only some of the keys
 
-(Re)Generating only some of the keys is done via CLI parameters to `acra_genkeys`: 
+If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra_genkeys`: 
 
-* `acraserver` - generate AcraServer transport keypair,
-* `acraproxy` - generate AcraProxy transport keypair,
-* `storage` - generate data storage keypair to be split between AcraServer and AcraWriter.
+- `--acraserver` - generates AcraServer transport keypair,
+- `--acraproxy` - generates AcraProxy transport keypair,
+- `--storage` - generates data storage keypair to be split between AcraServer and AcraWriter.
