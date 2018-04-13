@@ -24,7 +24,8 @@ Install this utility:
 go get github.com/cossacklabs/acra/cmd/acra_genpoisonrecord
 ```
 
-First, please specify ACRA_MASTER_KEY:
+First, please make sure that you have `ACRA_MASTER_KEY` stored as environmental variable (`echo $ACRA_MASTER_KEY` should display key). If you haven't generated keys before, read [Key generation](https://github.com/cossacklabs/acra/wiki/Key-Management#generating-all-the-acra-keys-in-one-go) page. After generating `ACRA_MASTER_KEY` assign it to variable like this:
+
 ```
 export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
 ```
