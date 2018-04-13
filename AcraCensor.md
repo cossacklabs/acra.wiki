@@ -2,6 +2,8 @@
 
 ## AcraCensor — Acra’s firewall
 
+> Note: AcraCensor currently only supports MySQL. The support for PostgreSQL is coming soon!   
+
 AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcracensorInterface` and its implementation is called AcraCensor`. AcraCensor works as a part of AcraServer. 
 
 To start AcraCensor, you need to set path to Censor's configuration file using `--censor_config` parameter in [`acraserver.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.
