@@ -2,6 +2,7 @@
 
 - [Home / What is Acra](https://github.com/cossacklabs/acra/wiki)
 - [Quick Start Guide](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
+- [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) 
 
 **General theory**
 
@@ -24,7 +25,6 @@
 
 **Extras & Examples**
 
-- [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) 
 - [Tuning Acra for additional features](https://github.com/cossacklabs/acra/wiki/Tuning-Acra)
 - [PostgreSQL notes](https://github.com/cossacklabs/acra/wiki/PgSQL)
 - [Integration example: DjangoProject - short tutorial](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject)
