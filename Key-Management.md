@@ -22,7 +22,7 @@ To generate the keys for AcraServer and AcraProxy:
 1.1) You need to generate a 32-byte master key and write it into the environment variable `ACRA_MASTER_KEY`, encoding it to `base64`, i.e.: `export ACRA_MASTER_KEY="some base64 32 byte key"`.
 1.2) Use `acra_genkeys` to generate master key into `$GOPATH/bin/acra_genkeys --master_key=master.key` and write into the variable:
 ``` 
-export ACRA_MASTER_KEY=`cat master.key | base64
+export ACRA_MASTER_KEY=`cat master.key | base64`
 ```
 2)  
 ```
