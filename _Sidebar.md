@@ -11,6 +11,7 @@
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
 - [Intrusion detection (Poison records)](https://github.com/cossacklabs/acra/wiki/Intrusion-detection)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
+- [Logging](https://github.com/cossacklabs/acra/wiki/Logging)
 
 **Using Acra**
 
