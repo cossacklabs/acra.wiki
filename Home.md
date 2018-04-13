@@ -35,7 +35,11 @@ Prerequisites:
 - Also, if you're [installing Acra manually from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver), you need to have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.
 
 **Quick start** ([read the reference for a quick start here](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)):
-- [Download and build Acra](https://github.com/cossacklabs/acra/wiki/Quick-start-guide)
+**Installation**
+- For trying Acra really quick, for hassle-free testing purposes, you can [try Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker).
+- For the real-world hands-on experience, [install Acra from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) or
+- [Download and build Acra from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver)
+**Setup**
 - [Generate keypair](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys), which will identify this AcraProxy using `acra_genkeys` utility. AcraServer will recognise this AcraProxy instance by the (previously) specified <client_id>.
 - Deploy [AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter):
   - Add another system user on the machine that runs your application (for AcraProxy).
