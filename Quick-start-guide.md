@@ -7,7 +7,7 @@ Please please pay attention to the [Architecture](Architecture-and-data-flow).
 - AcraServer and its dependencies should stay on a separate server / virtual machine. 
 - AcraProxy can run in a container or under a separate user on the same machine as the main application. 
 
-You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository] or [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.
+You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) or [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.
 
 ## Installing Acra from the Cossack Labs repository
 
