@@ -1,4 +1,4 @@
-Acra currently only supports PostgreSQL as backend (but we are actively working on expanding the number of supported backends for Acra). This page contains all the important specific configuration information you need to know. 
+Acra currently supports PostgreSQL and MySQL as backends (we are also actively working on expanding the number of supported backends for Acra). This page contains all the important specific configuration information for PostgreSQL you need to know. 
 
 ## Data types
 
