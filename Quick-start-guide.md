@@ -111,7 +111,9 @@ sudo make install
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
 ```
 
-Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Keymanagement#generating-acraserver--acraproxy-transport-keys) and distribute them across the infrastructure.
+Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management#generating-all-the-acra-keys-in-one-go) and distribute them across the infrastructure.
+
+Remember to generate `ACRA_MASTER_KEY` and assign it to the environmental variable!
 
 ### Set up the environment for AcraServer
 
@@ -137,6 +139,8 @@ Now you can finally launch the AcraServer.
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 
 ```
+
+If you see error message similar to `"master key is empty"`, it means that you haven't generated `ACRA_MASTER_KEY`, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).
 
 > You can complement the command above with `--db_port=5432 -v` to adjust the listener port and add logs to get going quickly. For all the available CLI parameters, please refer to the corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
 
@@ -185,7 +189,7 @@ Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is
 #### Additional features: 
 
 * [Launching AcraServer in a Zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
-* [Controlling AcraServer behaviour with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion detection#controlling-acraserver-behavior-with-poison-records)
+* [Controlling AcraServer behaviour with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion-detection#controlling-acraservers-behaviour-with-poison-records)
 
 ## AcraProxy
 
@@ -208,11 +212,13 @@ Put `someid` and `someid_server.pub` keys into .acrakeys directory for AcraProxy
 bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
+If you see error message similar to `"Configuration error: acraproxy private key .acrakeys/someid doesn't exists"`, it means that you haven't generated keys or keys are place in a wrong folder, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).
+
 AcraProxy is now listening on the localhost port **9494**. 
 
 ## Write an app with AcraWriter
 
-Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter). 
+Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter), or read one of our tutorials: [Django project](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject), [RubyGems project](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems), [Rails project](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App). 
 
 Create a user for the app:
 ```
