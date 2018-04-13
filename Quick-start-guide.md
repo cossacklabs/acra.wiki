@@ -7,11 +7,82 @@ Please please pay attention to the [Architecture](Architecture-and-data-flow).
 - AcraServer and its dependencies should stay on a separate server / virtual machine. 
 - AcraProxy can run in a container or under a separate user on the same machine as the main application. 
 
-# Install AcraServer
+You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository] or [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.
 
+## Installing Acra from the Cossack Labs repository
+
+### Debian / Ubuntu
+
+**1. Import the public key used by Cossack Labs to sign packages:**
+```console
+wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
+```
+> Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
+
+**2. You may need to install the apt-transport-https package before proceeding:**
+```console
+sudo apt-get install apt-transport-https
+```
+**3. Add Cossack Labs repository to your `sources.list`.**
+You should add a line that specifies your OS name and the release name:
+```console
+deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
+```
+* `$OS` should be `debian` or `ubuntu`.
+* `$RELEASE` should be one of Debian or Ubuntu release names. You can determine this by running `lsb_release -cs`, if you have `lsb_release` installed.
+
+We currently build packages for the following OSs and RELEASE combinations:
+
+- *Debian "Jessie" (Debian 8)*,
+- *Debian "Stretch" (Debian 9)*,
+- *Ubuntu Trusty Tahr (Ubuntu 14.04)*,
+- *Ubuntu Xenial Xerus (Ubuntu 16.04)*,
+- *Ubuntu Artful Aardvark (Ubuntu 17.10)*.
+
+For example, if you are running *Debian 9 "Stretch"*, run:
+
+```console
+echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
+  sudo tee /etc/apt/sources.list.d/cossacklabs.list
+```
+**4. Reload local package database:**
+```console
+sudo apt-get update
+```
+**5. Install the package**
+```console
+sudo apt-get install acra
+```
+
+### CentOS / RHEL / OEL
+
+> Note: We only build RPM packages for x86_64.
+
+**1. Import the public key used by Cossack Labs to sign packages:**
+
+```console
+sudo rpm --import https://pkgs.cossacklabs.com/gpg
+```
+> Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
+
+**2. Create a Yum repository file for Cossack Labs package repository:**
+
+```console
+wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
+  sudo tee /etc/yum.repos.d/cossacklabs.repo
+```
+**3. Install the package:**
+
+```console
+sudo yum install acra
+```
+
+That's all! You've successfully installed Acra.
+
+## Installing from GitHub - Install AcraServer
 For each component, you will need the same set of dependencies.
 
-## Installing dependencies
+### Installing dependencies
 
 Install the dependencies for Acra:
 ```
@@ -20,7 +91,7 @@ sudo apt-get install git golang libssl-dev make build-essential
 
 Set up your `$GOPATH` tp some place where you will store the code.
 
-## Install [Themis](https://www.github.com/cossacklabs/themis) 
+### Install [Themis](https://www.github.com/cossacklabs/themis) 
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -29,7 +100,7 @@ make
 sudo make install
 ```
 
-## Build the key generator and generate keys
+### Build the key generator and generate keys
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra_genkeys
@@ -37,7 +108,7 @@ go get github.com/cossacklabs/acra/cmd/acra_genkeys
 
 Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Keymanagement#generating-acraserver--acraproxy-transport-keys) and distribute them across the infrastructure.
 
-## Set up the environment for AcraServer
+### Set up the environment for AcraServer
 
 On a separate machine, create a user for AcraServer:
 ```
@@ -47,14 +118,14 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-## Build AcraServer
+### Build AcraServer
 ```
 go get github.com/cossacklabs/acra/cmd/acraserver
 ```
 Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for AcraServer.
 Now you can finally launch the AcraServer. 
 
-## Launching AcraServer
+### Launching AcraServer
 
 > Warning. The syntax is subject to change in the nearest version. It currently follows the first production prototype. If you bind anything to this syntax, remember about the possible changes in nearest future.
 
@@ -76,13 +147,13 @@ Also run:
 $GOPATH/bin/acraserver --config=acraserver.conf
 ```
 
-### Logging
+#### Logging
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 ```
 
-### Explicit server_id
+#### Explicit server_id
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
@@ -90,7 +161,7 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
 
 It is used as an identifier for Secure Session between AcraProxy and AcraServer and can also be used for checking the correctness of AcraProxy's setup.
 
-### Listen on a custom port:
+#### Listen on a custom port:
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
@@ -98,7 +169,7 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
 
 AcraServer listens to port 9393 by default.
 
-### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
+#### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
 ```
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
@@ -106,12 +177,12 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
 
 Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is present by default during install.
 
-### Additional features: 
+#### Additional features: 
 
 * [Launching AcraServer in a Zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
 * [Controlling AcraServer behaviour with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion detection#controlling-acraserver-behavior-with-poison-records)
 
-# AcraProxy
+## AcraProxy
 
 Create a user for AcraProxy:
 ```
@@ -121,20 +192,20 @@ cd ~/
 export GOPATH=`pwd`
 ```
 
-## Build AcraProxy
+### Build AcraProxy
 ```
 go get github.com/cossacklabs/acra/cmd/acraproxy
 ```
 Put `someid` and `someid_server.pub` keys into .acrakeys directory for AcraProxy.
 
-## Running AcraProxy
+### Running AcraProxy
 ```
 bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
 AcraProxy is now listening on the localhost port **9494**. 
 
-# Write an app with AcraWriter
+## Write an app with AcraWriter
 
 Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter). 
 
