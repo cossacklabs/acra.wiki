@@ -158,7 +158,7 @@ export ACRA_CLIENT_ID="acraclient"
 ```
 
 ### Install the dependencies for the example application:
-
+(shell window #2)
 Before running `examples/python/*.py`, please perform these initial steps:
 ```bash
 python3 -m venv acra_env
@@ -260,7 +260,9 @@ Now you will see the decrypted data via Acra in the `data` column, i.e. `b'data1
 
 ### Using Acra in Docker with Zones
 
-**WARNING**: Shutdown the previous containers and delete `docker/.acrakeys` first! Use:
+> WARNING: Shutdown the previous containers and delete `docker/.acrakeys` first! 
+
+Use:         
 (shell window #1)
 ```bash
 docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-proxy.yml down
