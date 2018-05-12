@@ -15,7 +15,7 @@
 
 **Using Acra**
 
-- [Client side: AcraProxy and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)
+- [Client side: AcraConnector and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)
 - [Building AcraWriter for your language](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [AcraCensor — Acra’s firewall](https://github.com/cossacklabs/acra/wiki/acracensor)

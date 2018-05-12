@@ -18,7 +18,7 @@ Acra consists of:
 
 - AcraServer - a separate daemon that runs in an isolated environment (separate virtual machine or physical server), which is responsible for holding all the secrets required to decrypt the data and for actually decrypting this data.
 - AcraWriter - a client-side library, which integrates into the app flow either through ORM or directly, and provides the means to encrypt the sensitive data via generating AcraStructs.
-- AcraProxy - a client-side daemon that runs under a separate user / in a separate container, and which acts as a database listener that redirects all the queries to AcraServer and feeds the results back to the app.
+- AcraConnector - a client-side daemon that runs under a separate user / in a separate container, and which acts as a database listener that redirects all the queries to AcraServer and feeds the results back to the app.
  
 [[https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/acra_simple_scheme.png]]
 
@@ -47,17 +47,17 @@ Zones are the way to cryptographically compartmentalise records in an already-en
 - G3: If the attacker manages to compromise the system and modify the app to extract all the records protected by Zone keys, he/she will have to reverse-engineer both the storage model and the Zone identification to be able to request all of them correctly.
 
 ## Deploying infrastructure 
-In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraProxy + AcraWriter + your Rails app. 
+In a perfect world, you’d be running different elements of Acra, as well as your database, on 3 separate machines - one for PostgreSQL, one for AcraServer, and one for AcraConnector + AcraWriter + your Rails app.
 This implies an immediate introduction of Acra into a real production setting, which we realise is far from a realistic course of events (at least on your very first try of Acra). So this tutorial is more focused on the things you can hands-on try out and tinker with on just 2 or even 1 machine through the creation of different users and containers (i.e. Docker, a test-only implementation of which for Acra is [described](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App#if-you-want-to-try-acra-in-containers) in the end of this tutorial).       
 
 In this detailed architectural scheme we see how components of Acra, application, and database relate and interact with each other:
 [[https://github.com/cossacklabs/acra/wiki/Images/acra-entities.png]]
 
-Put simply, the application talks to AcraProxy. AcraProxy pretends to be a database listener that uses standard PostgreSQL protocol and send the request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). AcraServer sends a request to the database using the regular PostgreSQL protocol and receives an answer.
-If AcraServer detects the presence of AcraStruct while parsing the answer, it attempts to decrypt it and replace AcraStruct with a plaintext result in the answer (if decryption is unsuccessful, AcraServer will forward the answer as is). AcraServer returns the data to AcraProxy which returns it to the application.
+Put simply, the application talks to AcraConnector. AcraConnector pretends to be a database listener that uses standard PostgreSQL protocol and send the request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol). AcraServer sends a request to the database using the regular PostgreSQL protocol and receives an answer.
+If AcraServer detects the presence of AcraStruct while parsing the answer, it attempts to decrypt it and replace AcraStruct with a plaintext result in the answer (if decryption is unsuccessful, AcraServer will forward the answer as is). AcraServer returns the data to AcraConnector which returns it to the application.
 If Zones are used, AcraServer will use a corresponding private key to decrypt the next detected AcraStruct upon detecting ZoneID. AcraServer will ignore the AcraStruct if no Zone ID is detected before the AcraStruct.
 
-All the dependencies mentioned in this tutorial need to be installed on all the machines/containers running Acra (or for both separate users of AcraServer and AcraProxy), unless it’s explicitly specified that some Acra components should only be installed for a separate user/machine running AcraServer or AcraProxy. All the commands starting with 'go' are meant to be executed from 'acra' folder (the folder with the repository code) on any machine.
+All the dependencies mentioned in this tutorial need to be installed on all the machines/containers running Acra (or for both separate users of AcraServer and AcraConnector), unless it’s explicitly specified that some Acra components should only be installed for a separate user/machine running AcraServer or AcraConnector. All the commands starting with 'go' are meant to be executed from 'acra' folder (the folder with the repository code) on any machine.
 
 In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with with Ruby environment and Rails framework installed). It’s also crucial that you have libssl-dev installed with libcrypto.so in $PATH before proceeding.
 
@@ -98,7 +98,7 @@ The generator will generate and place 6 keys into the .acrakeys directory (you c
     .acrakeys/yourID_storage
     .acrakeys/yourID_storage.pub
 
-For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
+For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraConnector, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
 
 ### Step 5. Build AcraServer  
 
@@ -113,9 +113,9 @@ Now build AcraServer:
 
     go get github.com/cossacklabs/acra/cmd/acraserver
 
-AcraServer should have AcraProxy's public transport key,  and  Acra Server's public transport key must be given to AcraProxy.This is necessary for accepting connections via Secure Session from clients.
+AcraServer should have AcraConnector's public transport key,  and  Acra Server's public transport key must be given to AcraConnector.This is necessary for accepting connections via Secure Session from clients.
 
-Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraProxy and AcraWriter keys are the same).
+Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraConnector and AcraWriter keys are the same).
 
 Launch AcraServer with:
 
@@ -139,57 +139,57 @@ Proper logging is set with:
 
     $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 
-You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraProxy and AcraServer:
+You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraConnector and AcraServer:
 
     $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=server_id_name_of_your_choice
 
-If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraProxy using:
+If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraConnector using:
 
-    $GOPATH/bin/acraproxy.go --acra_id=server_id_name_of_your_choice
+    $GOPATH/bin/acra-connector.go --acra_id=server_id_name_of_your_choice
 
-By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraProxy further in this tutorial) if there is a need:
+By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraConnector further in this tutorial) if there is a need:
 
     $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
 
 Here “3000” is that customizable part.
 
-### Step 6. Build AcraProxy
-AcraProxy should run under a separate user on the same machine as your Rails app (or in a separate container for testing purposes). All the database requests need to be directed to AcraProxy, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app. 
+### Step 6. Build AcraConnector
+AcraConnector should run under a separate user on the same machine as your Rails app (or in a separate container for testing purposes). All the database requests need to be directed to AcraConnector, which then pretends to be a database listener (a local proxy) and relays all the requests to AcraServer (on a separate machine/in a separate container), listens back and returns the responses to the app.
 
-Install AcraProxy:
+Install AcraConnector:
 
-    go get github.com/cossacklabs/acra/cmd/acraproxy
+    go get github.com/cossacklabs/acra/cmd/acra-connector
 
-Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraProxy’s key folder (`.acrakeys` or anything you chose in `--output`). AcraProxy’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
+Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraConnector’s key folder (`.acrakeys` or anything you chose in `--output`). AcraConnector’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
 
-Upon launch with the default settings, AcraProxy will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
+Upon launch with the default settings, AcraConnector will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
 
-    bin/acraproxy --acra_host=127.0.0.1 --client_id=yourID -v
+    bin/acra-connector --acra_host=127.0.0.1 --client_id=yourID -v
 
-Let’s change the port AcraProxy is listening on:
+Let’s change the port AcraConnector is listening on:
 
-    $GOPATH/bin/acraproxy --client_id=client_name --acra_host=acra.server.host --port=5432
+    $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host --port=5432
 
-Now AcraProxy will be listening on port **5432** (your custom port).
-This is important if you want the launch of AcraProxy to be transparent for the app (if your app connected to PostgreSQL on **5432**).
+Now AcraConnector will be listening on port **5432** (your custom port).
+This is important if you want the launch of AcraConnector to be transparent for the app (if your app connected to PostgreSQL on **5432**).
 
-You can also launch AcraProxy with the options from example config - just copy it from:
+You can also launch AcraConnector with the options from example config - just copy it from:
 
-    $REPO_DIR/configs/acraproxy.conf
+    $REPO_DIR/configs/acra-connector.conf
 
 Or from:
 
-      $GOPATH/src/github.com/cossacklabs/acra/configs/acraproxy.conf
+      $GOPATH/src/github.com/cossacklabs/acra/configs/acra-connector.conf
 
 If you want, you can generate an example config yourself. Use: 
 
-    $GOPATH/bin/acraproxy --dumpflags > acraproxy.conf
+    $GOPATH/bin/acra-connector --dumpflags > acra-connector.conf
 
 And run:
 
-    $GOPATH/bin/acraproxy --config=acraproxy.conf
+    $GOPATH/bin/acra-connector --config=acra-connector.conf
 
-These instructions should be enough to get you up and running with AcraProxy, and you can proceed to the actual integration of Acra into a Rails app. For more advanced ways of setting up and launching AcraProxy, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter).
+These instructions should be enough to get you up and running with AcraConnector, and you can proceed to the actual integration of Acra into a Rails app. For more advanced ways of setting up and launching AcraConnector, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
 
 ## Integration     
  
@@ -198,7 +198,7 @@ Since in our example we’ll be integrating Acra into a Ruby web app - namely Ru
 
 [[https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/rubygem_exmpl.png]]
 
-To protect similar fields in your own gems, you need to start with cloning the [rubygems.org repository](https://github.com/rubygems/rubygems.org) (to the same machine/container that is running AcraProxy) with: 
+To protect similar fields in your own gems, you need to start with cloning the [rubygems.org repository](https://github.com/rubygems/rubygems.org) (to the same machine/container that is running AcraConnector) with:
    
     git clone https://github.com/rubygems/rubygems.org.git
 
@@ -302,13 +302,13 @@ This completes the process of integrating a fully operational Acra into your Rub
 ## Result and testing
 To test your Acra setup:
 
-- Connect AcraProxy to AcraServer, send a regular request to your database through AcraProxy. If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
+- Connect AcraConnector to AcraServer, send a regular request to your database through AcraConnector. If you see the answer, AcraConnector and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
 
 
 - Upon integrating AcraWriter into your code, try generating an AcraStruct from some payload. If you succeed in running AcraWriter code, Themis library is installed properly and the keys are located in the expected places.
 
 
-- Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. If you see the decrypted payload in the response, the scheme works properly.
+- Write a row with AcraStruct into the database, either directly or through AcraConnector. Request this row through AcraConnector. If you see the decrypted payload in the response, the scheme works properly.
 
 And now let’s test the whole setup through pushing a gem with its info protected by Acra. Use the username, email, and password you entered during the registration.
 
@@ -350,9 +350,9 @@ In these examples, we generate the keys via:
     go run cmd/acra_genkeys/acra_genkeys.go
 
 
-and then these keys are copied to AcraServer and AcraProxy containers.    
+and then these keys are copied to AcraServer and AcraConnector containers.
 
-Additionally, AcraProxy deletes all the keys that are no longer needed (i.e. private keys that should only be stored on the AcraServer's side). After that, all the keys should only be stored on the AcraServer's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of AcraServer as they are the keystone of the whole trust model.
+Additionally, AcraConnector deletes all the keys that are no longer needed (i.e. private keys that should only be stored on the AcraServer's side). After that, all the keys should only be stored on the AcraServer's side because only AcraServer should access and manipulate these keys. No one should have access to the private keys of AcraServer as they are the keystone of the whole trust model.
 
 You’ll need to download Acra, just like it was described above:
 
@@ -363,18 +363,18 @@ Generate the keys:
 
     go run cmd/acra_genkeys/acra_genkeys.go
 
-And start AcraServer, Acraproxy, and PostgreSQL in separate Docker containers:
+And start AcraServer, AcraConnector, and PostgreSQL in separate Docker containers:
 
     docker-compose -f docker/docker-compose.yml up -d
 
 - `-f`  use specified docker-compose.yml file
 - `-d`  run in background
 
-After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraProxy that forwards port 9494.
+After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraConnector that forwards port 9494.
 
 > Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port.
 
-By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acraproxy_1`, and `docker_pg_1`.
+By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acra-connector_1`, and `docker_pg_1`.
 
 Install the example application dependencies:
 
@@ -423,7 +423,7 @@ Use this .yml file to start AcraServer that supports Zones:
 Create the database in a new container:
     psql -h127.0.0.1 -U postgres -c "create database acra with encoding 'utf8'";
  
-> By default, AcraProxy will listen on port 5432.
+> By default, AcraConnector will listen on port 5432.
  
 Add a new ZoneID:
 

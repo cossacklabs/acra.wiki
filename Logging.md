@@ -6,7 +6,7 @@ Starting with version 0.77.0, Acra supports three different logging formats (htt
 * json.
 
 
-Logging mode and verbosity level can be configured for AcraServer, AcraProxy, and AcraConfigUI in the corresponding `yaml` files or passed as CLI parameter.
+Logging mode and verbosity level can be configured for AcraServer, AcraConnector, and AcraConfigUI in the corresponding `yaml` files or passed as CLI parameter.
 
 Possible meanings for `logging_format` are: `plaintext` or `cef` or `json` (case independent). Verbosity level is enabled by changing `v` to `true`.
 
@@ -30,7 +30,7 @@ INFO[2018-04-10T20:03:59+03:00] Start listening API: unix:///tmp/acra_api_unix_s
 INFO[2018-04-10T20:03:59+03:00] Start listening connection: unix:///tmp/unix_socket_10003 
 INFO[2018-04-10T20:03:59+03:00] Got new connection to acraserver:            
 INFO[2018-04-10T20:03:59+03:00] Handle new connection                        
-ERRO[2018-04-10T20:03:59+03:00] Can't wrap connection from acraproxy          code=538 error=EOF
+ERRO[2018-04-10T20:03:59+03:00] Can't wrap connection from acra-connector          code=538 error=EOF
 ```
 
 #### json:
@@ -46,7 +46,7 @@ Json log contains many useful fields like: `product` and `versions`, which defin
 {"level":"info","msg":"Start listening connection: unix:///tmp/unix_socket_10003","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.312","version":"0.76"}
 {"level":"info","msg":"Got new connection to acraserver: ","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.386","version":"0.76"}
 {"level":"info","msg":"Handle new connection","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.386","version":"0.76"}
-{"code":538,"error":"EOF","level":"error","msg":"Can't wrap connection from acraproxy","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.387","version":"0.76"}
+{"code":538,"error":"EOF","level":"error","msg":"Can't wrap connection from acra-connector","product":"acraserver","timestamp":"2018-04-10T20:06:31+03:00","unixTime":"1523379991.387","version":"0.76"}
 ```
 
 #### CEF:
@@ -62,8 +62,8 @@ CEF:0|cossacklabs|acraserver|0.76|100|Start listening connection: unix:///tmp/un
 CEF:0|cossacklabs|acraserver|0.76|100|Start listening API: unix:///tmp/acra_api_unix_socket_10004|1|unixTime=1523380315.047 
 CEF:0|cossacklabs|acraserver|0.76|100|Got new connection to acraserver:|1|unixTime=1523380315.133 
 CEF:0|cossacklabs|acraserver|0.76|100|Handle new connection|1|unixTime=1523380315.134 
-CEF:0|cossacklabs|acraserver|0.76|538|Can't wrap connection from acraproxy|6|error=EOF unixTime=1523380315.134 
-CEF:0|cossacklabs|acraproxy|0.76|100|Got new connection to acraproxy:|1|unixTime=1523380315.167 
+CEF:0|cossacklabs|acraserver|0.76|538|Can't wrap connection from acra-connector|6|error=EOF unixTime=1523380315.134
+CEF:0|cossacklabs|acra-connector|0.76|100|Got new connection to acra-connector:|1|unixTime=1523380315.167
 CEF:0|cossacklabs|acraserver|0.76|100|Got new connection to acraserver:|1|unixTime=1523380315.168 
 ```
 

@@ -363,7 +363,7 @@
          y="412.93558"
          x="374.81741"
          id="tspan4643"
-         sodipodi:role="line">AcraProxy</tspan></text>
+         sodipodi:role="line">AcraConnector</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
@@ -435,7 +435,7 @@
          id="tspan4679"
          x="107.07622"
          y="369.49902"
-         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">AcraProxy Container</tspan></text>
+         style="font-size:20px;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none">AcraConnector Container</tspan></text>
     <text
        sodipodi:linespacing="125%"
        id="text4681"
@@ -647,7 +647,7 @@
          x="176.77669"
          y="475.13162"
          style="font-size:12px;text-align:center;line-height:125%;text-anchor:middle"
-         dy="0">AcraProxy</tspan><tspan
+         dy="0">AcraConnector</tspan><tspan
          sodipodi:role="line"
          x="176.77669"
          y="490.13162"
@@ -679,7 +679,7 @@
          y="654.78973"
          x="176.77669"
          sodipodi:role="line"
-         id="tspan3962">AcraProxy</tspan><tspan
+         id="tspan3962">AcraConnector</tspan><tspan
          style="font-size:12px;text-align:center;text-anchor:middle;stroke-width:1.125;stroke-miterlimit:4;stroke-dasharray:none"
          y="669.78973"
          x="176.77669"

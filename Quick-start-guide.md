@@ -5,7 +5,7 @@ We recommend starting with reading the [documentation](https://www.github.com/co
 Please pay attention to the [Architecture](Architecture-and-data-flow).
 
 - AcraServer and its dependencies should stay on a separate server / virtual machine. 
-- AcraProxy can run in a container or under a separate user on the same machine as the main application. 
+- AcraConnector can run in a container or under a separate user on the same machine as the main application.
 
 You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) or [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.
 
@@ -170,7 +170,7 @@ $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
 $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
 ```
 
-It is used as an identifier for Secure Session between AcraProxy and AcraServer and can also be used for checking the correctness of AcraProxy's setup.
+It is used as an identifier for Secure Session between AcraConnector and AcraServer and can also be used for checking the correctness of AcraConnector's setup.
 
 #### Listen on a custom port:
 
@@ -193,34 +193,34 @@ Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is
 * [Launching AcraServer in a Zone-aware mode](https://github.com/cossacklabs/acra/wiki/Zones#running-acraserver-in-zone-mode)
 * [Controlling AcraServer behaviour with poison records](https://github.com/cossacklabs/acra/wiki/Intrusion-detection#controlling-acraservers-behaviour-with-poison-records)
 
-## AcraProxy
+## AcraConnector
 
-Create a user for AcraProxy:
+Create a user for AcraConnector:
 ```
-sudo useradd -m acraproxy
-sudo su acraproxy
+sudo useradd -m acra-connector
+sudo su acra-connector
 cd ~/
 export GOPATH=`pwd`
 ```
 
-### Build AcraProxy
+### Build AcraConnector
 ```
-go get github.com/cossacklabs/acra/cmd/acraproxy
+go get github.com/cossacklabs/acra/cmd/acra-connector
 ```
-Put `someid` and `someid_server.pub` keys into .acrakeys directory for AcraProxy.
+Put `someid` and `someid_server.pub` keys into .acrakeys directory for AcraConnector.
 
-### Running AcraProxy
+### Running AcraConnector
 ```
-bin/acraproxy --acra_host=127.0.0.1 --client_id=someid -v
+bin/acra-connector --acra_host=127.0.0.1 --client_id=someid -v
 ```
 
-If you see error message similar to `"Configuration error: acraproxy private key .acrakeys/someid doesn't exists"`, it means that you haven't generated keys or keys are place in a wrong folder, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).
+If you see error message similar to `"Configuration error: AcraConnector private key .acrakeys/someid doesn't exists"`, it means that you haven't generated keys or keys are place in a wrong folder, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).
 
-AcraProxy is now listening on the localhost port **9494**. 
+AcraConnector is now listening on the localhost port **9494**.
 
 ## Write an app with AcraWriter
 
-Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#acrawriter), or read one of our tutorials: [Django project](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject), [RubyGems project](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems), [Rails project](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App). 
+Read the introductory info about AcraWriter [here](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter#acrawriter), or read one of our tutorials: [Django project](https://github.com/cossacklabs/acra/wiki/Tutorial-djangoproject), [RubyGems project](https://github.com/cossacklabs/acra/wiki/Tutorial-rubygems), [Rails project](https://github.com/cossacklabs/acra/wiki/Using-Acra-to-Protect-Your-Rails-App).
 
 Create a user for the app:
 ```
