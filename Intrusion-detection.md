@@ -86,19 +86,19 @@ Poison records are useful signals for controlling the system's behaviour. With t
 * Perform a shut-down if a poison record is detected:
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonshutdown
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonshutdown
 ```
 
 * Run a script if a poison record is matched in the input stream:
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonscript=/path/to/file
 ```
 
 * Perform a shut-down and run a script: 
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
 ```
 
 ## Additional notes

@@ -71,6 +71,6 @@ Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's funct
 
 If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra_genkeys`: 
 
-- `--acraserver` - generates AcraServer transport keypair,
+- `--acra-server` - generates AcraServer transport keypair,
 - `--acra-connector` - generates AcraConnector transport keypair,
 - `--storage` - generates data storage keypair to be split between AcraServer and AcraWriter.

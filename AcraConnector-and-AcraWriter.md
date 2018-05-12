@@ -87,7 +87,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host
 --acra_host
   	IP or domain to acra daemon
 --acra_id
-  	Expected id from acraserver for Secure Session (default "acra_server")
+  	Expected id from AcraServer for Secure Session (default "acra_server")
 --acra_port
   	Port of acra daemon (default 9393)
 --client_id
@@ -111,11 +111,11 @@ $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host
 --logging_format
   	Logging format: plaintext, json or CEF (default "plaintext")
 --no_encryption
-  	Use raw transport (tcp/unix socket) between acraserver and acra-connector/client (don't use this flag if you not connect to database with ssl/tls
+  	Use raw transport (tcp/unix socket) between AcraServer and acra-connector/client (don't use this flag if you not connect to database with ssl/tls
 --port
   	Port fo acra-connector (default 9494)
 --tls
-  	Use tls to encrypt transport between acraserver and acra-connector/client
+  	Use tls to encrypt transport between AcraServer and acra-connector/client
 --tls_ca
   	Path to root certificate
 --tls_cert

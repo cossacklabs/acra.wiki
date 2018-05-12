@@ -62,7 +62,7 @@ All the dependencies mentioned in this tutorial need to be installed on all the 
 In this tutorial, we assume that you have a fully operational [PostgreSQL](https://www.postgresql.org/docs/8.0/static/tutorial.html) (as Acra transfers and receives data “as is” to and from PostgreSQL database and then processes it - parses the messages - according to the PostgreSQL protocol) and operate on Linux machines (with with Ruby environment and Rails framework installed). It’s also crucial that you have libssl-dev installed with libcrypto.so in $PATH before proceeding.
 
 > Note that before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is used by default. If your PostgreSQL uses `escape_bytea`, set this parameter during the installation process using the following command:
-`$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea`
+`$GOPATH/bin/acra-server --db_host=127.0.0.1 --escape_bytea`
 
 This might appear complicated, but in reality, Acra is easy to install. Let’s go!
 
@@ -104,14 +104,14 @@ For a few minutes, let the keys rest where they are - they will be necessary aft
 
 The installation starts with adding a new user for AcraServer:
 
-    sudo useradd -m acraserver
-    sudo su acraserver
+    sudo useradd -m acra-server
+    sudo su acra-server
     cd ~/
     export GOPATH=`pwd`
 
 Now build AcraServer:
 
-    go get github.com/cossacklabs/acra/cmd/acraserver
+    go get github.com/cossacklabs/acra/cmd/acra-server
 
 AcraServer should have AcraConnector's public transport key,  and  Acra Server's public transport key must be given to AcraConnector.This is necessary for accepting connections via Secure Session from clients.
 
@@ -119,29 +119,29 @@ Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_stora
 
 Launch AcraServer with:
 
-    $GOPATH/bin/acraserver --db_host=127.0.0.1
+    $GOPATH/bin/acra-server --db_host=127.0.0.1
 
-The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Ruby app, the default parameters will do.
+The command above can be complemented with `--db_port=5432 -v` to adjust the listener port and to add logs quickly. There are more parameters available, and you can find them in our [Wiki](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acra-server-cli-reference), but for the present goal - namely, for an easy integration of Acra into a Ruby app, the default parameters will do.
 
 You can also run with the options from config. Copy the example config:
-    $REPO_DIR/configs/acraserver.conf
-or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`)
+    $REPO_DIR/configs/acra-server.conf
+or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`)
 
 Or generate the config yourself:
 
-    $GOPATH/bin/acraserver --dumpflags > acraserver.conf
+    $GOPATH/bin/acra-server --dumpflags > acra-server.conf
 
 And run:
     
-    $GOPATH/bin/acraserver --config=acraserver.conf
+    $GOPATH/bin/acra-server --config=acra-server.conf
 
 Proper logging is set with:
 
-    $GOPATH/bin/acraserver --db_host=127.0.0.1 -v
+    $GOPATH/bin/acra-server --db_host=127.0.0.1 -v
 
 You’ll also need an explicit server_id that is used as an identifier for Secure Session between AcraConnector and AcraServer:
 
-    $GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=server_id_name_of_your_choice
+    $GOPATH/bin/acra-server --db_host=127.0.0.1 --server_id=server_id_name_of_your_choice
 
 If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraConnector using:
 
@@ -149,7 +149,7 @@ If you changed the server ID to some server_id_name_of_your_choice, specify this
 
 By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraConnector further in this tutorial) if there is a need:
 
-    $GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
+    $GOPATH/bin/acra-server --db_host=127.0.0.1 --port=3000
 
 Here “3000” is that customizable part.
 
@@ -374,7 +374,7 @@ After executing this command, you will have a running PostgreSQL with `postgres:
 
 > Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port.
 
-By default, Docker will create 3 containers with the following names: `docker_acraserver_1`, `docker_acra-connector_1`, and `docker_pg_1`.
+By default, Docker will create 3 containers with the following names: `docker_acra-server_1`, `docker_acra-connector_1`, and `docker_pg_1`.
 
 Install the example application dependencies:
 
@@ -427,7 +427,7 @@ Create the database in a new container:
  
 Add a new ZoneID:
 
-    docker exec docker_acraserver_1 acra_addzone --output_dir=/keys
+    docker exec docker_acra-server_1 acra_addzone --output_dir=/keys
  
 The output will look something like this:
 

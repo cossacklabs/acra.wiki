@@ -23,7 +23,7 @@ AcraServer is a very important part of Acra — it is the server responsible for
 -client_id string
   	Expected client id of acra-connector in mode without encryption
 -close_connections_timeout int
-  	Time that acraserver will wait (in seconds) on restart before closing all connections (default 10)
+  	Time that acra-server will wait (in seconds) on restart before closing all connections (default 10)
 -commands_port int
   	Port for AcraServer for http api (default 9090)
 -config string
@@ -58,7 +58,7 @@ AcraServer is a very important part of Acra — it is the server responsible for
 -mysql
   	Handle MySQL connections
 -no_encryption
-  	Use raw transport (tcp/unix socket) between acraserver and acra-connector/client (don't use this flag if you not connect to database with ssl/tls
+  	Use raw transport (tcp/unix socket) between acra-server and acra-connector/client (don't use this flag if you not connect to database with ssl/tls
 -poisonscript string
   	Execute script on detecting poison record
 -poisonshutdown
@@ -70,7 +70,7 @@ AcraServer is a very important part of Acra — it is the server responsible for
 -server_id string
   	Id that will be sent in secure session (default "acra_server")
 -tls
-  	Use tls to encrypt transport between acraserver and acra-connector/client
+  	Use tls to encrypt transport between acra-server and acra-connector/client
 -tls_ca string
   	Path to root certificate
 -tls_cert string
@@ -88,13 +88,13 @@ AcraServer is a very important part of Acra — it is the server responsible for
 
 ## Configuration files
 
-All these parameters are available via a YAML-file which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). You can copy the example config (`$REPO_DIR/configs/acraserver.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`), or generate one yourself.       
+All these parameters are available via a YAML-file which you can feed through `--config` CLI argument. You can take a look at a YAML-file [here](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). You can copy the example config (`$REPO_DIR/configs/acra-server.conf` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`), or generate one yourself.
 Use: 
 
 ```
-$GOPATH/bin/acraserver --dumpflags > acraserver.conf
+$GOPATH/bin/acra-server --dumpflags > acra-server.conf
 ```
 and then run: 
 ```
-$GOPATH/bin/acraserver --config=acraserver.conf
+$GOPATH/bin/acra-server --config=acra-server.conf
 ```

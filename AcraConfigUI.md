@@ -20,7 +20,7 @@ go get github.com/cossacklabs/acra/cmd/acra_configui
  
 You can make an SSH-tunnel to gain access to the remote port:
 ```
-ssh -L8000:localhost:8000 <acraserver>      
+ssh -L8000:localhost:8000 <acra-server>
 ```
 * To provide additional security, AcraConfigUI uses basic authentication. Its control option is *--auth_mode*. Possible values:     
   * auth_on — basic authentication is on (default).     

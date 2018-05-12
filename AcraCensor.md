@@ -6,7 +6,7 @@
 
 AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcracensorInterface` and its implementation is called AcraCensor`. AcraCensor works as a part of AcraServer. 
 
-To start AcraCensor, you need to set path to Censor's configuration file using `--censor_config` parameter in [`acraserver.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.
+To start AcraCensor, you need to set path to Censor's configuration file using `--censor_config` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.
 
 Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works) documentation page if you have problems with passing configuration parameters.
 
@@ -45,4 +45,4 @@ Query type restriction applies: only the `SELECT` type is allowed. The rest of t
 ## Logger
 
 AcraCensor has an additional logger feature. The logger allows registering all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. 
-The logger is activated by setting its name in the [yaml config file for AcraCensor](https://github.com/cossacklabs/acra/blob/master/configs/acraserver.yaml): `-handler: logger` and set the path to the file: `filepath: <path_to_file>`. 
+The logger is activated by setting its name in the [yaml config file for AcraCensor](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml): `-handler: logger` and set the path to the file: `filepath: <path_to_file>`.

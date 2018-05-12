@@ -31,7 +31,7 @@ docker-compose -f docker/<compose_file_name>.yml up
 This will create `docker/.acrakeys` directory structure, generate all the key pairs, put them into appropriate directories, create DB, add DB user, grant them appropriate privileges and launch all the components.
 
 Now you can connect to (you can see the default DB name and credentials inside the Docker Compose file):
-  * 9393/tcp (acraserver) in schemes without AcraConnector;
+  * 9393/tcp (acra-server) in schemes without AcraConnector;
   * 9494/tcp (acra-connector) in schemes with AcraConnector;
   * 8000/tcp (acra_configui) in configurations with AcraConnector;
   * 5432/tcp (postgresql) or 3306/tcp (mysql) depending on the selected DB.
@@ -41,7 +41,7 @@ Now you can connect to (you can see the default DB name and credentials inside t
 #### Description of components
 
 There are several different dockerfiles in `docker` subdirectory:
-  * `acraserver.dockerfile` - final image with AcraServer
+  * `acra-server.dockerfile` - final image with AcraServer
   * `acra-connector.dockerfile` - final image with AcraConnector
   * `acra_configui.dockerfile` - final image with [`acra_configui`](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) component;
   * `acra_genkeys.dockerfile` - final image with acra_genkeys tool;
@@ -61,7 +61,7 @@ You do not need to do it, but you may want to build all the images from current 
 make docker
 ```
 After that step, you'll get the following pre-built images (intermediate `acra-build` image will be wiped out after the build is complete):
-  * `acraserver`,
+  * `acra-server`,
   * `acra-connector`,
   * `acra_configui`,
   * `acra_genkeys`,

@@ -121,15 +121,15 @@ Remember to generate `ACRA_MASTER_KEY` and assign it to the environmental variab
 
 On a separate machine, create a user for AcraServer:
 ```
-sudo useradd -m acraserver
-sudo su acraserver
+sudo useradd -m acra-server
+sudo su acra-server
 cd ~/
 export GOPATH=`pwd`
 ```
 
 ### Build AcraServer
 ```
-go get github.com/cossacklabs/acra/cmd/acraserver
+go get github.com/cossacklabs/acra/cmd/acra-server
 ```
 Place `someid.pub`, `someid_storage` and `someid_server` keys to .acrakeys directory for AcraServer.
 Now you can finally launch the AcraServer. 
@@ -139,7 +139,7 @@ Now you can finally launch the AcraServer.
 > Warning. The syntax is subject to change in the nearest version. It currently follows the first production prototype. If you bind anything to this syntax, remember about the possible changes in nearest future.
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 
+$GOPATH/bin/acra-server --db_host=127.0.0.1
 ```
 
 If you see error message similar to `"master key is empty"`, it means that you haven't generated `ACRA_MASTER_KEY`, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).
@@ -147,27 +147,27 @@ If you see error message similar to `"master key is empty"`, it means that you h
 > You can complement the command above with `--db_port=5432 -v` to adjust the listener port and add logs to get going quickly. For all the available CLI parameters, please refer to the corresponding section in [How AcraServer works](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works#acraserver-cli-reference).
 
 You can also run with the options from config. You can copy the example config 
-(`$REPO_DIR/configs/acraserver.conf` or from GOPATH 
-`$GOPATH/src/github.com/cossacklabs/acra/configs/acraserver.conf`) or generate it yourself:
+(`$REPO_DIR/configs/acra-server.conf` or from GOPATH
+`$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`) or generate it yourself:
 
 ```
-$GOPATH/bin/acraserver --dumpconfig --config=acraserver.conf
+$GOPATH/bin/acra-server --dumpconfig --config=acra-server.conf
 ```
 Also run:
 ```
-$GOPATH/bin/acraserver --config=acraserver.conf
+$GOPATH/bin/acra-server --config=acra-server.conf
 ```
 
 #### Logging
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 -v
+$GOPATH/bin/acra-server --db_host=127.0.0.1 -v
 ```
 
 #### Explicit server_id
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --server_id=some_name
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --server_id=some_name
 ```
 
 It is used as an identifier for Secure Session between AcraConnector and AcraServer and can also be used for checking the correctness of AcraConnector's setup.
@@ -175,7 +175,7 @@ It is used as an identifier for Secure Session between AcraConnector and AcraSer
 #### Listen on a custom port:
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --port=3000
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --port=3000
 ```
 
 AcraServer listens to port 9393 by default.
@@ -183,7 +183,7 @@ AcraServer listens to port 9393 by default.
 #### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --escape_bytea
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --escape_bytea
 ```
 
 Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is present by default during install.
