@@ -22,29 +22,29 @@ You can make an SSH-tunnel to gain access to the remote port:
 ```
 ssh -L8000:localhost:8000 <acra-server>
 ```
-* To provide additional security, AcraWebConfig uses basic authentication. Its control option is *--auth_mode*. Possible values:     
+* To provide additional security, AcraWebConfig uses basic authentication. Its control option is *--auth_mode*. Possible values:
   * auth_on — basic authentication is on (default).     
   * auth_off_local — basic authentication is on for non-local requests (out of the range of 127.0.0.1/localhost).    
   * auth_off — basic authentication is turned off.    
   
-Users/passwords are stored in an encrypted file and are managed by *acra_genauth* utility:
+Users/passwords are stored in an encrypted file and are managed by *acra-authmanager* utility:
   
-```go get github.com/cossacklabs/acra/cmd/acra_genauth```
+```go get github.com/cossacklabs/acra/cmd/acra-authmanager```
   
 To add user/password:  
 ```
 cd $GOPATH
-$GOPATH/bin/acra_genauth --set --user=<user> --password=<password>
+$GOPATH/bin/acra-authmanager --set --user=<user> --password=<password>
 ```
 To remove user/password:
 ```
 cd $GOPATH
-$GOPATH/bin/acra_genauth --remove --user=<user>
+$GOPATH/bin/acra-authmanager --remove --user=<user>
 ```
   
 Encrypted user/password-storage is stored in ```config/auth.keys```, use `--file` to change this.
   
-> Note: We encrypt auth the storage with .acrakeys/auth_key that is auto-generated at the first run of acra_genauth. It can be recreated manually through ```$GOPATH/bin/acra_genauth --basicauth```. Be careful as this will discard the old storage file and you will need to setup the users/passwords again!
+> Note: We encrypt auth the storage with .acrakeys/auth_key that is auto-generated at the first run of acra-authmanager. It can be recreated manually through ```$GOPATH/bin/acra-authmanager --basicauth```. Be careful as this will discard the old storage file and you will need to setup the users/passwords again!
 
 ### Usage    
 Open the AcraWebConfig HTTP endpoint in your browser.

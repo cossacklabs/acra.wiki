@@ -110,7 +110,7 @@ sudo make install
 ### Build the key generator and generate keys
 
 ```
-go get github.com/cossacklabs/acra/cmd/acra_genkeys
+go get github.com/cossacklabs/acra/cmd/acra-keymaker
 ```
 
 Then generate the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management#generating-all-the-acra-keys-in-one-go) and distribute them across the infrastructure.

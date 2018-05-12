@@ -77,13 +77,13 @@ and set your `$GOPATH` to the place where you will store the code.
 
 ### Step 3. Build keygenerator:
 
-    go get github.com/cossacklabs/acra/cmd/acra_genkeys
+    go get github.com/cossacklabs/acra/cmd/acra-keymaker
 
 It’s preferable to build the keygenerator and generate the keys on the machine that’s going to host AcraServer. This is the secure way to deal with the keys, as according to Acra’s threat model, we expect that any data stored outside of AcraServer can be compromised.  Which is why we strongly advise against using all the components of Acra on a single machine (i.e. with the help of Docker containers) for anything more serious than testing and tinkering. 
 
 ### Step 4. Generate the transport and storage keys:
 
-    $GOPATH/bin/acra_genkeys --client_id=yourID
+    $GOPATH/bin/acra-keymaker --client_id=yourID
 
 Here `yourID`  is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
 
@@ -321,7 +321,7 @@ To simply test the waters of using Acra, you can use pre-made config files and e
 
 In these examples, we generate the keys via:
 
-    go run cmd/acra_genkeys/acra_genkeys.go
+    go run cmd/acra-keymaker/acra-keymaker.go
 
 and then these keys are copied to AcraServer and AcraConnector containers.
 
@@ -334,7 +334,7 @@ You’ll need to download Acra, just like it was described above:
 
 Generate the keys:
 
-    go run cmd/acra_genkeys/acra_genkeys.go
+    go run cmd/acra-keymaker/acra-keymaker.go
 
 And start AcraServer, AcraConnector, and PostgreSQL in separate Docker containers:
 

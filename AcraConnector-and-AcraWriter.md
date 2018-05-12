@@ -55,8 +55,8 @@ go get github.com/cossacklabs/acra/cmd/acra-connector
 - Generate the "client" proxy keypair:
 
 ```
-go get github.com/cossacklabs/acra/cmd/acra_genkeys
-$GOPATH/bin/acra_genkeys --client_id=client_name --acra-connector
+go get github.com/cossacklabs/acra/cmd/acra-keymaker
+$GOPATH/bin/acra-keymaker --client_id=client_name --acra-connector
 ```
 
 The name of the key should be longer than 5 characters. It is also used as an identifier for the [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection between AcraConnector and AcraServer.
@@ -266,11 +266,11 @@ There are two ways you can generate the keys:
 export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
 ```
 
-2. Then build addzone utility in AcraServer from Acra repository:
+2. Then build AcraAddZone utility in AcraServer from Acra repository:
 
 ```
-go build acra_addzone
-./acra_addzone
+go build acra-addzone
+./acra-addzone
 ``` 
 When you run it, you should get JSON object that looks something like this: 
 

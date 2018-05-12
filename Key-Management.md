@@ -30,16 +30,16 @@ export ACRA_MASTER_KEY="some base64 32 byte key"
 
 OR
 
-1.2. Use `acra_genkeys` to generate master key into `master.key` file and assign it into the environment variable like this:
+1.2. Use `acra-keymaker` to generate master key into `master.key` file and assign it into the environment variable like this:
 ```
-$GOPATH/bin/acra_genkeys --master_key=master.key
+$GOPATH/bin/acra-keymaker --master_key=master.key
 export ACRA_MASTER_KEY=`cat master.key | base64`
 ``` 
 
-2. After this, the master key will be used by `acra_genkeys` for encryption of private keys before those are written to disk. Now let's generate keypairs for Acra services like this:
+2. After this, the master key will be used by `acra-keymaker` for encryption of private keys before those are written to disk. Now let's generate keypairs for Acra services like this:
 
 ```
-$GOPATH/bin/acra_genkeys --client_id=someid
+$GOPATH/bin/acra-keymaker --client_id=someid
 ```
 
 Carry out these operations on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
@@ -63,13 +63,13 @@ Put `.acrakeys/someid.pub` + `.acrakeys/someid_server` + `.acrakeys/someid_stora
 - **AcraWriter**: <br/>
 Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's function can access it.
 
-**NOTE**: For `acra` to work properly, the key folders have to have proper permissions as set by `acra_genkeys`:
+**NOTE**: For `acra` to work properly, the key folders have to have proper permissions as set by `acra-keymaker`:
 * folder 700.
 * private keys 600.
 
 ## (Re)Generating only some of the keys
 
-If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra_genkeys`: 
+If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra-keymaker`:
 
 - `--acra-server` - generates AcraServer transport keypair,
 - `--acra-connector` - generates AcraConnector transport keypair,

@@ -11,20 +11,20 @@ For security reasons, we advise you to perform such procedures on AcraServer **e
 Installing:
 
 ```bash
-go get github.com/cossacklabs/acra/cmd/acra_rollback
+go get github.com/cossacklabs/acra/cmd/acra-rollback
 ```
 
-> Note: since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) `acra_rollback` requires Go version >= 1.8.
+> Note: since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) `acra-rollback` requires Go version >= 1.8.
 
 Running (see full query example below): 
 
 ```bash
-$GOPATH/bin/acra_rollback --postgresql
+$GOPATH/bin/acra-rollback --postgresql
 # or for MySQL database:
-$GOPATH/bin/acra_rollback --mysql
+$GOPATH/bin/acra-rollback --mysql
 ```
 
-**NOTE**: For `acra_rollback` to work, the key folder has to have the proper permissions (as originally set by [acra_genkeys](Quick-start-guide#build-keygenerator-and-generate-keys)):
+**NOTE**: For `acra-rollback` to work, the key folder has to have the proper permissions (as originally set by [acra-keymaker](Quick-start-guide#build-keygenerator-and-generate-keys)):
 * folder 700,
 * private keys 600.
 
@@ -43,7 +43,7 @@ By default, the data will be put into the [hex](https://www.postgresql.org/docs/
 
 **Note:** Currently, the Acra rollback only supports [WholeCell](Storage-Models) mode. [InjectedCell](Storage-Models) support is coming at some point.
 
-Here's `acra_rollback` CLI syntax:
+Here's `acra-rollback` CLI syntax:
 
 ```
 --client_id
@@ -75,7 +75,7 @@ Here's `acra_rollback` CLI syntax:
 ```
 
 * `--client_id` — ID of client, which was used for encryption. Example: `--client_id=someid`.
-* `--config` — path to configuration file (use config file instead CLI arguments, see example in [configs/configs/acra_rollback.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra_rollback.yaml)).
+* `--config` — path to configuration file (use config file instead CLI arguments, see example in [configs/configs/acra-rollback.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra-rollback.yaml)).
 * `--connection_string` — connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD>`.
 * `--escape` — change decrypted data output format from `hex` to `escape`.
 * `--execute` — with this flag all the `insert` queries will be executed.
@@ -92,13 +92,13 @@ Quote escaping for command line would turn a typical request into either:
 __(single-quote syntax with $ escaping)__
 
 ```
-./acra_rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
+./acra-rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
 ```
 
 __(double-quote syntax)__
 
 ```
-./acra_rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
+./acra-rollback --client_id=client --postgresql --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
 ```
 
 ## Sample queries
@@ -124,7 +124,7 @@ insert queries to file `decrypted.sql`. If you use `-execute` arg, script will
 insert data to db too. If you need just insert to db without generating output file, pass empty filename like `-output=""`
 
 ```
-./acra_rollback -postgresql -select "select data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -client_id=onekey
+./acra-rollback -postgresql -select "select data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -client_id=onekey
 ```
 
 ## Decrypting AcraStructs encrypted with zones
@@ -137,10 +137,10 @@ Same as above, but:
 * all zone private keys should be placed in keys dir (.acrakeys default)
 
 ```
-./acra_rollback -postgresql -select "select zone, data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -zonemode
+./acra-rollback -postgresql -select "select zone, data from data_table;" -insert 'insert into test_insert(data) values($1);' -connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" -zonemode
 ```
 
 
 ## Poison records
 
-`acra_rollback` currently ignores poison records. Security-wise, the consideration is that if you can run CLI commands on the server that holds all the private keys, you can compromise the system anyway. 
+`acra-rollback` currently ignores poison records. Security-wise, the consideration is that if you can run CLI commands on the server that holds all the private keys, you can compromise the system anyway.

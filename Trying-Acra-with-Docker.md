@@ -44,8 +44,8 @@ There are several different dockerfiles in `docker` subdirectory:
   * `acra-server.dockerfile` - final image with AcraServer
   * `acra-connector.dockerfile` - final image with AcraConnector
   * `acra-webconfig.dockerfile` - final image with [`acra-webconfig`](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) component;
-  * `acra_genkeys.dockerfile` - final image with acra_genkeys tool;
-  * `acra_genauth.dockerfile` - final image with acra_genauth tool;
+  * `acra-keymaker.dockerfile` - final image with acra-keymaker tool;
+  * `acra-authmanager.dockerfile` - final image with acra-authmanager tool;
 
   * `acra-build.dockerfile` - intermediate image for compiling all the Acra components;
 
@@ -64,8 +64,8 @@ After that step, you'll get the following pre-built images (intermediate `acra-b
   * `acra-server`,
   * `acra-connector`,
   * `acra-webconfig`,
-  * `acra_genkeys`,
-  * `acra_genauth`.
+  * `acra-keymaker`,
+  * `acra-authmanager`.
 
 All docker images have tags. When we build them, we set appropriate tags for each image:
   * sliding tags:
@@ -80,7 +80,7 @@ An image usually has two (commit, version) or four (+ branch, latest/current) ta
 
 We wanted you to be able to easily try the most useful schemes that we prepared as Docker Compose files in the `docker` subdirectory. The name of each Docker Compose file describes its components and their interconnections in a simple form. For example: `docker-compose.pgsql-nossl-server-ssession-proxy.yml` is a scheme with Postgresql DB, AcraServer, and AcraConnector, connected to AcraServer through the Secure Session link.
 
-The examples contain references to `acra_genkeys` and `acra_genauth` containers inside. They are used for creation and distribution of the necessary keys. They were included for simplification of the test launch and should not be used in production schemes (where the keys should be generated manually and deployed to an appropriate host according to the security rules of your infrastructure).
+The examples contain references to `acra-keymaker` and `acra-authmanager` containers inside. They are used for creation and distribution of the necessary keys. They were included for simplification of the test launch and should not be used in production schemes (where the keys should be generated manually and deployed to an appropriate host according to the security rules of your infrastructure).
 
 You're most likely to want to set some variables before launch.
 

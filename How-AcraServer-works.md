@@ -18,8 +18,8 @@ AcraServer is a very important part of Acra — it is the server responsible for
 # AcraServer CLI reference
 
 ```
--auth_keys ./acra_genauth --set --user <user> --pwd <pwd>
-  	Path to basic auth passwords. To add user, use: ./acra_genauth --set --user <user> --pwd <pwd> (default "configs/auth.keys")
+-auth_keys ./acra-authmanager --set --user <user> --pwd <pwd>
+  	Path to basic auth passwords. To add user, use: ./acra-authmanager --set --user <user> --pwd <pwd> (default "configs/auth.keys")
 -client_id string
   	Expected client id of acra-connector in mode without encryption
 -close_connections_timeout int
