@@ -139,16 +139,16 @@ Now use `acra/wrappers/php/acrawriter.php` in your project. In future
 sudo apt install golang
 # leave your GOPATH or set some
 export GOPATH=$HOME/work
-go get github.com/cossacklabs/acra/acrawriter
+go get github.com/cossacklabs/acra/acra-writer
 ```
 
 ## Test
 ```
-go test github.com/cossacklabs/acra/acrawriter
+go test github.com/cossacklabs/acra/acra-writer
 ```
 Output
 ```
-ok  	github.com/cossacklabs/acra/acrawriter	0.112s
+ok  	github.com/cossacklabs/acra/acra-writer	0.112s
 ```
 
 ## Examples

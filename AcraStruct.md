@@ -17,7 +17,7 @@ AcraWriter is used to generate AcraStruct, but the generation process is quite s
 - AcraWriter generates a key pair of throwaway keys using Themis EC key generator:<br/>
   `Throwaway_Keypair = (Throwaway_Public_Key, Throwaway_Private_Key)`. 
 - Generates Random Symmetric Key (`RK`), 32 bytes long.
-- Encrypts `RK` using [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) with `Throwaway_Private_Key` and `Acra_Public_Key` (or Zone key – see [Zones](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)):<br/>
+- Encrypts `RK` using [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) with `Throwaway_Private_Key` and `Acra_Public_Key` (or Zone key – see [Zones](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)):<br/>
   `Encrypted_Random_Key = SMessage(RK, Throwaway_Private_Key, Acra_Public_Key)`.
 - Encrypts the payload with [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in Seal mode:<br/>
   `Encrypted_Data = SCell(RK, payload)`.
@@ -26,14 +26,14 @@ AcraWriter is used to generate AcraStruct, but the generation process is quite s
 - Connects attributes together as described in the original formula.
 - Erases/fills with zeros memory area with the `Throwaway_Keypair` and original payload. 
 
-You can check how AcraStruct is generated in [acrawriter.go](https://github.com/cossacklabs/acra/blob/master/acrawriter/acrawriter.go#L33), [acrawriter.py](https://github.com/cossacklabs/acra/blob/master/wrappers/python/acrawriter/__init__.py#L39), [acrawriter.rb](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/lib/acrawriter.rb#L20) or [acrawriter.php](https://github.com/cossacklabs/acra/blob/master/wrappers/php/acrawriter.php#L17).
+You can check how AcraStruct is generated in [acra-writer.go](https://github.com/cossacklabs/acra/blob/master/acra-writer/acra-writer.go#L33), [acrawriter.py](https://github.com/cossacklabs/acra/blob/master/wrappers/python/acrawriter/__init__.py#L39), [acrawriter.rb](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/lib/acrawriter.rb#L20) or [acrawriter.php](https://github.com/cossacklabs/acra/blob/master/wrappers/php/acrawriter.php#L17).
 
 ## Decrypting AcraStruct
 
 AcraServer, upon receiving and detecting valid AcraStruct, is able to:
 
 - Extract Throwaway Public Key (`TPK`).
-- Decrypt asymmetric envelope with `TPK` and Acra's Private Key (or [Zone key](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)).
+- Decrypt asymmetric envelope with `TPK` and Acra's Private Key (or [Zone key](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)).
 - Extract Random Key (`RK`) for Secure Cell container out of a decrypted envelope;
 - Decrypt Secure Cell, extract payload;
 - Reconstruct database answer in such a way that AcraStruct is replaced by decrypted data.

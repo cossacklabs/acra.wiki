@@ -31,9 +31,9 @@ docker-compose -f docker/<compose_file_name>.yml up
 This will create `docker/.acrakeys` directory structure, generate all the key pairs, put them into appropriate directories, create DB, add DB user, grant them appropriate privileges and launch all the components.
 
 Now you can connect to (you can see the default DB name and credentials inside the Docker Compose file):
-  * 9393/tcp (acraserver) in schemes without AcraProxy;
-  * 9494/tcp (acraproxy) in schemes with AcraProxy;
-  * 8000/tcp (acra_configui) in configurations with AcraProxy;
+  * 9393/tcp (acra-server) in schemes without AcraConnector;
+  * 9494/tcp (acra-connector) in schemes with AcraConnector;
+  * 8000/tcp (acra-webconfig) in configurations with AcraConnector;
   * 5432/tcp (postgresql) or 3306/tcp (mysql) depending on the selected DB.
 
 ### Normal launch
@@ -41,11 +41,11 @@ Now you can connect to (you can see the default DB name and credentials inside t
 #### Description of components
 
 There are several different dockerfiles in `docker` subdirectory:
-  * `acraserver.dockerfile` - final image with AcraServer
-  * `acraproxy.dockerfile` - final image with AcraProxy
-  * `acra_configui.dockerfile` - final image with [`acra_configui`](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) component;
-  * `acra_genkeys.dockerfile` - final image with acra_genkeys tool;
-  * `acra_genauth.dockerfile` - final image with acra_genauth tool;
+  * `acra-server.dockerfile` - final image with AcraServer
+  * `acra-connector.dockerfile` - final image with AcraConnector
+  * `acra-webconfig.dockerfile` - final image with [`acra-webconfig`](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) component;
+  * `acra-keymaker.dockerfile` - final image with acra-keymaker tool;
+  * `acra-authmanager.dockerfile` - final image with acra-authmanager tool;
 
   * `acra-build.dockerfile` - intermediate image for compiling all the Acra components;
 
@@ -61,11 +61,11 @@ You do not need to do it, but you may want to build all the images from current 
 make docker
 ```
 After that step, you'll get the following pre-built images (intermediate `acra-build` image will be wiped out after the build is complete):
-  * `acraserver`,
-  * `acraproxy`,
-  * `acra_configui`,
-  * `acra_genkeys`,
-  * `acra_genauth`.
+  * `acra-server`,
+  * `acra-connector`,
+  * `acra-webconfig`,
+  * `acra-keymaker`,
+  * `acra-authmanager`.
 
 All docker images have tags. When we build them, we set appropriate tags for each image:
   * sliding tags:
@@ -78,9 +78,9 @@ An image usually has two (commit, version) or four (+ branch, latest/current) ta
 
 #### Compose files
 
-We wanted you to be able to easily try the most useful schemes that we prepared as Docker Compose files in the `docker` subdirectory. The name of each Docker Compose file describes its components and their interconnections in a simple form. For example: `docker-compose.pgsql-nossl-server-ssession-proxy.yml` is a scheme with Postgresql DB, AcraServer, and AcraProxy, connected to AcraServer through the Secure Session link.
+We wanted you to be able to easily try the most useful schemes that we prepared as Docker Compose files in the `docker` subdirectory. The name of each Docker Compose file describes its components and their interconnections in a simple form. For example: `docker-compose.pgsql-nossl-server-ssession-proxy.yml` is a scheme with Postgresql DB, AcraServer, and AcraConnector, connected to AcraServer through the Secure Session link.
 
-The examples contain references to `acra_genkeys` and `acra_genauth` containers inside. They are used for creation and distribution of the necessary keys. They were included for simplification of the test launch and should not be used in production schemes (where the keys should be generated manually and deployed to an appropriate host according to the security rules of your infrastructure).
+The examples contain references to `acra-keymaker` and `acra-authmanager` containers inside. They are used for creation and distribution of the necessary keys. They were included for simplification of the test launch and should not be used in production schemes (where the keys should be generated manually and deployed to an appropriate host according to the security rules of your infrastructure).
 
 You're most likely to want to set some variables before launch.
 
@@ -125,7 +125,7 @@ export MYSQL_USER="<user_name>"
 export MYSQL_PASSWORD="<user_password>"
 ```
 
-For access to acra_configui HTTP interface, you can define:
+For access to AcraWebConfig HTTP interface, you can define:
 ```bash
 export ACRA_HTTPAUTH_USER=<http_auth_user>
 export ACRA_HTTPAUTH_PASSWORD=<http_auth_password>
@@ -137,9 +137,9 @@ Now you can run `docker-compose`:
 ```
 
 And connect to:
-  * 9393/tcp (AcraServer) in schemes without AcraProxy;
-  * 9494/tcp (AcraProxy) in schemes with AcraProxy;
-  * 8000/tcp (Acra_configui) in configurations with AcraProxy;
+  * 9393/tcp (AcraServer) in schemes without AcraConnector;
+  * 9494/tcp (AcraConnector) in schemes with AcraConnector;
+  * 8000/tcp (AcraWebConfig) in configurations with AcraConnector;
   * 5432/tcp (PostgreSQL) or 3306/tcp (MySQL) depending on the selected DB.
 
 
@@ -189,7 +189,7 @@ sudo chown $(whoami) -R docker/.acrakeys
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -204,7 +204,7 @@ You should see nothing.
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -213,7 +213,7 @@ python examples/python/example_without_zone.py \
 
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -226,7 +226,7 @@ We've added data, let's print it:
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -243,12 +243,12 @@ echo "select * from test_example_without_zone" | \
     psql -h127.0.0.1 -p5432 -U${POSTGRES_USER} acra
 ```
 
-Now it is encrypted data. Let's read the data through AcraProxy by specifying port 9494 instead of 5432:
+Now it is encrypted data. Let's read the data through AcraConnector by specifying port 9494 instead of 5432:
 
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -310,7 +310,7 @@ zone: DDDDDDDDmufclpqHJfnTDJZW
 saved with zone: DDDDDDDDmufclpqHJfnTDJZW
 ```
 
-This script made a request to HTTP API of AcraServer through AcraProxy to add a new Zone and used the response (Zone ID and Zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the Zone ID that should be used for [fetching the decrypted data](AcraProxy-and-AcraWriter#reading) via AcraServer.
+This script made a request to HTTP API of AcraServer through AcraConnector to add a new Zone and used the response (Zone ID and Zone public key) for encrypting the data. `zone: DDDDDDDDmufclpqHJfnTDJZW` is the Zone ID that should be used for [fetching the decrypted data](AcraConnector-and-AcraWriter#reading) via AcraServer.
 
 **Let's print the data now:**
 (shell window #2)
@@ -330,7 +330,7 @@ id  - zone - data -   raw_data
 ```
 Here `b'without zone'` is a hardcoded string in example script for demonstrating the usage without Zones.
 
-**Let's try to print what's going on with AcraProxy on port 9494**:
+**Let's try to print what's going on with AcraConnector on port 9494**:
 (shell window #2)
 ```bash
 python examples/python/example_with_zone.py \
@@ -342,7 +342,7 @@ python examples/python/example_with_zone.py \
 ```
 We will see that nothing happened because AcraServer now fails to match Zone ID and so it doesn't decrypt the data. The only logging that happens now happens on AcraServer. This needs to be done to make sure that the attackers are not able to figure out what exactly is wrong with their attempts to perform decryption.
 
-**Let's try print for using AcraProxy port 9494 and passing the correct Zone ID**
+**Let's try print for using AcraConnector port 9494 and passing the correct Zone ID**
 (shell window #2)
 ```bash
 python examples/python/example_with_zone.py \
@@ -368,7 +368,7 @@ echo "select * from test_example_with_zone" | \
     psql -h127.0.0.1 -p5432 -U${POSTGRES_USER} acra
 ```
 
-Now, let's try print for the data with incorrect Zone ID through AcraProxy:
+Now, let's try print for the data with incorrect Zone ID through AcraConnector:
 ```bash
 python examples/python/example_with_zone.py \
     --db_user=${POSTGRES_USER} \

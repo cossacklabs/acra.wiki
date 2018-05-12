@@ -6,9 +6,9 @@ Acra is a database protection suite with special features:
 - single point of trust, which ensures minimal attack surface, ability to inspect all traffic that touches the attack surface, and consistent risk management.
 
 Acra provides two components with distinct security roles: 
-- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraConfigUI](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) web server.
+- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraWebConfig](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) web server.
 - the other (_AcraWriter_) encrypts the data in a way that will only be decryptable by AcraServer.
-- there is also a necessary assistant - (_AcraProxy_), which helps to integrate AcraServer connection into the app in the most user-friendly fashion while preserving the necessary level of security.
+- there is also a necessary assistant - (_AcraConnector_), which helps to integrate AcraServer connection into the app in the most user-friendly fashion while preserving the necessary level of security.
 
 Acra currently supports PostgreSQL and MySQL.
 
@@ -18,7 +18,7 @@ One of the key design goals for Acra was to ensure that engineering behind the s
 - high level of abstraction in the database usage patterns in the app code.
 
 Security design goals are rather simple (the guarantees are further explained and explored in [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)): 
-- No amount of data and/or secrets leaked from AcraProxy and database server could be sufficient for decryption of the data stolen from the database. This should be achieved through cryptography rather than through general system design. 
+- No amount of data and/or secrets leaked from AcraConnector and database server could be sufficient for decryption of the data stolen from the database. This should be achieved through cryptography rather than through general system design.
 - Sometimes even a well-behaved and trusted client (which is supposed to receive decrypted responses from AcraServer) might become compromised. However, any alteration of the app's data consumption in an unauthorised manner should be noticed, reported and prevented: 
    - Acra provides a number of alarm triggers to detect potentially suspicious behaviour and requests from the application. Those triggers are configurable and allow creating unique sets of detection rules specific to the workflow and the app.
    - Acra provides a number of panic scripts, which either shut down the decryption, shut down the database connection, or provide other threat isolation methods.
@@ -30,7 +30,7 @@ Installing Acra is fairly simple. You can [try Acra with Docker](https://github.
 
 Prerequisites: 
 - An application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
-- The application talks to PostgreSQL or MySQL database via some language-specific framework (you can use SSL or non-SSL mode between AcraServer and AcraProxy for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used). 
+- The application talks to PostgreSQL or MySQL database via some language-specific framework (you can use SSL or non-SSL mode between AcraServer and AcraConnector for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used).
 - Themis and language wrapper for your language are installed on your machine. 
 - Also, if you're [installing Acra manually from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver), you need to have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.     
 
@@ -43,31 +43,31 @@ Prerequisites:
 - [Download and build Acra from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver).     
 
 **Setup**
-- [Generate keypair](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys), which will identify this AcraProxy using `acra_genkeys` utility. AcraServer will recognise this AcraProxy instance by the (previously) specified <client_id>.
-- Deploy [AcraProxy](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter):
-  - Add another system user on the machine that runs your application (for AcraProxy).
-  - Deploy AcraProxy binaries to run under that user.
-  - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): put the keys generated by `acra_genkeys` `client_id`, `client_id_server.pub`, and `client_id_storage.pub` into the corresponding .acrakeys folder. 
-  - Run AcraProxy as a service from under this user. 
+- [Generate keypair](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys), which will identify this AcraConnector using `acra-keymaker` utility. AcraServer will recognise this AcraConnector instance by the (previously) specified <client_id>.
+- Deploy [AcraConnector](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter):
+  - Add another system user on the machine that runs your application (for AcraConnector).
+  - Deploy AcraConnector binaries to run under that user.
+  - [Distribute the keys](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-keygenerator-and-generate-keys): put the keys generated by `acra-keymaker` `client_id`, `client_id_server.pub`, and `client_id_storage.pub` into the corresponding .acrakeys folder.
+  - Run AcraConnector as a service from under this user.
   - Point the database functions in your applications to talk to `localhost:9494` (default port) or any other port you've chosen.
 - [Deploy AcraServer](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) to a separate machine: 
-  - Place the keys generated by `acra_genkeys` `client_id.pub`, `client_storage`, and `client_id_server` to the .acrakeys folder.
+  - Place the keys generated by `acra-keymaker` `client_id.pub`, `client_storage`, and `client_id_server` to the .acrakeys folder.
   - Copy AcraServer public key / Zone key to the `.acrakeys` folder belonging to: 
-    - AcraProxy's user,
+    - AcraConnector's user,
     - Any user that runs AcraWriter code.
 - Integrate AcraWriter: 
   - Make `client_id_storage.pub` accessible to AcraWriter code. 
-  - Integrate AcraWriter closely following the [examples](https://github.com/cossacklabs/acra/tree/master/examples) and using either AcraProxy (if available on this machine) or direct database connection.
+  - Integrate AcraWriter closely following the [examples](https://github.com/cossacklabs/acra/tree/master/examples) and using either AcraConnector (if available on this machine) or direct database connection.
 - Test everything: 
-  1. Connect AcraProxy to AcraServer, send a regular request to your database through AcraProxy. _Result_: If you see the answer, AcraProxy and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
+  1. Connect AcraConnector to AcraServer, send a regular request to your database through AcraConnector. _Result_: If you see the answer, AcraConnector and AcraWriter are able to connect and forward signals back and forth. It means that the network and the keys are fine.
   2. Upon integrating AcraWriter into your code, try generating an AcraStruct from some payload. _Result_: If you succeed in running AcraWriter code, Themis library is installed properly and some of the keys are located in the expected place. 
-  3. Write a row with AcraStruct into the database, either directly or through AcraProxy. Request this row through Acraproxy. _Result_: If you see decrypted payload in the response, the scheme works properly.
+  3. Write a row with AcraStruct into the database, either directly or through AcraConnector. Request this row through AcraConnector. _Result_: If you see decrypted payload in the response, the scheme works properly.
 - Thoroughly read the documentation.
 - Use Acra!
 - **P.S.** Feel free to raise an [Issue](https://github.com/cossacklabs/acra/issues) or contact us at info@cossacklabs.com.
 
 # Acra and Themis
 
-Acra was built using Themis cryptographic library. Themis' cryptographic services, used via Go wrapper in AcraServer and AcraProxy, and via corresponding language wrappers in AcraWriters, are high-level compositions of carefully chosen, well-known cryptographic primitives. 
+Acra was built using Themis cryptographic library. Themis' cryptographic services, used via Go wrapper in AcraServer and AcraConnector, and via corresponding language wrappers in AcraWriters, are high-level compositions of carefully chosen, well-known cryptographic primitives.
 
 Currently, you can build Themis with using OpenSSL, LibreSSL, and Google's BoringSSL (but there's a number of experimental build methods for LibSodium, BearSSL, and even CommonCrypto available, too). They provide better security, use the implementations that have passed industry-specific compliance audits, and/or fit the hardware acceleration on your platform. You will be able to build Themis with different cryptographic backends in the next versions. 
