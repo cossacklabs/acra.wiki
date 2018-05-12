@@ -6,7 +6,7 @@ Acra is a database protection suite with special features:
 - single point of trust, which ensures minimal attack surface, ability to inspect all traffic that touches the attack surface, and consistent risk management.
 
 Acra provides two components with distinct security roles: 
-- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraConfigUI](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) web server.
+- one (_AcraServer_) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraWebConfig](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) web server.
 - the other (_AcraWriter_) encrypts the data in a way that will only be decryptable by AcraServer.
 - there is also a necessary assistant - (_AcraConnector_), which helps to integrate AcraServer connection into the app in the most user-friendly fashion while preserving the necessary level of security.
 

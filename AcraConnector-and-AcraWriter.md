@@ -149,7 +149,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host 
 ```
 
 **`--enable_http_api`**:<br/>
-Start AcraConnector with HTTP API port opened to accept API requests for AcraConfigUI and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
+Start AcraConnector with HTTP API port opened to accept API requests for AcraWebConfig and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host --enable_http_api
 ```

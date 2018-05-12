@@ -33,7 +33,7 @@ This will create `docker/.acrakeys` directory structure, generate all the key pa
 Now you can connect to (you can see the default DB name and credentials inside the Docker Compose file):
   * 9393/tcp (acra-server) in schemes without AcraConnector;
   * 9494/tcp (acra-connector) in schemes with AcraConnector;
-  * 8000/tcp (acra_configui) in configurations with AcraConnector;
+  * 8000/tcp (acra-webconfig) in configurations with AcraConnector;
   * 5432/tcp (postgresql) or 3306/tcp (mysql) depending on the selected DB.
 
 ### Normal launch
@@ -43,7 +43,7 @@ Now you can connect to (you can see the default DB name and credentials inside t
 There are several different dockerfiles in `docker` subdirectory:
   * `acra-server.dockerfile` - final image with AcraServer
   * `acra-connector.dockerfile` - final image with AcraConnector
-  * `acra_configui.dockerfile` - final image with [`acra_configui`](https://github.com/cossacklabs/acra/wiki/AcraConfigUI) component;
+  * `acra-webconfig.dockerfile` - final image with [`acra-webconfig`](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) component;
   * `acra_genkeys.dockerfile` - final image with acra_genkeys tool;
   * `acra_genauth.dockerfile` - final image with acra_genauth tool;
 
@@ -63,7 +63,7 @@ make docker
 After that step, you'll get the following pre-built images (intermediate `acra-build` image will be wiped out after the build is complete):
   * `acra-server`,
   * `acra-connector`,
-  * `acra_configui`,
+  * `acra-webconfig`,
   * `acra_genkeys`,
   * `acra_genauth`.
 
@@ -125,7 +125,7 @@ export MYSQL_USER="<user_name>"
 export MYSQL_PASSWORD="<user_password>"
 ```
 
-For access to acra_configui HTTP interface, you can define:
+For access to AcraWebConfig HTTP interface, you can define:
 ```bash
 export ACRA_HTTPAUTH_USER=<http_auth_user>
 export ACRA_HTTPAUTH_PASSWORD=<http_auth_password>
@@ -139,7 +139,7 @@ Now you can run `docker-compose`:
 And connect to:
   * 9393/tcp (AcraServer) in schemes without AcraConnector;
   * 9494/tcp (AcraConnector) in schemes with AcraConnector;
-  * 8000/tcp (Acra_configui) in configurations with AcraConnector;
+  * 8000/tcp (AcraWebConfig) in configurations with AcraConnector;
   * 5432/tcp (PostgreSQL) or 3306/tcp (MySQL) depending on the selected DB.
 
 

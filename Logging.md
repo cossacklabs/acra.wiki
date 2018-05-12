@@ -6,7 +6,7 @@ Starting with version 0.77.0, Acra supports three different logging formats (htt
 * json.
 
 
-Logging mode and verbosity level can be configured for AcraServer, AcraConnector, and AcraConfigUI in the corresponding `yaml` files or passed as CLI parameter.
+Logging mode and verbosity level can be configured for AcraServer, AcraConnector, and AcraWebConfig in the corresponding `yaml` files or passed as CLI parameter.
 
 Possible meanings for `logging_format` are: `plaintext` or `cef` or `json` (case independent). Verbosity level is enabled by changing `v` to `true`.
 
