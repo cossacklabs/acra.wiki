@@ -189,7 +189,7 @@ sudo chown $(whoami) -R docker/.acrakeys
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -204,7 +204,7 @@ You should see nothing.
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -213,7 +213,7 @@ python examples/python/example_without_zone.py \
 
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -226,7 +226,7 @@ We've added data, let's print it:
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \
@@ -248,7 +248,7 @@ Now it is encrypted data. Let's read the data through AcraConnector by specifyin
 ```bash
 python examples/python/example_without_zone.py \
 
---public_key=docker/.acrakeys/acrawriter/${ACRA_CLIENT_ID}_storage.pub \
+--public_key=docker/.acrakeys/acra-writer/${ACRA_CLIENT_ID}_storage.pub \
     --db_user=${POSTGRES_USER} \
     --db_password=${POSTGRES_PASSWORD} \
     --host=127.0.0.1 \

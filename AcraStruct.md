@@ -26,7 +26,7 @@ AcraWriter is used to generate AcraStruct, but the generation process is quite s
 - Connects attributes together as described in the original formula.
 - Erases/fills with zeros memory area with the `Throwaway_Keypair` and original payload. 
 
-You can check how AcraStruct is generated in [acrawriter.go](https://github.com/cossacklabs/acra/blob/master/acrawriter/acrawriter.go#L33), [acrawriter.py](https://github.com/cossacklabs/acra/blob/master/wrappers/python/acrawriter/__init__.py#L39), [acrawriter.rb](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/lib/acrawriter.rb#L20) or [acrawriter.php](https://github.com/cossacklabs/acra/blob/master/wrappers/php/acrawriter.php#L17).
+You can check how AcraStruct is generated in [acra-writer.go](https://github.com/cossacklabs/acra/blob/master/acra-writer/acra-writer.go#L33), [acrawriter.py](https://github.com/cossacklabs/acra/blob/master/wrappers/python/acrawriter/__init__.py#L39), [acrawriter.rb](https://github.com/cossacklabs/acra/blob/master/wrappers/ruby/acrawriter/lib/acrawriter.rb#L20) or [acrawriter.php](https://github.com/cossacklabs/acra/blob/master/wrappers/php/acrawriter.php#L17).
 
 ## Decrypting AcraStruct
 
