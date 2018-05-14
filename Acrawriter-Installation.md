@@ -60,11 +60,8 @@ Output
 
 ## Installation
 
-```bash
-sudo apt install ruby ruby-dev
-cd wrappers/ruby/acrawriter
-gem build acrawriter.gemspec
-gem install --user-install acrawriter-1.0.0.gem
+```
+gem install acrawriter
 ```
 ## Test
 ```bash
