@@ -206,42 +206,15 @@ Visit your local [RubyGems sign up page](http://127.0.0.1:3000/users/new) and re
 
 
 AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with the keys you've made available to AcraWriter. You can encrypt your sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records (in our case - gem descriptions). Install AcraWriter:    
-
-    sudo apt install ruby ruby-dev
-    cd wrappers/ruby/acrawriter
-    gem build acrawriter.gemspec
-    gem install --user-install acrawriter-1.0.0.gem
-    cd -
-
-To test if your installation is successful, you can use a rake test: 
-
-    gem install --user-install minitest rake
-    rake test
-
-The output of rake should look something like this:
-
-    ...
-
-    # Running:
-
-    .
-
-    Finished in 0.003829s, 261.1501 runs/s, 0.0000 assertions/s.
-
-    1 runs, 0 assertions, 0 failures, 0 errors, 0 skips         
-
-
-
+```
+gem install acrawriter
+```
+    
 ### Step 7.1 Install activerecord_acrawriter
 > Note: This only works with Ruby > 2.2 because that is a requirement of Active Record
-
-This gem adds a new type to Active Record for transparent encryption:
- 
-    cd wrappers/ruby/activerecord_acrawriter
-    gem build activerecord_acrawriter.gemspec
-    gem install --user-install activerecord_acrawriter-1.0.0.gem
-    cd -
-
+```
+gem install activerecord_acrawriter    
+```    
 
 ### Step 8. Add AcraServer public key to config/secrets.yml
 To proceed with integrating Acra into your Rails app, you need to add the AcraServer public key into your [rubygems.org/config/secrets.yml file](https://github.com/rubygems/rubygems.org/blob/master/config/secrets.yml), like this:       
