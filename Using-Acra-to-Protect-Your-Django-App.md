@@ -162,11 +162,11 @@ Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraConnector’s key 
 
 Upon launch with the default settings, AcraConnector will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
 
-    bin/acra-connector --acra_host=127.0.0.1 --client_id=yourID -v
+    bin/acra-connector --acraserver_connection_host=127.0.0.1 --client_id=yourID -v
 
 Let’s change the port AcraConnector is listening on:
 
-    $GOPATH/bin/acra-connector --client_id=client_name --acra_host=acra.server.host --port=5432
+    $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --port=5432
 
 Now AcraConnector will be listening on port **5432** (your custom port).
 This is important if you want the launch of AcraConnector to be transparent for the app (if your app connected to PostgreSQL on **5432**).
