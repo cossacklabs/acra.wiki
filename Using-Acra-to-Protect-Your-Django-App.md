@@ -87,7 +87,7 @@ It’s preferable to build the keygenerator and generate the keys on the machine
 
 Here `yourID`  is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
 
-The generator will generate and place 6 keys into the .acrakeys directory (you can change this with `--output` argument):
+The generator will generate and place 6 keys into the .acrakeys directory (you can change this with `--keys_output_dir` argument):
 
     .acrakeys/yourID
     .acrakeys/yourID.pub
@@ -158,7 +158,7 @@ Install AcraConnector:
 
     go get github.com/cossacklabs/acra/cmd/acra-connector
 
-Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraConnector’s key folder (`.acrakeys` or anything you chose in `--output`). AcraConnector’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
+Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraConnector’s key folder (`.acrakeys` or anything you chose in `--keys_output_dir`). AcraConnector’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
 
 Upon launch with the default settings, AcraConnector will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
 

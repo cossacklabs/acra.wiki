@@ -45,7 +45,7 @@ $GOPATH/bin/acra-keymaker --client_id=someid
 Carry out these operations on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
 
 The generator will generate and place 6 keys to the .acrakeys directory (you can change 
-this with `--output` argument):
+this with `--keys_output_dir` argument):
 
 ```
 .acrakeys/someid
@@ -71,6 +71,6 @@ Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's funct
 
 If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra-keymaker`:
 
-- `--acra-server` - generates AcraServer transport keypair,
-- `--acra-connector` - generates AcraConnector transport keypair,
-- `--storage` - generates data storage keypair to be split between AcraServer and AcraWriter.
+- `--generate_acraserver_keys` - generates AcraServer transport keypair,
+- `--generate_acraconnector_keys` - generates AcraConnector transport keypair,
+- `--generate_acrawriter_keys` - generates data storage keypair to be split between AcraServer and AcraWriter.
