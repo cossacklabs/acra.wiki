@@ -50,34 +50,6 @@ It's base64 encoded poison record that you should decode and insert into your da
 
 It is best to keep this utility and the corresponding keys on AcraServer.
 
-### Using poison records with zones
-
-If you're using zones, before running poison record generator you should add zone first:
-
-```
-go get github.com/cossacklabs/acra/cmd/acra-addzone
-./acra-addzone
-{"id":"ZXChVYmCtQgasDlqtrz","public_key":"VUVDMgAAAC3e8NhhAjK+wyOntdyqlPg3c89Vu5z3JskxuxgAQVynNOLnel4c"}
-```
-
-Save decoded from base64 public key in file (for example ZXChVYmCtQgasDlqtrz.pub). For example:
-
-```
-echo VUVDMgAAAC3e8NhhAjK+wyOntdyqlPg3c89Vu5z3JskxuxgAQVynNOLnel4c | base64 --decode > ZXChVYmCtQgasDlqtrz.pub
-```
-
-Create poison record using zone public key
-```
-go build acra-poisonrecordmaker
-[acra]$ ./acra-poisonrecordmaker -acra_public=/path/to/ZXChVYmCtQgasDlqtrz.pub
-```
-
-Your output you will look something like this:
-```
-hSD7VUVDMgAAAC0GPZUAAtxiVBj7+LzTz5+qDQLuIF4MNIPpvuNOoGx5pMFHSmSRICcEJlQAAAAAAQFADAAAABAAAAAgAAAA+HNqMryNiASoXhFJdmkDieAWlfjBN7sOBbj4s96uS0i2PnKT9I9powzVn4CfHzFuCSNJceusSDV14GO1dwAAAAAAAAAAAQFADAAAABAAAABLAAAAofsRDZjjbVuC6pELSJEKLYoKEpYFk6xPQDKQLVFocUgTMM9gVPtKKVkr4AFH2lBTbG3+7+3b9Ebrczl8VLScsF2HDfOFQ2Oo0eUVJ+5d82SSTFmTjJEVOJ+XgXXRyI5bQamIwoYEhA==
-```
-It's base64 encoded poison record that you should decode and insert into your data in the database as binary data.
-
 
 ## Controlling AcraServer's behaviour with poison records
 
@@ -86,19 +58,19 @@ Poison records are useful signals for controlling the system's behaviour. With t
 * Perform a shut-down if a poison record is detected:
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonshutdown
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poison_shutdown_enable
 ```
 
 * Run a script if a poison record is matched in the input stream:
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonscript=/path/to/file
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poison_run_script_file=/path/to/file
 ```
 
 * Perform a shut-down and run a script: 
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --poisonscript=/path/to/file --poisonshutdown
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --poison_run_script_file=/path/to/file --poison_shutdown_enable
 ```
 
 ## Additional notes
