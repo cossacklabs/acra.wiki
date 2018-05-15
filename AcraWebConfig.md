@@ -44,7 +44,7 @@ $GOPATH/bin/acra-authmanager --remove --user=<user>
   
 Encrypted user/password-storage is stored in ```config/auth.keys```, use `--file` to change this.
   
-> Note: We encrypt auth the storage with .acrakeys/auth_key that is auto-generated at the first run of acra-authmanager. It can be recreated manually through ```$GOPATH/bin/acra-authmanager --basicauth```. Be careful as this will discard the old storage file and you will need to setup the users/passwords again!
+> Note: We encrypt auth the storage with .acrakeys/auth_key that is auto-generated at the first run of acra-authmanager.
 
 ### Usage    
 Open the AcraWebConfig HTTP endpoint in your browser.
