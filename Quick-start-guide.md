@@ -151,11 +151,11 @@ You can also run with the options from config. You can copy the example config
 `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`) or generate it yourself:
 
 ```
-$GOPATH/bin/acra-server --dumpconfig --config=acra-server.conf
+$GOPATH/bin/acra-server --dump_config --config_file=acra-server.conf
 ```
 Also run:
 ```
-$GOPATH/bin/acra-server --config=acra-server.conf
+$GOPATH/bin/acra-server --config_file=acra-server.conf
 ```
 
 #### Logging
@@ -183,7 +183,7 @@ AcraServer listens to port 9393 by default.
 #### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --escape_bytea
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --pgsql_escape_bytea
 ```
 
 Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is present by default during install.

@@ -133,7 +133,7 @@ Or generate the config yourself:
 
 And run:
     
-    $GOPATH/bin/acra-server --config=acra-server.conf
+    $GOPATH/bin/acra-server --config_file=acra-server.conf
 
 Proper logging is set with:
 
@@ -187,7 +187,7 @@ If you want, you can generate an example config yourself. Use:
 
 And run:
 
-    $GOPATH/bin/acra-connector --config=acra-connector.conf
+    $GOPATH/bin/acra-connector --config_file=acra-connector.conf
 
 These instructions should be enough to get you up and running with AcraConnector, and you can proceed to the actual integration of Acra into a Rails app. For more advanced ways of setting up and launching AcraConnector, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
 

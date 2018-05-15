@@ -60,7 +60,7 @@ In this tutorial, we assume that you have a fully operational [PostgreSQL](https
 It’s also crucial that you have libssl-dev installed with libcrypto.so in `$PATH` before proceeding. 
 
 > Note that before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is used by default. If your PostgreSQL uses `escape_bytea`, set this parameter during the installation process using the following command:
-`$GOPATH/bin/acra-server --db_host=127.0.0.1 --escape_bytea`
+`$GOPATH/bin/acra-server --db_host=127.0.0.1 --pgsql_escape_bytea`
 
 This might seem daunting, but in reality, Acra is easy to install. Let’s go!
 
@@ -131,7 +131,7 @@ Or generate the config yourself:
 
 and run:
     
-    $GOPATH/bin/acra-server --config=acra-server.conf
+    $GOPATH/bin/acra-server --config_file=acra-server.conf
 
 Proper logging is set with:
 
@@ -185,7 +185,7 @@ If you want, you can generate an example config yourself. Use:
 
 And run:
 
-    $GOPATH/bin/acra-connector --config=acra-connector.conf
+    $GOPATH/bin/acra-connector --config_file=acra-connector.conf
 
 These instructions should be enough to get you up and running with AcraConnector, and you can proceed to the actual integration of Acra into a Django web app. For more advanced ways of setting up and launching AcraConnector, you can visit our dedicated [GitHub Wiki page](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
 
