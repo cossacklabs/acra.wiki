@@ -137,7 +137,8 @@ export ACRA_MASTER_KEY=`cat master.key | base64`
 ``` 
 * Create a folder for public keys:    
 ```    
-/path/to/public/keys, chmod o+rw /path/to/public/keys
+mkdir /path/to/public/keys
+chmod o+rw /path/to/public/keys
 ```          
 * Generate transport keys for AcraServer:
 ```
