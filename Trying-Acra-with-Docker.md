@@ -163,10 +163,7 @@ Before running `examples/python/*.py`, please perform these initial steps:
 ```bash
 python3 -m venv acra_env
 source acra_env/bin/activate
-cd wrappers/python
 pip install -U pip
-python setup.py install
-cd -
 pip install -r examples/python/requirements.txt
 ```
 

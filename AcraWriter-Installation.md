@@ -34,9 +34,7 @@ cd acra
 
 ```bash
 sudo apt install python-pip
-cd wrappers/python
-# sudo if you want install globally
-python setup.py install
+pip install acrawriter
 ```
 
 ## Testing
