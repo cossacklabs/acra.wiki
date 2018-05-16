@@ -83,20 +83,35 @@ and set your `$GOPATH` to the place where you will store the code.
 
 It’s preferable to build the keygenerator and generate the keys on the machine that’s going to host AcraServer. This is the secure way to deal with the keys, as according to Acra’s threat model, we expect that any data stored outside of AcraServer can be compromised.  Which is why we strongly advise against using all the components of Acra on a single machine (i.e. with the help of Docker containers) for anything more serious than testing and tinkering. 
 
-### Step 4. Generate the transport and storage keys:
+### Step 4. Generate the transport, storage keys, and master key
+Generate master key for AcraServer:
+```
+$GOPATH/bin/acra_genkeys --master_key=master.key    
+``` 
 
-    $GOPATH/bin/acra_genkeys --client_id=yourID
+Export the key to the environment variable in `base64` format:
+```
+export ACRA_MASTER_KEY=`cat master.key | base64`
+```
+Generate transport keys for AcraServer:
+```
+$GOPATH/bin/acra_genkeys --client_id=yourID --output_public=/path/to/public/keys --acraserver
+```
 
-Here `yourID`  is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
+Generate storage keys for AcraWriter:
+```
+$GOPATH/bin/acra_genkeys --client_id=yourID --output_public=/path/to/public/keys --storage
+```
 
-The generator will generate and place 6 keys into the .acrakeys directory (you can change this with `--output` argument):
+```
+.acrakeys/yourID_server
+.acrakeys/yourID_server.pub
+.acrakeys/yourID_storage
+.acrakeys/yourID_storage.pub
+```
+Here `yourID` is a placeholder for the ID name of your choice. You’re allowed to use 5-256 symbols (inclusively) that include Latin symbols, numbers, “-” (minus symbol), “_” (underscore), and “ ” (space).
 
-    .acrakeys/yourID
-    .acrakeys/yourID.pub
-    .acrakeys/yourID_server
-    .acrakeys/yourID_server.pub
-    .acrakeys/yourID_storage
-    .acrakeys/yourID_storage.pub
+The generator will generate and place the keys into the .acrakeys directory (you can change this with `--output` argument).
 
 For a few minutes, let the keys rest where they are - they will be necessary after you have installed AcraServer, AcraProxy, and AcraWriter (visit our [Wiki](https://github.com/cossacklabs/acra/wiki) if you’d like to read more about the [keys](https://github.com/cossacklabs/acra/wiki/Key-Management)).
 
@@ -116,6 +131,29 @@ Now build AcraServer:
 AcraServer should have AcraProxy's public transport key,  and  Acra Server's public transport key must be given to AcraProxy.This is necessary for accepting connections via Secure Session from clients.
 
 Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraProxy and AcraWriter keys are the same).
+
+Before launching AcraServer, you need to perform a number of steps.
+* Generate a master key in the `base 64` format:      
+```
+export ACRA_MASTER_KEY=`cat master.key | base64`
+``` 
+* Create a folder for public keys:    
+```    
+mkdir /path/to/public/keys
+chmod o+rw /path/to/public/keys
+```          
+* Generate transport keys for AcraServer:
+```
+$GOPATH/bin/acra_genkeys --client_id=yourID --output_public=/path/to/public/keys --acraserver    
+```    
+* Generate storage keys for one client:
+```
+acra_genkeys --storage --client_id=yourID --output_public=/path/to/public/keys
+```    
+* Copy the proxy key into the Acra's folder ()this step should be performed after the AcraProxy keys are generated):
+```
+cp /path/to/public/keys/client.pub .acrakeys/
+```
 
 Launch AcraServer with:
 
@@ -161,6 +199,30 @@ Install AcraProxy:
     go get github.com/cossacklabs/acra/cmd/acraproxy
 
 Put `.acrakeys/yourID` + `.acrakeys/yourID_server.pub` to AcraProxy’s key folder (`.acrakeys` or anything you chose in `--output`). AcraProxy’s own public key should already have been given to AcraServer to establish [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) connection. Pre-shared public keys enforce maximum secrecy and easy-to-manage authentication, and - as you can see - require minimal intervention on your side or into your code for successful implementation.
+
+Next, you need to:
+* Create a user for AcraProxy:
+```
+sudo useradd -m acraserver
+sudo su acraserver
+cd ~/
+export GOPATH=`pwd`
+```    
+* Generate a master key:     
+```
+$GOPATH/bin/acra_genkeys --master_key=master.key
+```     
+* Export the master key in the `base64` format:
+```
+export ACRA_MASTER_KEY=`cat master.key | base64`
+```          
+* Generate AcraProxy's key and a public key into a shared folder.    
+* Copy the AcraProxy's key into the AcraProxy's key:
+```
+cp /path/to/public/keys/client_server.pub .acrakeys/
+```
+
+Now you can initialise AcraServer.
 
 Upon launch with the default settings, AcraProxy will start listening on port 9494 and will attempt to connect to AcraServer on port 9393. To initialise, use:
 
@@ -338,7 +400,7 @@ Generate the keys:
 
 And start AcraServer, Acraproxy, and PostgreSQL in separate Docker containers:
 
-    docker-compose -f docker/docker-compose.yml up -d
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-proxy.yml up -d
 
 - `-f`  use specified docker-compose.yml file
 - `-d`  run in background
@@ -387,7 +449,7 @@ Now the data is encrypted and you see it. Acra is working!
 ### Using Acra in Docker with Zones:
 Shut down the previous active Docker containers before proceeding with this method! Use:
 
-    docker-compose -f docker/docker-compose.yml down
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-proxy.yml down
 
 Use this .yml file to start AcraServer that supports Zones:
   
