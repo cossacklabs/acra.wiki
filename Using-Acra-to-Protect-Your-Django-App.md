@@ -127,7 +127,7 @@ or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`)
 
 Or generate the config yourself:
 
-    $GOPATH/bin/acra-server --dumpflags > acra-server.conf
+    $GOPATH/bin/acra-server --dump_config > acra-server.conf
 
 and run:
     
@@ -143,7 +143,7 @@ You’ll also need an explicit server_id that is used as an identifier for Secur
 
 If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraConnector using:
 
-    $GOPATH/bin/acra-connector.go --acra_id=server_id_name_of_your_choice
+    $GOPATH/bin/acra-connector.go --acraserver_securesession_id=server_id_name_of_your_choice
 
 By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraConnector further in this tutorial) if there is a need:
 
@@ -181,7 +181,7 @@ or from:
 
 If you want, you can generate an example config yourself. Use: 
 
-    $GOPATH/bin/acra-connector --dumpflags > acra-connector.conf
+    $GOPATH/bin/acra-connector --dump_config > acra-connector.conf
 
 And run:
 
@@ -308,7 +308,7 @@ To test your Acra setup:
 
 To test the work of Acra on your DjangoProject web app, launch it locally, and go to 127.0.0.1:8000/admin/. Add a new `Entry` post or a new `IndividualMember` and make sure that everything is displayed correctly in the list of objects. Then connect to the database and see for yourself that the data from the table has turned into unintelligible encrypted text - use:
 
-    psql -h127.0.0.1 -p 5432 -U postgres --dbname=djangoproject -c "select * from blog_entry;" 
+    psql -h127.0.0.1 -p 5432 -U test --dbname=djangoproject -c "select * from blog_entry;" 
 
 >Note: AcraConnector must listen on 5432.
 
@@ -338,12 +338,12 @@ Generate the keys:
 
 And start AcraServer, AcraConnector, and PostgreSQL in separate Docker containers:
 
-    docker-compose -f docker/docker-compose.yml up -d
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector.yml.yml up -d
 
-- `-f`  use specified docker-compose.yml file
+- `-f`  use specified docker-compose*.yml file
 - `-d`  run in background
 
-After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraConnector that forwards port 9494.
+After executing this command, you will have a running PostgreSQL with `test:test` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraConnector that forwards port 9494.
 
 > Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port.
 
@@ -358,27 +358,27 @@ pip install -r examples/python/requirements.txt
 ```
 Create a database:
 
-    echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres
+    echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U test
 
-You’ll be asked to input the password for PostgreSQL (`postgres`) and you’re ready to proceed.
+You’ll be asked to input the password for PostgreSQL (`test`) and you’re ready to proceed.
 
 ### Using Acra in Docker Without Implementing Zones:
 Let’s print  the contents of the database: 
 
-    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --print
 
 You should see nothing because there is no data in the database. But let’s add something:
 
 ```
-python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --data="data1"
 
-python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data2"
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --data="data2"
 ```
 
 And let’s try printing now:
 
 ```
-python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --print
 ```
 
 You will see an unreadable mishmash of numbers and letters - something like this: 
@@ -387,35 +387,35 @@ You will see an unreadable mishmash of numbers and letters - something like this
 
 To make sure that the data is really encrypted, you can connect directly to the database and make pure select in the PostgreSQL terminal:
 
-     echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
+     echo "select * from test_example_without_zone" | psql -h127.0.0.1 -p5432 -Utest acra
 
 Now the data is encrypted and you know it. Let's read the data through AcraConnector by specifying port 9494 instead of 5432:
 
-    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+    python examples/python/example_without_zone.py --public_key=.acrakeys/client_storage.pub --db_user=test --db_password=test --host=127.0.0.1 --port=9494 --print
 
 You will see the decrypted data via Acra in the `data` column, i.e. `b'data1'`. Acra is working!
 
 ### Using Acra in Docker with Zones:
 Shut down the previous active Docker containers before proceeding with this method! Use:
 
-    docker-compose -f docker/docker-compose.yml down
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector.yml down
 
 Use this .yml file to start AcraServer that supports Zones:
   
-    docker-compose -f docker/docker-compose-with-zones.yml up -d
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector_zonemode.yml up -d
 
 This command is similar to the command used for starting AcraServer without the support of Zones, but now AcraServer will also forward port 9191, which should be used for requests to HTTP API (adding Zones).
 
 Create the database:     
-    `echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U postgres`
+    `echo "create database acra with encoding utf8;" | psql -h 127.0.0.1 -p 5432 -U test`
 
 Print the data contained in the database:
 
-    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+    python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --print
 
 Just like in the example above (using Docker with Acra without Zones), the command should print nothing, but let’s now add some data by running a Python script `example_with_zone.py` for that:
 
-    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --data="data1"
+    python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --data="data1"
 
 The script will print:
 
@@ -430,7 +430,7 @@ It made a request to HTTP API of AcraServer through AcraConnector to add a new Z
 If we print the data now, we will see something like this:
 
 ```
-python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=5432 --print
+python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=5432 --print
 id  - zone - data -   raw_data
 92075 - b'without zone' - b'""""""""UEC2\x00\x00\x00-E\xf90\x93\x031]\xb8\xd9\x04\xf3\xc1R\x95U1sd\xcd\xe6\xca\xef4\x14K.\xd3\xa7\xbb\x8d\x80\x18\x84v4o\x1d \'\x04&T\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00 \x00\x00\x00Ri\xf0,\x91\xe8\xb3Y\x861\xaend\x10\x89t\xe3\xa6\x8e\xe3\xbf8+."\x17\xd2s\xd3\xc4m\xa5\xbf+\xce\x85G9\xca\x15\x01X\xd3\x87;$2\xed\xd5\xca7\xec!\x07\xcb\xee\xd9\xd7\xd8Y1\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01@\x0c\x00\x00\x00\x10\x00\x00\x00\x05\x00\x00\x00\x9f\xd0\x1f\x7fkZ\xaah\xb9\xe2s\x15\xwj2\x0b[o\r\x01\xcf\xacC\xdbt\x86\xae\xd4\xb2\xb8' - (zone: DDDDDDDDmufclpqHJfnTDJZW) - data1
 ```
@@ -439,13 +439,13 @@ Here `b'without zone'` is a hardcoded string in example script for demonstrating
 
 Now let’s try to print what’s happening on port 9494 (used by AcraConnector):
 
-    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print
+    python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=9494 --print
 
 Nothing will happen because now AcraServer fails to match Zone ID and it doesn’t decrypt the data. All the logging happens on AcraServer only. This needs to be done to make sure that attackers are unable to figure out what exactly is wrong with their attempts at performing decryption. 
 
 With a correct Zone ID and AcraConnector listening on port 9494 everything will work correctly (use your own Zone ID, it must be different from the one provided in the example below):
 
-    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
+    python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDmufclpqHJfnTDJZW
 
 Now we’ll be able to see the decrypted data:
 
@@ -457,11 +457,11 @@ id  - zone - data -   raw_data
 
 Let’s see how the data is stored in the database:
 
-    echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Upostgres acra
+    echo "select * from test_example_with_zone" | psql -h127.0.0.1 -p5432 -Utest acra
 
 And if we try to print the data with incorrect Zone ID through AcraConnector, we’ll see that AcraServer didn’t decrypt it and passed the data as is:
 
-    python examples/python/example_with_zone.py --db_user=postgres --db_password=postgres --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
+    python examples/python/example_with_zone.py --db_user=test --db_password=test --host=127.0.0.1 --port=9494 --print --zone_id=DDDDDDDDINCORRECTZONEIDW
 
 Congratulations! Acra is now working with Zones! 
 

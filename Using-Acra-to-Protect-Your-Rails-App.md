@@ -129,7 +129,7 @@ or from `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`)
 
 Or generate the config yourself:
 
-    $GOPATH/bin/acra-server --dumpflags > acra-server.conf
+    $GOPATH/bin/acra-server --dump_config > acra-server.conf
 
 And run:
     
@@ -145,7 +145,7 @@ You’ll also need an explicit server_id that is used as an identifier for Secur
 
 If you changed the server ID to some server_id_name_of_your_choice, specify this ID for AcraConnector using:
 
-    $GOPATH/bin/acra-connector.go --acra_id=server_id_name_of_your_choice
+    $GOPATH/bin/acra-connector.go --acraserver_securesession_id=server_id_name_of_your_choice
 
 By default, AcraServer listens on port 9393, but you can set a custom port (just don’t forget to follow the instructions on specifying a custom port for AcraConnector further in this tutorial) if there is a need:
 
@@ -183,7 +183,7 @@ Or from:
 
 If you want, you can generate an example config yourself. Use: 
 
-    $GOPATH/bin/acra-connector --dumpflags > acra-connector.conf
+    $GOPATH/bin/acra-connector --dump_config > acra-connector.conf
 
 And run:
 
@@ -202,7 +202,7 @@ To protect similar fields in your own gems, you need to start with cloning the [
    
     git clone https://github.com/rubygems/rubygems.org.git
 
-Visit your local [RubyGems sign up page](http://127.0.0.1:3000/users/new) and register with your email address, username, and a password. After the registration, verify your email using the following command: `psql -h127.0.0.1 --dbname=acra -Upostgres -c 'update users set email_confirmed=TRUE where id = (select max(id) from users);'`
+Visit your local [RubyGems sign up page](http://127.0.0.1:3000/users/new) and register with your email address, username, and a password. After the registration, verify your email using the following command: `psql -h127.0.0.1 --dbname=acra -Utest -c 'update users set email_confirmed=TRUE where id = (select max(id) from users);'`
 
 
 AcraWriter comes into play next. It is basically [Themis](https://www.github.com/cossacklabs/themis) that is generating AcraStructs with the keys you've made available to AcraWriter. You can encrypt your sensitive data by generating AcraStructs with AcraWriter anywhere in your app. AcraWriter can be used whenever you need to encrypt sensitive records (in our case - gem descriptions). Install AcraWriter:    
@@ -365,12 +365,12 @@ Generate the keys:
 
 And start AcraServer, AcraConnector, and PostgreSQL in separate Docker containers:
 
-    docker-compose -f docker/docker-compose.yml up -d
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector.yml up -d
 
-- `-f`  use specified docker-compose.yml file
+- `-f`  use specified docker-compose*.yml file
 - `-d`  run in background
 
-After executing this command, you will have a running PostgreSQL with `postgres:postgres` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraConnector that forwards port 9494.
+After executing this command, you will have a running PostgreSQL with `test:test` `user:password` with forwarded 5432 port, AcraServer with keys that you generated above, and AcraConnector that forwards port 9494.
 
 > Don’t forget to stop your local PostgreSQL if you run it before launching the Docker with PostgreSQL in a container or you’ll get an error from 2 instances of an application trying to listen on the same port.
 
@@ -384,25 +384,25 @@ Install the example application dependencies:
  
 Create a database:
 
-    psql -h127.0.0.1 -U postgres -c "create database acra with encoding 'utf8'";
+    psql -h127.0.0.1 -U test -c "create database acra with encoding 'utf8'";
  
 >Note - either name your database gemcutter_development (to follow the [default rubygems practice](https://github.com/rubygems/rubygems.org/blob/master/config/database.yml.example#L3) or come up with a custom name - in this case the custom name is `acra`. Don’t forget to change the database name in the   
 config/database.yml file afterwards. Use this database name in all the following commands below.
 
-You’ll be asked to input the password for PostgreSQL (postgres) and you’re ready to proceed. Copy the keys that we generated previously:
+You’ll be asked to input the password for PostgreSQL (test) and you’re ready to proceed. Copy the keys that we generated previously:
  
     cp -r ../../.acrakeys
     ruby example.rb
  
 To test that the database contains only encrypted data, use:
  
-    psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test"
+    psql -h127.0.0.1 -Utest --dbname=acra -c "select * from test"
  
 It will return the data in an encrypted form:
 
 `    data | raw_data
     FXIYCZZT | FXIYCZZT
-    psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test"
+    psql -h127.0.0.1 -Utest --dbname=acra -c "select * from test"
     id | data | raw_data
      28215 | 
 \x2222222222222222554543320000002d0950cb9003c7809eb6371e3bf0609821119b3340cd9e06168f10613d9859773cba97d9c9ca2027042654000000000101400c0000001000000020000000328887e
@@ -414,14 +414,14 @@ Now the data is encrypted and you see it. Acra is working!
 ### Using Acra in Docker with Zones:
 Shut down the previous active Docker containers before proceeding with this method! Use:
 
-    docker-compose -f docker/docker-compose.yml down
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector.yml down
 
 Use this .yml file to start AcraServer that supports Zones:
   
-    docker-compose -f docker/docker-compose-with-zones.yml up -d
+    docker-compose -f docker/docker-compose.pgsql-nossl-server-ssession-connector_zonemode.yml up -d
 
 Create the database in a new container:
-    psql -h127.0.0.1 -U postgres -c "create database acra with encoding 'utf8'";
+    psql -h127.0.0.1 -U test -c "create database acra with encoding 'utf8'";
  
 > By default, AcraConnector will listen on port 5432.
  
@@ -449,7 +449,7 @@ The output will be:
 
 And finally let’s test that the database only contains encrypted data:
 
-    psql -h127.0.0.1 -Upostgres --dbname=acra -c "select * from test2"
+    psql -h127.0.0.1 -Utest --dbname=acra -c "select * from test2"
 
 `id| zone |data | raw_data 
 45387 | \x444444444444444464776a7a4b545a794b6e497072486463 | \x2222222222222222554543320000002de7f416d202f70fcae099312ce72ce603d4ed7129cb3f2aca484c572c19a03e81e90a907d5420
