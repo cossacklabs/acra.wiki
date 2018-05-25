@@ -413,7 +413,7 @@ By default, Docker will create 3 containers with the following names: `docker_ac
 Install the example application dependencies:
 
 ```
-virtualenv --python3=python acra_env
+virtualenv --python=python3 acra_env
 source acra_env/bin/activate
 pip install -r examples/python/requirements.txt 
 ```
