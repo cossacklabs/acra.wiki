@@ -1,0 +1,1 @@
+The migration guide of moving from Acra `0.77.0` to Acra `0.80.0`.
