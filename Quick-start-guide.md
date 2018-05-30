@@ -151,11 +151,11 @@ You can also run with the options from config. You can copy the example config
 `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.conf`) or generate it yourself:
 
 ```
-$GOPATH/bin/acra-server --dumpconfig --config=acra-server.conf
+$GOPATH/bin/acra-server --dump_config --config_file=acra-server.conf
 ```
 Also run:
 ```
-$GOPATH/bin/acra-server --config=acra-server.conf
+$GOPATH/bin/acra-server --config_file=acra-server.conf
 ```
 
 #### Logging
@@ -175,7 +175,7 @@ It is used as an identifier for Secure Session between AcraConnector and AcraSer
 #### Listen on a custom port:
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --port=3000
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --incoming_connection_port=3000
 ```
 
 AcraServer listens to port 9393 by default.
@@ -183,7 +183,7 @@ AcraServer listens to port 9393 by default.
 #### Switch PostgreSQL driver to `escape_bytea` (`hex` mode by default)
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --escape_bytea
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --pgsql_escape_bytea
 ```
 
 Before PostgreSQL 9, only `escape_bytea` mode was present. Now the `hex` mode is present by default during install.
@@ -211,7 +211,7 @@ Put `someid` and `someid_server.pub` keys into .acrakeys directory for AcraConne
 
 ### Running AcraConnector
 ```
-bin/acra-connector --acra_host=127.0.0.1 --client_id=someid -v
+$GOPATH/bin/acra-connector --acraserver_connection_host=127.0.0.1 --client_id=someid -v
 ```
 
 If you see error message similar to `"Configuration error: AcraConnector private key .acrakeys/someid doesn't exists"`, it means that you haven't generated keys or keys are place in a wrong folder, please return to the [Key Generation step](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#build-the-key-generator-and-generate-keys).

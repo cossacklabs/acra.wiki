@@ -13,19 +13,16 @@ You may browse the modified repository [here](https://github.com/cossacklabs/rub
 git clone https://github.com/rubygems/rubygems.org.git
 ```
 ## Step 2. Install AcraWriter
-[AcraWriter installation how-to](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#ruby)
+```
+gem install acrawriter
+```
 
 ## Step 2.1 Install activerecord_acrawriter
 This gem adds a new type to Active Record for transparent encryption
 
 *Note: works only with Ruby > 2.2 because that is a requirement of Active Record*
 ```
-sudo apt install ruby ruby-dev
-git clone https://github.com/cossacklabs/acra.git
-cd acra/wrappers/ruby/activerecord_acrawriter
-gem build activerecord_acrawriter.gemspec
-gem install --user-install activerecord_acrawriter-1.0.0.gem
-cd -
+gem install activerecord_acrawriter
 ```
 
 ## Step 3. Add AcraServer public key to config/secrets.yml

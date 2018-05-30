@@ -4,9 +4,9 @@
 
 > Note: AcraCensor currently only supports MySQL. The support for PostgreSQL is coming soon!   
 
-AcraCensor is a separate firewall module for Acra. It can be found in [acra/acracensor](https://github.com/cossacklabs/acra/tree/master/acracensor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcracensorInterface` and its implementation is called AcraCensor`. AcraCensor works as a part of AcraServer. 
+AcraCensor is a separate firewall module for Acra. It can be found in [acra/acra-censor](https://github.com/cossacklabs/acra/tree/master/acra-censor) in the folder structure of the [Acra GitHub repository](https://github.com/cossacklabs/acra/). The main interface of AcraCensor is called `AcraCensorInterface` and its implementation is called `AcraCensor`. AcraCensor works as a part of AcraServer. 
 
-To start AcraCensor, you need to set path to Censor's configuration file using `--censor_config` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy - `configs/acra_censor.example.yaml`. You can use this example config as a template for your own, using the database of your choice.
+To start AcraCensor, you need to set path to Censor's configuration file using `--acracensor_config_file` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based on the security policy – [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml). You can use this example config as a template for your own, using the database of your choice.
 
 Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works) documentation page if you have problems with passing configuration parameters.
 
@@ -42,7 +42,14 @@ Rules work in the following manner: when a query addressing the database is chec
 
 Query type restriction applies: only the `SELECT` type is allowed. The rest of the queries are still not supported. 
 
-## Logger
+## QueryCapture
 
-AcraCensor has an additional logger feature. The logger allows registering all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. 
-The logger is activated by setting its name in the [yaml config file for AcraCensor](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml): `-handler: logger` and set the path to the file: `filepath: <path_to_file>`.
+The QueryCapture logger is part of AcraCensor, it registers all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as input to whitelist/blacklist configurations.
+To activate QueryCapture logger you should create AcraCensor configuration file (see example [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)), define `query_capture` as handler, and set path to log file like this (AcraCensor will create log file itself)).
+
+```
+handler: query_capture
+filepath: <path_to_file>
+```
+
+Don't forget to enable AcraCensor: set path to `acra-censor.yaml` in the [AcraServer configuration file](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml).

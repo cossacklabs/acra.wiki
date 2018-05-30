@@ -49,7 +49,7 @@ Due to the deep integration of Acra into the application's data flow, Acra can d
 - Connections to AcraConnector,
 - AcraServer listener,
 - Requests to AcraServer,
-- Database responses via Acra Server,
+- Database responses via AcraServer,
 - Data content coming from the AcraWriter-Database-AcraServer roundtrip.
 
 Currently, we've implemented the first few sample triggers to outline the methodology: 
@@ -68,4 +68,4 @@ By differentiating the sensitive data via [Zones](https://github.com/cossacklabs
 - Zone keys are used for encrypting the AcraStruct's RK section. In this case, AcraServer will only be able to pick the right key and decrypt the data by knowing the correct zone. This limits the leak scope for every private key, even if AcraServer is partially compromised.
 - Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
-Zone data is supplied to an app via json (i.e. {"id": "...", "public_key": "..."}) from [[http api | AcraConnector-and-AcraWriter]] or [[console utility | AcraConnector-and-AcraWriter ]].
+Zone data is supplied to an app via JSON (i.e. `{"id": "...", "public_key": "..."}`) from [HTTP api](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) or [console utility](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).

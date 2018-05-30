@@ -34,9 +34,7 @@ cd acra
 
 ```bash
 sudo apt install python-pip
-cd wrappers/python
-# sudo if you want install globally
-python setup.py install
+pip install acrawriter
 ```
 
 ## Testing
@@ -61,10 +59,7 @@ Output
 ## Installation
 
 ```bash
-sudo apt install ruby ruby-dev
-cd wrappers/ruby/acrawriter
-gem build acrawriter.gemspec
-gem install --user-install acrawriter-1.0.0.gem
+gem install acrawriter
 ```
 ## Test
 ```bash

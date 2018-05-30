@@ -20,7 +20,9 @@ Each Acra component has to have its own key folder (by default it is `.acrakeys`
 
 To generate the keys for AcraServer and AcraConnector:<br/>
 
-First thing is to generate `ACRA_MASTER_KEY`, that is used to encrypt and decrypt private keys for all other Acra components. There are two ways of doing it:
+First thing is to generate `ACRA_MASTER_KEY`, that is used to encrypt and decrypt private keys for all other Acra components. 
+
+There are two ways of doing it:
 
 1.1. You need to generate a 32-byte master key manually and assign it into the environment variable `ACRA_MASTER_KEY`, encoding it to `base64`, i.e.: 
 
@@ -32,7 +34,7 @@ OR
 
 1.2. Use `acra-keymaker` to generate master key into `master.key` file and assign it into the environment variable like this:
 ```
-$GOPATH/bin/acra-keymaker --master_key=master.key
+$GOPATH/bin/acra-keymaker --generate_master_key=master.key
 export ACRA_MASTER_KEY=`cat master.key | base64`
 ``` 
 
@@ -45,7 +47,7 @@ $GOPATH/bin/acra-keymaker --client_id=someid
 Carry out these operations on the machine with AcraServer to make sure that the private keys for Acra never leak outside from the server.
 
 The generator will generate and place 6 keys to the .acrakeys directory (you can change 
-this with `--output` argument):
+this with `--keys_output_dir` argument):
 
 ```
 .acrakeys/someid
@@ -71,6 +73,7 @@ Put `.acrakeys/someid_storage.pub` into any folder where your AcraWriter's funct
 
 If you want to update or re-generate only particular keys, it can be easily done via CLI parameters to `acra-keymaker`:
 
-- `--acra-server` - generates AcraServer transport keypair,
-- `--acra-connector` - generates AcraConnector transport keypair,
-- `--storage` - generates data storage keypair to be split between AcraServer and AcraWriter.
+- `--generate_acraserver_keys` - generates AcraServer transport keypair,
+- `--generate_acraconnector_keys` - generates AcraConnector transport keypair,
+- `--generate_acrawriter_keys` - generates data storage keypair to be split between AcraServer and AcraWriter.
+- `--generate_acrawebconfig_keys` - generates symetric key for AcraWebconfig's basic auth database (users database).

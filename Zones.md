@@ -19,7 +19,7 @@ If you extend the Zone concept to all Acra's behaviours, you'll see that a zonel
 For AcraServer to be actually able to decrypt something, your AcraStructs-generating code must be written with [Zones in mind](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter#client-side-with-zones).
 
 ```
-$GOPATH/bin/acra-server --db_host=127.0.0.1 --zonemode
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --zonemode_enable
 ```
 
 ## More information
