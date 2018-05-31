@@ -15,14 +15,14 @@
 
 **Using Acra**
 
-- [Client side: AcraProxy and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)
-- [Building AcraWriter for your language](https://github.com/cossacklabs/acra/wiki/Acrawriter-installation)
+- [Client side: AcraConnector and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)
+- [Building AcraWriter for your language](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
-- [AcraCensor — Acra’s firewall](https://github.com/cossacklabs/acra/wiki/acracensor)
-- [AcraConfigUI web server](https://github.com/cossacklabs/acra/wiki/AcraConfigUI)
+- [AcraCensor — Acra’s firewall](https://github.com/cossacklabs/acra/wiki/AcraCensor)
+- [AcraWebConfig web server](https://github.com/cossacklabs/acra/wiki/AcraWebConfig)
 - [Managing the keys](https://github.com/cossacklabs/acra/wiki/Key-Management)
 - [Analysing logs](https://github.com/cossacklabs/acra/wiki/Logging)
-- [Rolling back your database (Acra rollback)](https://github.com/cossacklabs/acra/wiki/Acra-rollback)
+- [Rolling back your database (Acra rollback)](https://github.com/cossacklabs/acra/wiki/AcraRollback)
 
 **Extras & Examples**
 

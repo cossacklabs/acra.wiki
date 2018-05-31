@@ -4,7 +4,7 @@ Acra is designed to provide optimal security model out of the box, as well as pr
 
 ### WholeCell vs InjectedCell 
 
-- `Injectedcell` (`--injectedcell` CLI parameter) can be used as a means of [security through obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity): you can hide AcraStruct in a large JPEG picture, and store it, thus increasing the complexity of locating the sensitive data. 
+- `Injectedcell` (`--acrastruct_injectedcell_enable` CLI parameter) can be used as a means of [security through obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity): you can hide AcraStruct in a large JPEG picture, and store it, thus increasing the complexity of locating the sensitive data. 
 
 ### Zones
 

@@ -79,7 +79,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 # Update database connection settings
-Now your app should connect to local AcraProxy. Run AcraProxy on the same port as before and change db_host/trac_db_host in your conf/secrets.conf to 127.0.0.1
+Now your app should connect to local AcraConnector. Run AcraConnector on the same port as before and change db_host/trac_db_host in your conf/secrets.conf to 127.0.0.1
 ```
 { 
   "secret_key": "xyz",

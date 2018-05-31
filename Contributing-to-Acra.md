@@ -14,5 +14,5 @@ If you'd like to participate in the core development more deeply, get in touch. 
 
 ### Getting in touch
 
-- Requests/bugfixes/queries should go through [Github Issues](https://github.com/cossacklabs/acra/issues).
+- Requests/bugfixes/queries should go through [GitHub Issues](https://github.com/cossacklabs/acra/issues).
 - To talk to the developer or business wing of Cossack Labs Limited, drop us an [email](mailto:info@cossacklabs.com).

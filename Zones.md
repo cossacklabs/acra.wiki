@@ -16,14 +16,14 @@ If you extend the Zone concept to all Acra's behaviours, you'll see that a zonel
 
 ## Running AcraServer in Zone mode
 
-For AcraServer to be actually able to decrypt something, your AcraStructs-generating code must be written with [Zones in mind](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter#client-side-with-zones).
+For AcraServer to be actually able to decrypt something, your AcraStructs-generating code must be written with [Zones in mind](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter#client-side-with-zones).
 
 ```
-$GOPATH/bin/acraserver --db_host=127.0.0.1 --zonemode
+$GOPATH/bin/acra-server --db_host=127.0.0.1 --zonemode_enable
 ```
 
 ## More information
 
 * [Data flow](Architecture-and-data-flow#data-flow-with-zones-reading-data): Simplified data flow for Zone-based encryption/decryption processes.
 * [Tuning Acra](Tuning-Acra): How Zones affect certain tuning strategies for increased performance / security. 
-* [Using Zones on client](AcraProxy-and-AcraWriter#client-side-with-zones): A practical how-to.
+* [Using Zones on client](AcraConnector-and-AcraWriter#client-side-with-zones): A practical how-to.

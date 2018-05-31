@@ -31,12 +31,12 @@ Read more details about [AcraStruct](https://github.com/cossacklabs/acra/wiki/Ac
 
 AcraStruct contains three meaningful bits of data:
 - [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem)-encrypted input with a random key RK.
-- [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)-encrypted RK, with AcraServer's Public Key (or Zone key - see Zones in [Client Side](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter) document) and one-time random Throwaway Private Key.
+- [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)-encrypted RK, with AcraServer's Public Key (or Zone key - see Zones in [Client Side](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter) document) and one-time random Throwaway Private Key.
 - Throwaway Public Key.
 
 AcraServer, upon receiving and detecting valid AcraStruct, is able to: 
 - Extract Throwaway Public Key (TPK);
-- Decrypt asymmetric envelope with TPK and Acra's Private Key (or [Zone key](https://github.com/cossacklabs/acra/wiki/AcraProxy-and-AcraWriter)); 
+- Decrypt asymmetric envelope with TPK and Acra's Private Key (or [Zone key](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter));
 - Extract Random Key RK for Secure Cell container out of a decrypted envelope;
 - Decrypt Secure Cell, extract payload;
 - Reconstruct database answer in such a way that AcraStruct is replaced by decrypted data. 
@@ -46,15 +46,15 @@ This, essentially, makes AcraServer the only place to have sufficient secrets to
 ### Guarantee 2: Detection and mitigation
 
 Due to the deep integration of Acra into the application's data flow, Acra can detect suspicious activity in a growing list of places:
-- Connections to AcraProxy,
+- Connections to AcraConnector,
 - AcraServer listener,
 - Requests to AcraServer,
-- Database responses via Acra Server,
+- Database responses via AcraServer,
 - Data content coming from the AcraWriter-Database-AcraServer roundtrip.
 
 Currently, we've implemented the first few sample triggers to outline the methodology: 
 - Attempts to extract whole tables with sensitive data by "poisoning" them with records that would never be selected unless SELECT * is used.
-- Inaccurate connection attempts to AcraProxy from the processes that don't match the expected conditions (if the users running AcraProxy / App itself are on the same VM / physical machine). Such expected conditions can be process names, name substrings, etc. 
+- Inaccurate connection attempts to AcraConnector from the processes that don't match the expected conditions (if the users running AcraConnector / App itself are on the same VM / physical machine). Such expected conditions can be process names, name substrings, etc.
 
 We plan to include more triggers into the future releases. 
 
@@ -68,4 +68,4 @@ By differentiating the sensitive data via [Zones](https://github.com/cossacklabs
 - Zone keys are used for encrypting the AcraStruct's RK section. In this case, AcraServer will only be able to pick the right key and decrypt the data by knowing the correct zone. This limits the leak scope for every private key, even if AcraServer is partially compromised.
 - Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
-Zone data is supplied to an app via json (i.e. {"id": "...", "public_key": "..."}) from [[http api | AcraProxy-and-AcraWriter]] or [[console utility | AcraProxy-and-AcraWriter ]].  
+Zone data is supplied to an app via JSON (i.e. `{"id": "...", "public_key": "..."}`) from [HTTP api](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) or [console utility](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
