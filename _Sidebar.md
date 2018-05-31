@@ -11,18 +11,20 @@
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
 - [Intrusion detection (Poison records)](https://github.com/cossacklabs/acra/wiki/Intrusion-detection)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
-- [Logging](https://github.com/cossacklabs/acra/wiki/Logging)
 
-**Using Acra**
+**Acra components**
 
 - [Client side: AcraConnector and AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)
 - [Building AcraWriter for your language](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation)
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [AcraCensor — Acra’s firewall](https://github.com/cossacklabs/acra/wiki/AcraCensor)
 - [AcraWebConfig web server](https://github.com/cossacklabs/acra/wiki/AcraWebConfig)
+
+**Using Acra**
 - [Managing the keys](https://github.com/cossacklabs/acra/wiki/Key-Management)
 - [Analysing logs](https://github.com/cossacklabs/acra/wiki/Logging)
-- [Rolling back your database (Acra rollback)](https://github.com/cossacklabs/acra/wiki/AcraRollback)
+- [Rolling back your database (AcraRollback)](https://github.com/cossacklabs/acra/wiki/AcraRollback)
+- [Migration Guide to latest Acra](https://github.com/cossacklabs/acra/wiki/Migration-guide)
 
 **Extras & Examples**
 
