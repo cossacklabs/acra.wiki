@@ -19,9 +19,9 @@ Acra design values simplicity as much as security. Reading the data should not r
 
 1. The application sends database request to AcraConnector (which pretends to be a database listener) using the standard PostgreSQL/MySQL protocol.
 2. AcraConnector sends that request to AcraServer using [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) (socket protection protocol).
-3. AcraServer sends a request to the database using the regular PostgreSQL/MySQL protocol and receives an answer. 
-4. If AcraServer detects the presence of AcraStruct while parsing the answer, AcraServer will attempt to decrypt it and replace AcraStruct with the resulting plaintext in the answer, adjusting the size of the answer. If decryption fails, AcraServer just forwards the answer as is.
-5. AcraServer returns the data to AcraConnector, which in turn returns it to the application as if it had come from the database itself.
+3. AcraServer sends a request to the database using the regular PostgreSQL/MySQL protocol and receives an answer. If this request is an SQL query, AcraServer checks with AcraCensor and blocks or allows the query to pass through depending on the AcraCensor settings.
+4. If AcraServer detects the presence of AcraStruct while parsing the answer, AcraServer will attempt to decrypt it and replace AcraStruct with the resulting plaintext in the answer, adjusting the size of the answer. If decryption fails, AcraServer just forwards the answer as is (in encrypted form).
+5. AcraServer returns the data to AcraConnector (with Secure Session), which in turn returns it to the application as if it had come from the database itself.
 
 ## Data flow: writing data
 
@@ -38,7 +38,7 @@ The beauty of Acra's design is that you don't need AcraServer and all its compon
 
 ## Data flow with zones: reading the data
 
-- During the request, the application has to include Zone ID explicitly somewhere in the request. 
+- During the request, the application has to include Zone ID explicitly somewhere  in the 'select' SQL query before the data that is to be decrypted.
 
 For example, `table1` with sensitive data is in the `data` column and Zone ID is equal to `client_id` (stored in the `client` column). To make AcraServer decrypt everything properly, you need SQL statement like: `SELECT client, data FROM table1;`. You can also store the identifier elsewhere, separately from the data, and include it in a request statement, i.e.: `SELECT '00fv8gIV41'::bytea, data from table1;`, where '00fv8gIV41' is zone/client ID. 
 
