@@ -130,7 +130,7 @@ AcraServer should have AcraConnector's public transport key,  and  Acra Server's
 
 Put `.acrakeys/yourID.pub` + `.acrakeys/yourID_server` + `.acrakeys/yourID_storage` into AcraServer’s key folder with proper permissions (folder 700, private keys 600 - permissions are assigned during the generation process, and permissions for AcraConnector and AcraWriter keys are the same).
 
-Before launching AcraServer, you need to perform the follwoing first (the keys for this were generated in Step 4.):
+Before launching AcraServer, you need to perform the following first (the keys for this were generated in Step 4.):
 
 /bin/bash $GOPATH/src/github.com/cossacklabs/acra/scripts/generate-keys.sh \
     --keys_dir ./.acrakeys \
