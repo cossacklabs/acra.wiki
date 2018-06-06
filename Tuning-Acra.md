@@ -1,4 +1,4 @@
-Acra is designed to provide optimal security model out of the box, as well as provide a number of ways for controlling (and sometimes programmatically reconfiguring) some of security and performance properties.
+Acra is designed to provide optimal security model out of the box, as well as to provide a number of ways for controlling (and sometimes programmatically reconfiguring) some of the security and performance properties.
 
 ## Strategies for increased security
 
