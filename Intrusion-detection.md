@@ -4,7 +4,7 @@ What if the attackers compromise the app deeply and badly enough so they are abl
 
 ## Poison records
 
-Poison records are records specifically designed and crafted in such a way that they wouldn't be queried by a user under normal circumstances. Yet poison records will be included in the outputs of `SELECT *` requests. Upon passing AcraServer, they will inform it of untypical behaviour. The goal of using poison records is simple — to detect adversaries trying to download full tables / full database from the application server or trying to run full scans in their injected queries.
+Poison records are the records specifically designed and crafted in such a way that they wouldn't be queried by a user under normal circumstances. Yet poison records will be included in the outputs of `SELECT *` requests. Upon passing AcraServer, they will inform it of untypical behaviour. The goal of using poison records is simple — to detect adversaries trying to download full tables / full database from the application server or trying to run full scans in their injected queries.
 
 Poison records are the first of many database self-defence features planned for Acra.
 
@@ -24,7 +24,7 @@ Install this utility:
 go get github.com/cossacklabs/acra/cmd/acra-poisonrecordmaker
 ```
 
-First, please make sure that you have `ACRA_MASTER_KEY` stored as environmental variable (`echo $ACRA_MASTER_KEY` should display key). If you haven't generated keys before, read [Key generation](https://github.com/cossacklabs/acra/wiki/Key-Management#generating-all-the-acra-keys-in-one-go) page. After generating `ACRA_MASTER_KEY` assign it to variable like this:
+First, please make sure that you have `ACRA_MASTER_KEY` stored as an environmental variable (`echo $ACRA_MASTER_KEY` should display key). If you haven't generated keys before, read [Key generation](https://github.com/cossacklabs/acra/wiki/Key-Management#generating-all-the-acra-keys-in-one-go) page. After generating `ACRA_MASTER_KEY`, assign it to variable like this:
 
 ```
 export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
