@@ -24,7 +24,7 @@ During the feature freeze of [0.75](https://github.com/cossacklabs/acra/releases
 |with zone, no encrypted records|22.799269264 sec|-|
 |with zone, all encrypted records|37.159501001 sec| 74.951257645 sec|
 
-The goal was to never exceed the 10x performance penalty (typical for using interpreted languages with random quality libraries and poor concurrency). Writes could be 2x slower and reads — 6 times slower max. It is worth mentioning that compiling [Themis](https://www.github.com/cossacklabs/themis), while changing the [underlying cryptography backend](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors) to some more robust implementations of crypto primitives can significantly improve Acra performance.
+The goal was to never exceed the 10x performance penalty (typical for using interpreted languages with random quality libraries and poor concurrency). Writes could be 2x slower and reads — 6 times slower max. It is worth mentioning that compiling [Themis](https://www.github.com/cossacklabs/themis) while changing the [underlying cryptography backend](https://github.com/cossacklabs/themis/wiki/Cryptographic-donors) to some more robust implementations of crypto primitives can significantly improve Acra performance.
 
 ### WholeCell vs InjectedCell
 
@@ -33,4 +33,4 @@ The goal was to never exceed the 10x performance penalty (typical for using inte
 
 ### Zones
 
-- The more zones and zone keys you've got, the longer it takes to scan through the database response. 
+- The more Zones and Zone keys you've got, the longer it takes to scan through the database response. 
