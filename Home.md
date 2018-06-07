@@ -29,7 +29,7 @@ Security design goals are rather simple (the guarantees are further explained an
 Installing Acra is fairly simple. You can [try Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) as a package, or [install it from this GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver).
 
 Prerequisites: 
-- An client application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
+- A client application that is written in either Ruby, Python, PHP, Node.js, or GoLang, which runs on a Linux machine. 
 - The application talks to PostgreSQL or MySQL database via some language-specific framework (you can use SSL or non-SSL mode between AcraServer and AcraConnector for Acra; in non-SSL mode [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) will be used).
 - [Themis](https://github.com/cossacklabs/themis/) and client application language wrapper are installed on your machine (in most cases it will be install automatically during AcraWriter installation process). 
 - Also, if you're [installing Acra manually from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-from-github---install-acraserver), you need to have Themis' dependencies, `libssl-dev` package is installed, and `libcrypto.so` is available in $PATH.     
