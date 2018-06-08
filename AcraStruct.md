@@ -42,4 +42,4 @@ Check implementation in [decryptor/base/utils.go](https://github.com/cossacklabs
 
 ## Zone IDs
 
-Although not directly related to AcraStructs, Zone IDs are used for matching Zones to keys. Current format is 8 bytes "begin tag" + 16 symbols a-zA-Z. 
+Although not directly related to AcraStructs, Zone IDs are used for matching Zones to keys. The current format is 8 bytes "begin tag" + 16 symbols a-zA-Z. 
