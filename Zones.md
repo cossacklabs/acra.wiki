@@ -8,7 +8,7 @@ Acra uses this identifier to also identify, which key to use for decryption of a
 
 ## How Zones work
 
-When analysing the database output stream, Acra Server searches for certain strings called Zone IDs. They let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs. It will only work if the user explicitly formats the output for Zone ID to precede the AcraStruct.
+When analysing the database output stream, AcraServer searches for certain strings called Zone IDs. They let Acra know that within this record a private key corresponding to the Zone ID should be used for the actual decryption of AcraStructs. It will only work if the user explicitly formats the output for Zone ID to precede the AcraStruct.
 
 ## Default zone
 
@@ -26,4 +26,4 @@ $GOPATH/bin/acra-server --db_host=127.0.0.1 --zonemode_enable
 
 * [Data flow](Architecture-and-data-flow#data-flow-with-zones-reading-data): Simplified data flow for Zone-based encryption/decryption processes.
 * [Tuning Acra](Tuning-Acra): How Zones affect certain tuning strategies for increased performance / security. 
-* [Using Zones on client](AcraConnector-and-AcraWriter#client-side-with-zones): A practical how-to.
+* [Using Zones on client](AcraConnector-and-AcraWriter#client-side-with-zones): A practical How-To.
