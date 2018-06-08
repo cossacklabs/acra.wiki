@@ -147,4 +147,4 @@ ok  	github.com/cossacklabs/acra/acra-writer	0.112s
 ```
 
 ## Examples
-[With Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go)
+[With Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go).
