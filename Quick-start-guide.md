@@ -12,7 +12,7 @@ You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-
 ## Using Acra with Docker (the recommended way!)
 For a really quick start, we recommend trying Acra with Docker first. Using only two commands you will get all Acra components and database up and running, with secure transport layer between them. We prepared several typical infrastructures to play with.
 
-The detailed instructions for installing and operating Acra with Docker can be found in the [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) documentation page. Bear in mind that this way of using Acra is for testing purposes only and should never be used for a real-life production environments. 
+The detailed instructions for installing and operating Acra with Docker can be found in the [Trying Acra with Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker) documentation page. Bear in mind that this way of using Acra is for testing purposes only and should never be used for real-life production environments. 
 
 If you want to try Acra in your real-life setting, please use the installation instructions below and either install Acra from our [official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) or from the [GitHub Acra repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver).
 
