@@ -8,7 +8,7 @@ To talk to AcraServer, you'll need to run AcraConnector on the same host as your
 
 Acra needs a trusted agent on the application's side to protect the sensitive decrypted responses, to provide basic channel authentication, and to enforce certain behaviours.
 
-AcraConnector acts as a local proxy that receives requests from the app and returns decrypted answers. AcraConnector provides encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraConnector via a secure connection.
+AcraConnector acts as a local proxy that receives requests from the app and returns decrypted answers. AcraConnector provides an encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraConnector via a secure connection.
 
 This enforces maximum secrecy, employing authentication that is easy to manage (pre-shared private keys), and requires minimal intervention into your code for successful implementation!
 
@@ -28,7 +28,7 @@ docker-compose -f docker-compose.pgsql-nossl-server-ssession-connector.yml up
 
 Okay, now the basic infrastructure is all set up, all components are connected, and keys are placed in the appropriate folder.
 
-Now, move to step 2 – [launch AcraConnector](https://github.com/cossacklabs/acra-wiki/blob/rename/AcraConnector-and-AcraWriter.md#2-launching-acraconnector).
+Now, move to step 2 – [launch AcraConnector](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter#2-launching-acraconnector).
 
 
 ### 1b. Manual launch
@@ -64,7 +64,7 @@ $GOPATH/bin/acra-keymaker --generate_master_key=master.key
 export ACRA_MASTER_KEY=`cat master.key | base64`
 ``` 
 
-Read more about different types of keys used in Acra on [Key Management](https://github.com/cossacklabs/acra-wiki/blob/rename/Key-Management.md) page.
+Read more about different types of keys used in Acra on the [Key Management](https://github.com/cossacklabs/acra/wiki/Key-Management) page.
 
 - Generate the "client" proxy keypair:
 ```
