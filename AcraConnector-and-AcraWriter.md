@@ -208,7 +208,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=
 Change logging format to plaintext, CEF, or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
 
 **`--acraserver_tls_transport_enable`**:<br/>
-Set to `true` to enable using TLS between AcraConnector and AcraServer. AcraConnector requires path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate, and `tls_key` is the path to the TLS server key.
+Set to `true` to enable using TLS between AcraConnector and AcraServer. AcraConnector requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate and `tls_key` is the path to the TLS server key.
 
 **`--tls_acraserver_sni`**:<br/> 
 If the client application is connecting to the database with SSL enabled (i.e. sslmode values either allowed or required), you should define `tls_acraserver_sni` as the database hostname that AcraConnector checks during TLS handshake on the connection attempt.
@@ -273,7 +273,7 @@ To write AcraStruct with Zone keys, you need to:
 
 There are two ways you can generate the keys: 
 
-1. First, make sure that you already generated ACRA_MASTER_KEY and out it into envinromental variable, or generate it like the:
+1. First, make sure that you already generated ACRA_MASTER_KEY and out it into an environmental variable, or generate it like this:     
 ```
 export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
 ```
