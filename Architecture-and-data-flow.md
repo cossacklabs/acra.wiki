@@ -56,3 +56,30 @@ Upon detecting ZoneID, AcraServer will use a corresponding private key to decryp
 - Add a zone through Acra (either via console utility or using HTTP API through AcraConnector);
 - Encrypt your sensitive piece of data with `create_acrastruct` somewhere in the code, ORM, or in the prepared statement handler using zone key + ID as an argument ([Django example](Tutorial-djangoproject), [Ruby on Rails example](Tutorial-rubygems));
 - Write the result to the database (similarly to a default zone).
+
+
+## Using TLS/SSL
+
+### Data flow: reading data
+
+![](https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/architecture/acra-archi-tls-read-flow.png)
+
+If you rely on TLS/SSL in your system design and not using Zones, you might omit AcraConnector at all. Just point database address to AcraServer:
+
+1. The application sends database request to AcraServer (which pretends to be a database listener) using the standard PostgreSQL/MySQL protocol over SSL.
+2. AcraServer sends a request to the database using the regular PostgreSQL/MySQL protocol over SSL and receives an answer. If this request is an SQL query, AcraServer checks with AcraCensor and blocks or allows the query to pass through depending on the AcraCensor settings.
+3. If AcraServer detects the presence of AcraStruct while parsing the answer, AcraServer will attempt to decrypt it and replace AcraStruct with the resulting plaintext in the answer, adjusting the size of the answer. If decryption fails, AcraServer just forwards the answer as is (in encrypted form).
+4. AcraServer returns the data to the application as if it had come from the database itself.
+
+### Data flow: writing data
+
+Writing data is the same as in description above:
+
+- Encrypting your sensitive piece of data with `create_acrastruct`, ORM, or a pre-created statement handler somewhere in your code. ([Django example](Tutorial-djangoproject), [RoR example](Tutorial-rubygems)). 
+- Actually writing the data: 
+  - Send the data via AcraServer if you need a single entry point into your database.
+  - Send the data directly into the database if you'd like to decouple writes from reads and have less sensitive secrets in this part of the code.
+
+The beauty of Acra's design is that you don't need AcraServer and all its components to write the data. When dealing with microservice-oriented architecture, you can push writes directly to the database where it's convenient, or do it through AcraServer where it's present: 
+
+![](https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/architecture/acra-archi-tls-write-flow.png)
