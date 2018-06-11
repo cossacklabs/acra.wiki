@@ -4,7 +4,7 @@ We did a global renaming of Acra components and configuration parameters for mos
 
 If you were using Acra before `0.80.0` release you might want to update configuration files and parameter names.
 
-## Main services:
+## The main services:
 
 | Old name | New name | Function |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ If you were using Acra before `0.80.0` release you might want to update configur
 
 ### AcraServer configuration
 
-Check full [AcraServer guide](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works).
+Check out the full [AcraServer guide](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -71,7 +71,7 @@ Check full [AcraServer guide](https://github.com/cossacklabs/acra/wiki/How-AcraS
 
 ### AcraConnector configuration
 
-Check full [AcraConnector guide](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
+Check out the full guide to [AcraConnector](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -102,7 +102,7 @@ Check full [AcraConnector guide](https://github.com/cossacklabs/acra/wiki/AcraCo
 
 ### AcraWebConfig configuration
 
-Check full [AcraWebConfig guide](https://github.com/cossacklabs/acra/wiki/AcraWebConfig).
+Check out the full guide to [AcraWebConfig](https://github.com/cossacklabs/acra/wiki/AcraWebConfig).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -119,7 +119,7 @@ Check full [AcraWebConfig guide](https://github.com/cossacklabs/acra/wiki/AcraWe
 
 ### AcraRollback configuration
 
-Check full [AcraRollback guide](https://github.com/cossacklabs/acra/wiki/AcraRollback).
+Check out the full guite to [AcraRollback](https://github.com/cossacklabs/acra/wiki/AcraRollback).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -139,7 +139,7 @@ Check full [AcraRollback guide](https://github.com/cossacklabs/acra/wiki/AcraRol
 
 ### AcraKeymaker configuration
 
-Check full [Key management guide](https://github.com/cossacklabs/acra/wiki/Key-Management).
+Check out the full guide to [Key management](https://github.com/cossacklabs/acra/wiki/Key-Management).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -156,7 +156,7 @@ Check full [Key management guide](https://github.com/cossacklabs/acra/wiki/Key-M
 
 ### AcraPoisonRecordMaker configuration
 
-Check full [Poision records guide](https://github.com/cossacklabs/acra/wiki/Intrusion-detection).
+Check out the full guide to [Poison records](https://github.com/cossacklabs/acra/wiki/Intrusion-detection).
 
 | Old name | New name | Function |
 |-----|-----|-----|
@@ -168,7 +168,7 @@ Check full [Poision records guide](https://github.com/cossacklabs/acra/wiki/Intr
 
 ### AcraAddzone configuration
 
-Check full [Zones guide](https://github.com/cossacklabs/acra/wiki/Zones).
+Check out the full guide to [Zones](https://github.com/cossacklabs/acra/wiki/Zones).
 
 | Old name | New name | Function |
 |-----|-----|-----|
