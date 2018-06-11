@@ -1,7 +1,7 @@
 ## About AcraWebConfig
 AcraWebConfig is a lightweight HTTP web server for managing AcraServer's certain configuration options.
 
-> Note: Acra components can be configured via [config files](https://github.com/cossacklabs/acra/tree/master/configs), the main goal of AcraWebConfig is to provide the alternative, more simple, way of configuration.
+> Note: Acra components can be configured via [config files](https://github.com/cossacklabs/acra/tree/master/configs), the main goal of AcraWebConfig is to provide the alternative, more simple, means for configuration.
 
 ![](Images/acra-webconfig-interface.png)
 
@@ -20,7 +20,7 @@ go get github.com/cossacklabs/acra/cmd/acra-webconfig
 *  AcraWebConfig uses HTTP API requests to get data from AcraServer and to change its settings. Using CLI-parameters (`--destination_host`, `--destination_port`), you can point it to AcraServer.
 *  By default, AcraWebConfig accepts requests at localhost:8000. Use `--incoming_connection_host` and `--incoming_connection_port` to change this default preset.
  
-You can make an SSH-tunnel to gain access to the remote port:
+You can create a SSH-tunnel to get access to the remote port:
 ```
 ssh -L8000:localhost:8000 <acra-server>
 ```
