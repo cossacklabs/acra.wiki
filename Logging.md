@@ -1,6 +1,6 @@
 # Logging configuration
 
-Starting with version (0.77.0)[https://github.com/cossacklabs/acra/releases/tag/0.77.0], Acra supports three different logging formats:
+Starting with version [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0), Acra supports three different logging formats:
 * plaintext, 
 * [CEF](https://kc.mcafee.com/resources/sites/MCAFEE/content/live/CORP_KNOWLEDGEBASE/78000/KB78712/en_US/CEF_White_Paper_20100722.pdf),
 * JSON.
@@ -18,7 +18,7 @@ The default output is `stderr`. Examples of output:
 
 #### plaintext:
 
-Nothing special, bonus is color-formatted output when connected to terminal.
+Nothing special, the bonus is colour-formatted output when connected to terminal.
 
 ```
 INFO[2018-04-10T20:03:59+03:00] Starting service                             
