@@ -24,7 +24,7 @@
 - [Managing the keys](https://github.com/cossacklabs/acra/wiki/Key-Management)
 - [Analysing logs](https://github.com/cossacklabs/acra/wiki/Logging)
 - [Rolling back your database (AcraRollback)](https://github.com/cossacklabs/acra/wiki/AcraRollback)
-- [Migration Guide to latest Acra](https://github.com/cossacklabs/acra/wiki/Migration-guide)
+- [Migration Guide](https://github.com/cossacklabs/acra/wiki/Migration-guide)
 
 **Extras & Examples**
 
