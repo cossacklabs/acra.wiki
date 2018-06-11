@@ -119,7 +119,7 @@ binded for inserting directly to database (if you will use `--execute` param) `-
 * client id for finding key `--client_id=onekey`
 * connection string that will be used to connect to db `--connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432"`
 
-Script will search key in `.acrakeys` folder with name `<client_id>`, then generate SQL insert queries to file `decrypted.sql`. If you use `--execute` argument, script will insert data into database too. If you don't want to create the output file while executing insert, pass empty filename like `--output_file=""`
+The script will search for the key in `.acrakeys` folder with name `<client_id>`, then generate SQL insert queries to file `decrypted.sql`. If you use `--execute` argument, script will insert data into database too. If you don't want to create the output file while executing insert, pass empty filename like `--output_file=""`
 
 ```
 $GOPATH/bin/acra-rollback --postgresql_enable --select "select data from data_table;" --insert 'insert into test_insert(data) values($1);' --connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" --client_id=onekey
