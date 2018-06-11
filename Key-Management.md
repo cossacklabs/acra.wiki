@@ -20,7 +20,7 @@ Each Acra component has to have its own key folder (by default it is `.acrakeys`
 
 To generate the keys for AcraServer and AcraConnector:<br/>
 
-First thing is to generate `ACRA_MASTER_KEY`, that is used to encrypt and decrypt private keys for all other Acra components. 
+The first step is to generate `ACRA_MASTER_KEY`, that is used to encrypt and decrypt private keys for all other Acra components. 
 
 There are two ways of doing it:
 
@@ -76,4 +76,4 @@ If you want to update or re-generate only particular keys, it can be easily done
 - `--generate_acraserver_keys` - generates AcraServer transport keypair,
 - `--generate_acraconnector_keys` - generates AcraConnector transport keypair,
 - `--generate_acrawriter_keys` - generates data storage keypair to be split between AcraServer and AcraWriter.
-- `--generate_acrawebconfig_keys` - generates symetric key for AcraWebconfig's basic auth database (users database).
+- `--generate_acrawebconfig_keys` - generates symmetric key for AcraWebconfig's basic auth database (users database).
