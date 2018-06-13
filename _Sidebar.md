@@ -7,7 +7,8 @@
 **General theory**
 
 - [Architecture and data flow](https://github.com/cossacklabs/acra/wiki/Architecture-and-data-flow)
-- [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)
+- [Security design](https://github.com/cossacklabs/acra/wiki/Security-design)    
+- [Security model](https://github.com/cossacklabs/acra/wiki/Acra's-Security-Model)
 - [Zones](https://github.com/cossacklabs/acra/wiki/Zones)
 - [Intrusion detection (Poison records)](https://github.com/cossacklabs/acra/wiki/Intrusion-detection)
 - [Understanding AcraStruct](https://github.com/cossacklabs/acra/wiki/AcraStruct)
