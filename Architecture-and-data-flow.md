@@ -64,7 +64,7 @@ Upon detecting ZoneID, AcraServer will use a corresponding private key to decryp
 
 ![](https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/architecture/acra-archi-tls-read-flow.png)
 
-If you rely on TLS/SSL in your system design and not using Zones, you might omit AcraConnector at all. Just point database address to AcraServer:
+If you rely on TLS/SSL in your system design and you are not using Zones, you might omit AcraConnector at all. Just point the database address to the AcraServer:
 
 1. The application sends database request to AcraServer (which pretends to be a database listener) using the standard PostgreSQL/MySQL protocol over SSL.
 2. AcraServer sends a request to the database using the regular PostgreSQL/MySQL protocol over SSL and receives an answer. If this request is an SQL query, AcraServer checks with AcraCensor and blocks or allows the query to pass through depending on the AcraCensor settings.
@@ -73,7 +73,7 @@ If you rely on TLS/SSL in your system design and not using Zones, you might omit
 
 ### Data flow: writing data
 
-Writing data is the same as in description above:
+Writing data is the same as in the description above:
 
 - Encrypting your sensitive piece of data with `create_acrastruct`, ORM, or a pre-created statement handler somewhere in your code. ([Django example](Tutorial-djangoproject), [RoR example](Tutorial-rubygems)). 
 - Actually writing the data: 
