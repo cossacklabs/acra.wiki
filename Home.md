@@ -1,12 +1,12 @@
 # What is Acra?
 
 Acra is a database protection suite with special features:
-- several layers of access compartmentation to the secrets, which enforce better security and provide early detection of malicious behaviour.
-- special architecture that grants a high level of usability for developers along with security for the data that their apps accumulate.
+- several layers of access compartmentalisation to the secrets, which enforce better security and provide early detection of malicious behaviour.
+- special architecture that grants a high level of usability for developers along with security for the data accumulated by their apps.
 - single point of trust, which ensures minimal attack surface, ability to inspect all traffic that touches the attack surface, and consistent risk management.
 
-Acra provides two components with distinct security roles: 
-- one ([AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraWebConfig](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) web server.
+Acra provides 2 main components with distinct security roles:
+- ([AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)) sits between your application and the database, listens silently to all the traffic that's coming from the database, and, if the decryption conditions are observed, decrypts the payload. It also features a configurable firewall called [AcraCensor](https://github.com/cossacklabs/acra/wiki/acracensor). Certain configurations for AcraServer can be adjusted using [AcraWebConfig](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) web server.
 - the other ([AcraWriter](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter)) encrypts the data in a way that will only be decryptable by AcraServer.
 - there is also a necessary assistant – [AcraConnector](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter) – which helps to integrate AcraServer connection into the app in the most user-friendly fashion while preserving the necessary level of security.
 
