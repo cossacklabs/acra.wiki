@@ -42,6 +42,14 @@ Rules work in the following manner: when a query addressing the database is chec
 
 Query type restriction applies: only the `SELECT` type is allowed. The rest of the queries are still not supported. 
 
+## Unparseable queries
+
+Sometimes AcraCensor can't parse particular SQL queries. It's potentially dangerous to send these queries to the database, so AcraCensor blocks "unparseable" queries by default. 
+
+However setting configuration flag `ignore_parse_error` to `true` will push AcraServer to ignore "unparseable" queries and send them to the database. 
+
+By default `ignore_parse_error` is `false` (check [configs/acra-censor.example.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)).
+
 ## QueryCapture
 
 The QueryCapture logger is part of AcraCensor, it registers all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as input to whitelist/blacklist configurations.
