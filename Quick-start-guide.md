@@ -1,14 +1,21 @@
-# Getting started
+# Before you start
 
-We recommend starting with reading the [documentation](https://www.github.com/cossacklabs/acra/wiki). There are some fundamental concepts that we highly advise you to understand before proceeding even with this quick start guide.
+**Please read the [docs](https://www.github.com/cossacklabs/acra/wiki)!**          
+ 
+There are some fundamental concepts that we highly advise you to understand before proceeding even with this quick start guide.
 
-Please pay attention to the [Architecture](Architecture-and-data-flow).
-
+**Please pay attention to the [Architecture](Architecture-and-data-flow).**       
 - AcraServer and its dependencies should stay on a separate server / virtual machine. 
 - AcraConnector can run in a container or under a separate user on the same machine as the main application.
 
-You can [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker), [install it from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository) or [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.
+**Choose your way!**      
+ 
+You can:
+* [try Acra using Docker](https://github.com/cossacklabs/acra/wiki/Trying-Acra-with-Docker);    
+* [install it from the official Cossack Labs repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#installing-acra-from-the-cossack-labs-repository); or    
+* [install it from the GitHub repository](https://github.com/cossacklabs/acra/wiki/Quick-start-guide#install-acraserver) following the instructions below.    
 
+# Getting started    
 ## Using Acra with Docker (the recommended way!)
 For a really quick start, we recommend trying Acra with Docker first. Using only two commands you will get all Acra components and database up and running, with secure transport layer between them. We prepared several typical infrastructures to play with.
 
