@@ -44,9 +44,9 @@ Query type restriction applies: only the `SELECT` type is allowed. The rest of t
 
 ## Unparseable queries
 
-Sometimes AcraCensor can't parse particular SQL queries. It's potentially dangerous to send these queries to the database, so AcraCensor blocks "unparseable" queries by default. 
+Sometimes AcraCensor can't parse particular SQL queries. The `Tables` and `Rules` blocking rules in the Blacklist and Whitelist will block all the unsupported queries. It's potentially dangerous to send these queries to the database, so AcraCensor blocks "unparseable" queries by default. 
 
-However setting configuration flag `ignore_parse_error` to `true` will push AcraServer to ignore "unparseable" queries and send them to the database. 
+However, setting the configuration flag `ignore_parse_error` to `true` will push AcraServer to ignore "unparseable" queries and send them to the database. Otherwise, all such queries should be added to the Whitelist `Queries` manually.
 
 By default `ignore_parse_error` is `false` (check [configs/acra-censor.example.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)).
 
