@@ -152,7 +152,6 @@ export ACRA_CLIENT_ID="test"
 export POSTGRES_DB="acra"
 export POSTGRES_USER="dbuser"
 export POSTGRES_PASSWORD="dbpassword"
-export ACRA_CLIENT_ID="acraclient"
 ```
 
 ### Install the dependencies for the example application:<br/>
