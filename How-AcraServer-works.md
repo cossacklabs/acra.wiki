@@ -11,7 +11,7 @@ AcraServer is a very important part of Acra — it is the server responsible for
    * Another option is to use TLS connection (it can be enabled by setting `acraconnector_tls_transport_enable` flag to `true`). AcraServer requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` is the path to TLS server certificate and `tls_key` is the path to TLS server key. Bear in mind that you need explicitly set the `client_id` as currently, AcraServer can only process zoneless connections when using a single `client_id`. 
 - After a successful initialisation of the session, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraConnector into the database. Upon receiving the answer, AcraServer attempts to decrypt `zone_id` and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
 - If AcraStruct was recognised (with or without a Zone), AcraServer will attempt to unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace the AcraStruct with the decrypted payload, change the packet's length, and return the answer to the application via AcraConnector. Acra allows users to combine several Zones and Zone-dependent AcraStructs into one query — the only rule is that for each AcraStruct an attempt at decryption will be made (using the Zone key that corresponds to the latest preceding matching Zone_id). AcraServer reads decryption keys from key folder and stores them in memory in encrypted form. It uses LRU cache to increase performance by keeping only actively used keys in memory. The size of LRU cache can be configured depending on your server’s load.
-- If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer will either shut down the decryption, run an alarm script, or do both, depending on the pre-set parameters (`poison_run_script_file`, `poison_shutdown_enable`).  
+- If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer logs the detection, then either shut down itself, or runs an alarm script and returns decrypted data, depending on the pre-set parameters (`poison_run_script_file`, `poison_shutdown_enable`).  
 - Every incoming request to AcraServer is passed through [AcraCensor (Acra's firewall)](https://github.com/cossacklabs/acra/wiki/acracensor). AcraCensor will pass allowed queries and return error on forbidden ones. Rules are configured and stored in `yaml` file.
 - The cycle loops and repeats ∞.
 
@@ -155,11 +155,11 @@ AcraServer is one part of the maze, read about [AcraConnector setup](https://git
 --pgsql_hex_bytea
     Hex format for Postgresql bytea data (default)
 --poison_detect_enable
-    Turn on poison record detection (default true)
+    Turn on poison record detection, if server shutdown is disabled, AcraServer logs the poison record detection and returns decrypted data (default true)
 --poison_run_script_file
-    Execute script on detecting poison record
+    On detecting poison record: log about poison record detection, execute script, return decrypted data
 --poison_shutdown_enable
-    Stop on detecting poison record
+    On detecting poison record: log about poison record detection, stop and shutdown
 --postgresql_enable
     Handle Postgresql connections (default true)
 --prometheus_metrics_address
