@@ -79,7 +79,7 @@ Here's `acra-rollback` CLI syntax:
 * `--connection_string` — connection string to postgresql in format `dbname=<DBNAME> host=<HOST> port=<PORT> user=<USER> password=<PASSWORD>`.
 * `--escape` — change decrypted data output format from `hex` to `escape`.
 * `--execute` — with this flag all the `insert` queries will be executed.
-* `--insert` — insert SQL query for executing or writing to the file, replacing placeholder (`$1`) on the decrypted data. Example: `insert into decrypted_data_table (data) values ($1);`.
+* `--insert` — insert SQL query for executing or writing to the file, replacing placeholder (`$1`) on the decrypted data. Example: `insert into decrypted_data_table (data) values ($1);`. 
 * `--keys_dir` — path to the folder where the utility will search for private keys for decryption (using `<client_id>` or `<zone_id>`).
 * `--mysql_enable` — use this flag to work with MySQL database.
 * `--output_file` — filename or path to the file which will be used for dump insert queries.
@@ -89,13 +89,13 @@ Here's `acra-rollback` CLI syntax:
 
 Quote escaping for command line would turn a typical request into either:
 
-**single-quote syntax with $ escaping**
+**double-quote syntax with $ escaping**
 
 ```
 $GOPATH/bin/acra-rollback --client_id=client --postgresql_enable --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert="insert into test_example_without_zone values(\$1);"
 ```
 
-**double-quote syntax**
+**single-quote syntax**
 
 ```
 $GOPATH/bin/acra-rollback --client_id=client --postgresql_enable --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=out.txt --select="select data from test_example_without_zone;" --insert='insert into test_example_without_zone values($1);'
@@ -137,6 +137,16 @@ Same as above, but:
 ```
 $GOPATH/bin/acra-rollback --postgresql_enable --select "select zone, data from data_table;" --insert 'insert into test_insert(data) values($1);' --connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" --zonemode_enable
 ```
+
+## Saving decrypted data to the file 
+
+Instead of inserting data back to the database, you can print it to the output file, then handle it later. Change `insert` query to simple `'$1;'` like this:
+
+```
+$GOPATH/bin/acra-rollback --client_id=client --postgresql_enable --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=data.txt --select="select data from test_example_without_zone;" --insert='$1;'
+```
+
+If decryption succeed, `data.txt` will contain encrypted data separated by `\n`.
 
 
 ## Poison records
