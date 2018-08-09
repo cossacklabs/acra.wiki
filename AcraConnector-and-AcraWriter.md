@@ -4,11 +4,15 @@ AcraConnector is a (separate) service running alongside your application — it 
 
 To talk to AcraServer, you'll need to run AcraConnector on the same host as your application, in a separate container or as a separate user. You'll also need to route database requests to its address.
 
+To talk to AcraTranslator you'll need to do the same: to run AcraConnector on the same host as your application, in a separate container or as a separate user, and to use its URL as destination URL from your application.
+
 ## Why use a special piece of software to talk to your other piece of software?
 
 Acra needs a trusted agent on the application's side to protect the sensitive decrypted responses, to provide basic channel authentication, and to enforce certain behaviours.
 
 AcraConnector acts as a local proxy that receives requests from the app and returns decrypted answers. AcraConnector provides an encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraConnector via a secure connection.
+
+AcraConnector works in a similar fashion with AcraTranslator, redirecting AcraStructs from application to AcraTranslator and decrypted response back.
 
 This enforces maximum secrecy, employing authentication that is easy to manage (pre-shared private keys), and requires minimal intervention into your code for successful implementation!
 
@@ -76,68 +80,86 @@ The name of the key should be longer than 5 characters. It is also used as an id
 The generated keypair `client_name` and `client_name.pub` will appear in .acrakeys (or anywhere you ask with `--keys_output_dir=/path/to/dir` argument). 
 
 - Exchange public keys:
-  - You should put public key `client_name.pub` into the corresponding folder (.acrakeys) on AcraServer. 
-  - You should put AcraServer's public key (called `client_name_server.pub`) to AcraConnector's key folder (`.acrakeys` or anything you chose in `--keys_output_dir`).
+  - You should put public key `client_name.pub` into the corresponding folder (.acrakeys) on AcraServer/AcraTranslator. 
+  - You should put AcraServer's/AcraTranslator's public key (called `client_name_server.pub`) to AcraConnector's key folder (`.acrakeys` or anything you chose in `--keys_output_dir`).
 
 ### 2. Launching AcraConnector
 
-A one-line command. Easy!
+A one-line command.
+
+By default, AcraConnector is ready to talk with AcraServer:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host
+```
+
+To point AcraConnector to AcraTranslator configure appropriate connection host/port/string and mode: 
+
+```
+$GOPATH/bin/acra-connector --client_id=client_name --acratranslator_connection_host=acra.translator.host --mode=acratranslator
 ```
 
 #### AcraConnector CLI reference
 
 ```
 --acraserver_api_connection_port
-    Port of Acra HTTP api (default 9090)
+  	Port of Acra HTTP api (default 9090)
 --acraserver_api_connection_string
-    Connection string to Acra's API like tcp://x.x.x.x:yyyy or unix:///path/to/socket
+  	Connection string to Acra's API like tcp://x.x.x.x:yyyy or unix:///path/to/socket
 --acraserver_connection_host
-    IP or domain to acra daemon
+  	IP or domain to AcraServer daemon
 --acraserver_connection_port
-    Port of acra daemon (default 9393)
+  	Port of AcraServer daemon (default 9393)
 --acraserver_connection_string
-    Connection string to AcraServer like tcp://x.x.x.x:yyyy or unix:///path/to/socket
+  	Connection string to AcraServer like tcp://x.x.x.x:yyyy or unix:///path/to/socket
 --acraserver_securesession_id
-    Expected id from AcraServer for Secure Session (default "acra_server")
+  	Expected id from AcraServer for Secure Session (default "acra_server")
 --acraserver_tls_transport_enable
-    Use tls to encrypt transport between AcraServer and AcraConnector/client
+  	Use tls to encrypt transport between AcraServer and AcraConnector/client
 --acraserver_transport_encryption_disable
-    Use raw transport (tcp/unix socket) between acraserver and acraproxy/client (don't use this flag if you not connect to database with ssl/tls
+  	Use raw transport (tcp/unix socket) between acraserver and acraproxy/client (don't use this flag if you not connect to database with ssl/tls
+--acratranslator_connection_host
+  	IP or domain to AcraTranslator daemon (default "0.0.0.0")
+--acratranslator_connection_port
+  	Port of AcraTranslator daemon (default 9696)
+--acratranslator_connection_string
+  	Connection string to AcraTranslator like grpc://0.0.0.0:9696 or http://0.0.0.0:9595
+--acratranslator_securesession_id
+  	Expected id from AcraTranslator for Secure Session (default "acra_translator")
 --client_id
-    Client id
+  	Client ID
 --config_file
-    path to config
+  	path to config
 --dump_config
-    dump config
+  	dump config
 --http_api_enable
-    Enable HTTP API
+  	Enable AcraServer HTTP API
 --incoming_connection_api_port
-    Port for AcraConnector HTTP api (default 9191)
+  	Port for AcraConnector HTTP api (default 9191)
 --incoming_connection_api_string
-    Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9191/")
+  	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9191/")
 --incoming_connection_port
-    Port to AcraConnector (default 9494)
+  	Port to AcraConnector (default 9494)
 --incoming_connection_string
-    Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9494/")
+  	Connection string like tcp://x.x.x.x:yyyy or unix:///path/to/socket (default "tcp://127.0.0.1:9494/")
 --keys_dir
-    Folder from which will be loaded keys (default ".acrakeys")
+  	Folder from which will be loaded keys (default ".acrakeys")
 --logging_format
-    Logging format: plaintext, json or CEF (default "plaintext")
+  	Logging format: plaintext, json or CEF (default "plaintext")
+--mode
+  	Expected mode of connection. Possible values are: AcraServer or AcraTranslator. Corresponded connection host/port/string/session_id will be used. (default "AcraServer")
 --tls_acraserver_sni
-    Expected Server Name (SNI) from AcraServer
+  	Expected Server Name (SNI) from AcraServer
 --tls_auth
-    Set authentication mode that will be used in TLS connection with Postgresql. Values in range 0-4 that set auth type (https://golang.org/pkg/crypto/tls/#ClientAuthType). Default is tls.RequireAndVerifyClientCert (default 4)
+  	Set authentication mode that will be used in TLS connection with AcraServer/AcraTranslator. Values in range 0-4 that set auth type (https://golang.org/pkg/crypto/tls/#ClientAuthType). Default is tls.RequireAndVerifyClientCert (default 4)
 --tls_ca
-    Path to root certificate which will be used with system root certificates to validate AcraServer's certificate
+  	Path to root certificate which will be used with system root certificates to validate AcraServer's certificate
 --tls_cert
-    Path to certificate
+  	Path to certificate
 --tls_key
-    Path to private key that will be used in TLS handshake with AcraServer
+  	Path to private key that will be used in TLS handshake with AcraServer
 --user_check_disable
-    Disable checking that connections from app running from another user
+  	Disable checking that connections from app running from another user
 -v	Log to stderr
 ```
 
@@ -155,63 +177,116 @@ $GOPATH/bin/acra-connector --config_file=<path_to_config_file/acra-connector.yam
 ```
 AcraConnector will start listening on port `9494`, and will attempt to connect to AcraServer on port `9393`.
 
-**`--incoming_connection_port`**:<br/>
-You can change the port AcraConnector is listening on:
+##### Configuring incoming connections
+
+```
+--incoming_connection_host
+--incoming_connection_port
+--incoming_connection_string
+```
+
+You can change the host and port that AcraConnector will be listening to receive data from AcraServer/AcraTranslator:
+
+For example, listening port to 5432:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --incoming_connection_port=5432
 ```
 
-**`--http_api_enable`**:<br/>
+```
+--http_api_enable
+```
+
+AcraServer supports two modes: binary data and HTTP API commands.
+
 Start AcraConnector with HTTP API port opened to accept API requests for AcraWebConfig and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
+
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --http_api_enable
 ```
 
-**`--incoming_connection_api_port`**:<br/>
-You can change the port for HTTP API:
+```
+--incoming_connection_api_port
+--incoming_connection_api_string
+```
+
+You can change the port and host for listening to AcraServer responses made through HTTP API:
+
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --http_api_enable --incoming_connection_api_port=12345
 ```
 
 If you're running AcraConnector from the same machine that contains your app's code (and remember - **you must run AcraConnector from a different user!**), you can connect to `locahost:5432` from your app to have a normal database experience.
 
-**`--acraserver_connection_port`**: <br/>
-If you're running AcraServer on a custom port: 
+
+##### Configuring connections to AcraServer
+
+```
+--acraserver_connection_string
+--acraserver_connection_port
+--acraserver_api_connection_string
+--acraserver_api_connection_port
+```
+You might specify custom binary data and API connection strings (or pair of host and port) to connect to AcraServer:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=127.0.0.1 --acraserver_connection_port=10000
 ```
 
-Or use alternative syntax for receiving Acra/API requests:
 ```
---incoming_connection_string
---incoming_connection_api_string
-in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
-```
-For AcraServer, you can use:
-```
---acraserver_connection_string
---acraserver_api_connection_string
-in for of tcp://x.x.x.x:yyyy or unix:///path/to/socket
+--acraserver_securesession_id
+--acraserver_tls_transport_enable
 ```
 
-**`--keys_dir`**:<br/>
+Set SecureSessionId to use Themis Secure Session between AcraConnector and AcraServer. 
+
+Alternatively, you can use TLS: set `acraserver_tls_transport_enable` to `true` to enable using TLS between AcraConnector and AcraServer. AcraConnector requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate and `tls_key` is the path to the TLS server key.
+
+##### Configuring connections to the database
+
+```
+--tls_acraserver_sni
+```
+If the client application is connecting to the database with SSL enabled (i.e. sslmode values either allowed or required), you should define `tls_acraserver_sni` as the database hostname that AcraConnector checks during TLS handshake on the connection attempt.
+
+
+##### Configuring connections to AcraTranslator
+
+```
+--mode=acratranslator
+--acratranslator_connection_host
+--acratranslator_connection_port
+--acratranslator_connection_string
+```
+
+To connect to AcraTranslator you should specify exact mode and provide connection parameters:
+
+```
+$GOPATH/bin/acra-connector --client_id=client_name --mode=acratranslator --acratranslator_connection_host=127.0.0.1 --acratranslator_connection_port=10000
+```
+
+##### Other important configuration options:
+
+```
+--keys_dir
+```
+
 Custom key directory location. By default, AcraConnector is looking for keys in `.acrakeys`, but you can specify another location.
 
-**`--disable_user_check`**: Turn off the test that checks if AcraConnector has started from under a user different from the one running the app. This option was only added to simplify your tests!
+```
+--disable_user_check
+``` 
+
+Turn off the test that checks if AcraConnector has started from under a user different from the one running the app. This option was only added to simplify your tests!
  ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=127.0.0.1 --disable_user_check
 ```
 
-**`--logging_format`**:<br/>
+```
+--logging_format
+```
 Change logging format to plaintext, CEF, or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
 
-**`--acraserver_tls_transport_enable`**:<br/>
-Set to `true` to enable using TLS between AcraConnector and AcraServer. AcraConnector requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate and `tls_key` is the path to the TLS server key.
-
-**`--tls_acraserver_sni`**:<br/> 
-If the client application is connecting to the database with SSL enabled (i.e. sslmode values either allowed or required), you should define `tls_acraserver_sni` as the database hostname that AcraConnector checks during TLS handshake on the connection attempt.
 
 # AcraWriter
 
