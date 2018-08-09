@@ -148,3 +148,18 @@ ok  	github.com/cossacklabs/acra/acra-writer	0.112s
 
 ## Examples
 [With Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example_with_zone/example_with_zone.go) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/golang/src/example/example.go).
+
+
+# iOS
+
+## Installation via CocoaPods
+
+Update your Podfile with
+
+```bash
+pod 'acrawriter'
+```
+
+## Examples and tests
+
+See iOS project example in [examples/objc](https://github.com/cossacklabs/acra/tree/master/examples/objc) for generating AcraStruct with and without Zones, and decrypting them using AcraTranslator via HTTP API.
