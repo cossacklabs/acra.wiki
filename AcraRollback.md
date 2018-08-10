@@ -1,10 +1,9 @@
 # Rolling back your database 
 
-Encrypting your sensitive data might feel like a solely one-way process — but what do you do if you change your mind, need to change the key layout (i.e. go from zoneless mode to using Zones or vice-versa), or re-generate all the keys?
+Encrypting your sensitive data might feel like a solely one-way process — but what to do if you change your mind, need to change the key layout (i.e. go from zoneless mode to using Zones or vice-versa), or re-generate all the keys? Perform a rollback!
+You could do the rollback yourself — by crafting special requests within your app, accumulating the result and then converting it into database inserts again. However, we've created a convenient utility to help you generate a clean SQL dump from an existing protected one. 
 
-The answer is to perform a rollback. You could do the rollback yourself — by crafting special requests within your app, accumulating the result and then converting it into database inserts again. However, we've created a convenient utility to help you generate a clean SQL dump from an existing protected one. 
-
-For security reasons, we advise you to perform such procedures on AcraServer **exclusively**. 
+> WARNING: For security reasons, we advise you to perform the following procedures on AcraServer **exclusively**. 
 
 ## Building the Acra rollback utility
 
@@ -16,7 +15,7 @@ go get github.com/cossacklabs/acra/cmd/acra-rollback
 
 > Note: since [0.77.0](https://github.com/cossacklabs/acra/releases/tag/0.77.0) `acra-rollback` requires Go version >= 1.8.
 
-Running (see full query example below): 
+Running (see the full example query below): 
 
 ```bash
 $GOPATH/bin/acra-rollback --postgresql_enable
