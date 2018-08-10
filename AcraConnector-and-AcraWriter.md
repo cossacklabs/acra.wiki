@@ -392,6 +392,3 @@ SELECT id, lastname, 'DDDDDDDDQHpbUSOgYTzqCktp'::bytea, data, datetime FROM tabl
 
 > Note: It's worth mentioning that for PostgreSQL to work properly, `::bytea` conversion is necessary.
 
-
-
-
