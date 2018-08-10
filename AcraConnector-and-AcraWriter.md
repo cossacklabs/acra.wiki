@@ -1,28 +1,28 @@
 # AcraConnector
 
-AcraConnector is a (separate) service running alongside your application — it pretends to be a database listener, relays all the requests to AcraServer, receives the responses, and returns them to an app, just like a normal database listener would do.
+AcraConnector is a (separate) service running alongside your application — it pretends to be a database listener, relays all the requests to AcraServer, receives the responses, and returns them to the app, just like a normal database listener would do.
 
 To talk to AcraServer, you'll need to run AcraConnector on the same host as your application, in a separate container or as a separate user. You'll also need to route database requests to its address.
 
-To talk to AcraTranslator you'll need to do the same: to run AcraConnector on the same host as your application, in a separate container or as a separate user, and to use its URL as destination URL from your application.
+To talk to AcraTranslator you'll need to do the same: run AcraConnector on the same host as your application, in a separate container or as a separate user, and use its URL as destination URL from your application.
 
 ## Why use a special piece of software to talk to your other piece of software?
 
 Acra needs a trusted agent on the application's side to protect the sensitive decrypted responses, to provide basic channel authentication, and to enforce certain behaviours.
 
-AcraConnector acts as a local proxy that receives requests from the app and returns decrypted answers. AcraConnector provides an encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. Afterwards, AcraServer returns the data to AcraConnector via a secure connection.
+AcraConnector acts as a local proxy that receives requests from the app and returns decrypted answers. AcraConnector provides an encrypted and authenticated connection to AcraServer, which, in turn, fetches the response to the request from the database and decrypts all the data. AcraServer then returns the data to AcraConnector via a secure connection.
 
-AcraConnector works in a similar fashion with AcraTranslator, redirecting AcraStructs from application to AcraTranslator and decrypted response back.
+AcraConnector works in a similar fashion with AcraTranslator, redirecting AcraStructs from application to AcraTranslator and delivering the decrypted response back.
 
 This enforces maximum secrecy, employing authentication that is easy to manage (pre-shared private keys), and requires minimal intervention into your code for successful implementation!
 
 ## Getting started with AcraConnector
 
-### 1a. Launch using Docker (the fastest way to try AcraConnector)
+### 1a. Launch AcraConnector using Docker (the fastest way to try AcraConnector)
 > Note: Using Docker is recommended for testing purposes only. Please don't rely on Docker in real-life production settings.    
 > Note: The following examples focus on using AcraConnector and AcraWriter with PostgreSQL, but Acra also supports MySQL.
 
-Clone the Acra repository, build images and start Docker compose with PostgreSQL, AcraServer, AcraConnector, and Secure Session between them:
+Clone the Acra repository, build images, and start Docker compose with PostgreSQL, AcraServer, AcraConnector, and Secure Session between them:
 
 ```
 git clone https://github.com/cossacklabs/acra.git
@@ -30,7 +30,7 @@ make docker
 docker-compose -f docker-compose.pgsql-nossl-server-ssession-connector.yml up
 ```
 
-Okay, now the basic infrastructure is all set up, all components are connected, and keys are placed in the appropriate folder.
+Okay, now the basic infrastructure is all set up, all components are connected, and keys are distributed into the appropriate folder.
 
 Now, move to step 2 – [launch AcraConnector](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter#2-launching-acraconnector).
 
@@ -54,15 +54,15 @@ sudo make install
 go get github.com/cossacklabs/acra/cmd/acra-connector
 ```
 
-> Note: Hereinafter all the commands starting with 'go' are meant to be executed from the 'acra' folder (the folder with the repository code).
+> Note: All the commands starting with 'go' are meant to be executed from the 'acra' folder (the folder with the repository code).
 
-- Install key generation utility:
+- Install the key generation utility:
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra-keymaker
 ```
 
-- Use `acra-keymaker` to generate master key into `master.key` file and assign it into the environment variable like this:
+- Use `acra-keymaker` to generate a master key into `master.key` file and assign it into the environment variable like this:
 ```
 $GOPATH/bin/acra-keymaker --generate_master_key=master.key
 export ACRA_MASTER_KEY=`cat master.key | base64`
@@ -87,13 +87,13 @@ The generated keypair `client_name` and `client_name.pub` will appear in .acrake
 
 A one-line command.
 
-By default, AcraConnector is ready to talk with AcraServer:
+By default, AcraConnector is ready to talk to AcraServer:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host
 ```
 
-To point AcraConnector to AcraTranslator configure appropriate connection host/port/string and mode: 
+To point AcraConnector to AcraTranslator, configure an appropriate connection host/port/string and mode: 
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acratranslator_connection_host=acra.translator.host --mode=acratranslator
@@ -165,9 +165,9 @@ $GOPATH/bin/acra-connector --client_id=client_name --acratranslator_connection_h
 
 #### Changing configuration options
 
-You can run with the options from config or you can use the CLI parameters above. 
+You can run with the options from config or you can use the CLI parameters described above. 
 
-Copy the [example config](https://github.com/cossacklabs/acra/blob/master/configs/acra-connector.yaml) (`$REPO_DIR/configs/acra-connector.yaml` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-connector.yaml`), or generate the config yourself:
+Copy the [example config](https://github.com/cossacklabs/acra/blob/master/configs/acra-connector.yaml) (`$REPO_DIR/configs/acra-connector.yaml` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-connector.yaml`) or generate the config yourself:
 ```
 $GOPATH/bin/acra-connector --dump_config --config_file=<path_to_config_file/acra-connector.yaml>
 ```
@@ -185,9 +185,9 @@ AcraConnector will start listening on port `9494`, and will attempt to connect t
 --incoming_connection_string
 ```
 
-You can change the host and port that AcraConnector will be listening to receive data from AcraServer/AcraTranslator:
+You can change the host and port on which AcraConnector will be listening to receive the data from AcraServer/AcraTranslator:
 
-For example, listening port to 5432:
+For example, setting the listening port to 5432:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --incoming_connection_port=5432
@@ -199,7 +199,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=
 
 AcraServer supports two modes: binary data and HTTP API commands.
 
-Start AcraConnector with HTTP API port opened to accept API requests for AcraWebConfig and new Zones requests by sending request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
+Start AcraConnector with HTTP API port open to accept API requests for AcraWebConfig and new Zones' requests by sending a request to http://127.0.0.1:9191/getNewZone. With the former, you will receive a json file `{"id": "zoneid", "public_key": "base 64 encoded zone public key"}` in the response.
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=acra.server.host --http_api_enable
@@ -227,7 +227,8 @@ If you're running AcraConnector from the same machine that contains your app's c
 --acraserver_api_connection_string
 --acraserver_api_connection_port
 ```
-You might specify custom binary data and API connection strings (or pair of host and port) to connect to AcraServer:
+
+You might specify custom binary data and API connection strings (or a host/port pair) to connect to AcraServer:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=127.0.0.1 --acraserver_connection_port=10000
@@ -238,7 +239,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=
 --acraserver_tls_transport_enable
 ```
 
-Set SecureSessionId to use Themis Secure Session between AcraConnector and AcraServer. 
+Set SecureSessionId to use [Themis Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) between AcraConnector and AcraServer. 
 
 Alternatively, you can use TLS: set `acraserver_tls_transport_enable` to `true` to enable using TLS between AcraConnector and AcraServer. AcraConnector requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` path to the TLS server certificate and `tls_key` is the path to the TLS server key.
 
@@ -259,7 +260,7 @@ If the client application is connecting to the database with SSL enabled (i.e. s
 --acratranslator_connection_string
 ```
 
-To connect to AcraTranslator you should specify exact mode and provide connection parameters:
+To connect to AcraTranslator, you should specify the exact mode and provide the connection parameters:
 
 ```
 $GOPATH/bin/acra-connector --client_id=client_name --mode=acratranslator --acratranslator_connection_host=127.0.0.1 --acratranslator_connection_port=10000
@@ -271,13 +272,14 @@ $GOPATH/bin/acra-connector --client_id=client_name --mode=acratranslator --acrat
 --keys_dir
 ```
 
-Custom key directory location. By default, AcraConnector is looking for keys in `.acrakeys`, but you can specify another location.
+Sets a custom key directory location. By default, AcraConnector is looking for keys in `.acrakeys`, but you can specify another location.
 
 ```
 --disable_user_check
 ``` 
 
-Turn off the test that checks if AcraConnector has started from under a user different from the one running the app. This option was only added to simplify your tests!
+Turns off the test that checks if AcraConnector has started from under a user different from the one running the app. This option was only added to simplify your tests!     
+
  ```
 $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=127.0.0.1 --disable_user_check
 ```
@@ -285,7 +287,7 @@ $GOPATH/bin/acra-connector --client_id=client_name --acraserver_connection_host=
 ```
 --logging_format
 ```
-Change logging format to plaintext, CEF, or json. Read more about [analysing logs](https://github.com/cossacklabs/acra/wiki/Logging). 
+Changes logging format to plaintext, CEF, or json. Read more about [analysing logs here](https://github.com/cossacklabs/acra/wiki/Logging). 
 
 
 # AcraWriter
@@ -314,7 +316,7 @@ You can decrypt AcraStructs by sending database requests to AcraConnector and re
 
 Acra does not dictate a way of storing database requests in the database. If your code is a monolith running on one server as one service, it might make sense to point the writes into the same connections as reads, i.e. AcraConnector.
 
-However, if your code is a huge family of microservices where some of them just write data and some just read it, it is essential to be able to do it the way you want it. You can write AcraStructs generated by AcraWriter directly into the database. So you don't need to carry all the AcraConnector keys with every piece of code on every machine.
+However, if your code is a huge family of microservices where some of them just write data and some just read it, it is essential to be able to do it the way you want it. You can write AcraStructs generated by AcraWriter directly into the database so that you don't need to carry all the AcraConnector keys with every piece of code on every machine.
 
 For example, we're aware of a setup where AcraStructs are sent down the Kafka stream and emerge in the database at some further point in the future.
 
@@ -326,18 +328,18 @@ When you need to store some sensitive data:
 - before doing `INSERT`/`UPDATE` on data, you should use AcraWriter libraries 
 specific to your language, encrypting sensitive data into AcraStruct with AcraServer's 
 public key with suffix `_storage` (`some_client_id_storage.pub`) that is different from the keypair used by 
-AcraConnector for communicating with AcraServer.
+AcraConnector for communicating with AcraServer;     
 - then you can proceed with doing `INSERT`/`UPDATE`, either through AcraConnector or directly.
 
 ### Reads
 
 Read requests are the same as the regular reads, but their remote address is AcraConnector instead of your database listener. A typical PostgreSQL connection address would look like this: `postgresql://user:password@127.0.0.1:9494/db_name`.
 
-> Note for **PostgreSQL**: In the current layout, you aren't required to use SSL when trying to connect to the database. Transport protection for sensitive (decrypted) data is provided between AcraServer and AcraConnector via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). However, you can setup using SSL connection, too.
+> A note for **PostgreSQL**: In the current layout, you aren't required to use SSL when trying to connect to the database. Transport protection for the sensitive (decrypted) data is carried out between AcraServer and AcraConnector via [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). However, you can use SSL connection, too.
 
 ## Client-side with zones for PostgreSQL
 
-Zone-based encryption is the best way to cryptographically compartmentalise the data that comes from different sources, following the user's choice. Cryptographically, the Zones are a mechanism for modifying the AcraServer key according to the Zone ID and for mapping Zone's private keys during the decryption. In theory, you could use a new key for every record. However, it would introduce an unwanted overhead on AcraServer's performance. 
+Zone-based encryption is the best way to cryptographically compartmentalise the data that comes from different sources, following the user's choice. Cryptographically, the Zones are a mechanism for modifying the AcraServer's key according to the Zone ID and for mapping Zone's private keys during the decryption. In theory, you could use a new key for every record. However, it would introduce an unwanted overhead on AcraServer's performance. 
 
 ### Writing
 
@@ -348,13 +350,13 @@ To write AcraStruct with Zone keys, you need to:
 
 There are two ways you can generate the keys: 
 
-1. First, make sure that you already generated ACRA_MASTER_KEY and out it into an environmental variable, or generate it like this:     
+1. First, make sure that you've already generated ACRA_MASTER_KEY and put it into an environmental variable. If you haven't, you can generate it like this:     
 ```
 export ACRA_MASTER_KEY=$(echo -n "My_Very_Long_Key_Phrase_ge_32_chars" | base64)
 ```
-Read more about different types of keys used in Acra on [Key Management](https://github.com/cossacklabs/acra-wiki/blob/rename/Key-Management.md) page.
+Read more about the different types of keys used in Acra on [Key Management](https://github.com/cossacklabs/acra-wiki/blob/rename/Key-Management.md) page.
 
-2. Then build AcraAddZone utility in AcraServer from Acra repository:
+2. Then build the AcraAddZone utility in AcraServer from Acra repository:
 
 ```
 go build acra-addzone
@@ -368,13 +370,13 @@ When you run it, you should get JSON object that looks something like this:
 
 By decoding base64-wrapped public key, you get the binary Zone key, which can be used for generating AcraStructs.
 
-3. AcraConnector locally provides HTTP API to add Zones and return public keys on `127.0.0.1:9191/getNewZone`. You can change the port via `--incoming_connection_api_port` argument.
+3. AcraConnector locally provides HTTP API to add Zones and to return public keys on `127.0.0.1:9191/getNewZone`. You can change the port via `--incoming_connection_api_port` argument.
 
-Both approaches provide identical results. 
+Both approaches bring identical results. 
 
 ### Reading
 
-Reading with Zones takes place just as it does without Zones. However, to point AcraServer to the exact Zone key, it has to use, you need to structure your query in such a way that AcraStruct is preceded by the corresponding Zone ID in its answer. For example, you may want to store the Zone ID in the preceding column and execute the query in the following way: 
+Reading with Zones works just like it does without Zones. However, to point AcraServer to the exact Zone key it has to use, you need to structure your query in such a way that AcraStruct is preceded by the corresponding Zone ID in its answer. For example, you may want to store the Zone ID in the preceding column and execute the query in the following way: 
 
 ```
 SELECT id, lastname, zone, data, datetime FROM table;
@@ -388,7 +390,7 @@ If you keep the Zone ID in some other place (i.e. configuration file, other tabl
 SELECT id, lastname, 'DDDDDDDDQHpbUSOgYTzqCktp'::bytea, data, datetime FROM table;
 ```
 
-> Note: It's worth mentioning that `::bytea` conversion is necessary for PostgreSQL to work properly.
+> Note: It's worth mentioning that for PostgreSQL to work properly, `::bytea` conversion is necessary.
 
 
 
