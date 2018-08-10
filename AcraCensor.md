@@ -62,7 +62,7 @@ It might be useful not to apply whitelist/blacklist rules to some exact queries,
 AcraCensor compares each input query with queries from `query_ignore` list, if there is a match, query is being allowed through, and no blacklist/whitelist rules are applied for it.  
 
 
-## Whitelist, blacklist
+## Whitelist and blacklist
 
 There are two basic settings types for AcraCensor: 
 
@@ -106,7 +106,7 @@ By default `ignore_parse_error` is `false` (check [configs/acra-censor.example.y
 
 ## QueryCapture
 
-The QueryCapture logger is part of AcraCensor, it registers all the queries that pass through AcraServer and mark them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as input to whitelist/blacklist configurations.
+The QueryCapture logger is part of AcraCensor, it registers all the queries that pass through AcraServer and marks them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as input to whitelist/blacklist configurations.
 
 
 To activate QueryCapture logger you should create AcraCensor configuration file (see example [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)), define `query_capture` as handler, and set path to log file like this (AcraCensor will create log file itself)).
@@ -117,3 +117,11 @@ filepath: <path_to_file>
 ```
 
 Don't forget to enable AcraCensor: set path to `acra-censor.yaml` in the [AcraServer configuration file](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml).
+
+Exact values from query_capture log is being replaced for security purposes:
+
+```
+{"RawQuery":"rollback","_BlockedByWebConfig":false}
+{"RawQuery":"update pg_settings set setting = :replaced1 where name = :replaced2","_BlockedByWebConfig":false}
+{"RawQuery":"insert into test(a, b, c) values (:replaced1, :replaced2, :replaced3)","_BlockedByWebConfig":false}
+```
