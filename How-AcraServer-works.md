@@ -4,15 +4,15 @@ AcraServer is a very important part of Acra — it is the server responsible for
 
 # How AcraServer works
 
-- Upon the first AcraConnector connection, AcraServer does not connect to the database and sits in the waiting mode instead. The type of the database is defined by setting `postgresql_enable` or `mysql_enable` fields to true. By default, AcraServer is trying to connect to PostgreSQL.
-- If client application is connecting to the database with SSL enabled (`sslmode` values either allowed or required), you should define `tls_db_sni` field for AcraServer. It indicates database hostname that AcraServer checks during TLS handshake on the connection attempt.
+- Upon the first AcraConnector connection, AcraServer does not automatically connect to the database and sits in the waiting mode instead. The type of the database is defined by setting `postgresql_enable` or `mysql_enable` fields to `true`. By default, AcraServer is trying to connect to PostgreSQL.
+- If the client application is connecting to the database where SSL is enabled (`sslmode` values either allowed or required), you should define `tls_db_sni` field for AcraServer. It indicates database hostname that AcraServer checks during the TLS handshake on the connection attempt.
 - When the first AcraConnector connection arrives, AcraServer initialises secure communication.
    * By default, communication is based on [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). During the initialisation stage, AcraConnector sends its ID within the Secure Session protocol, whereas AcraServer tries to find the public key `<id>.pub` and private key `<id>_server`, which should be in `.acrakeys` or wherever the `keys_dir` parameter points to. If such keys are found, AcraServer is able to establish the connection.
-   * Another option is to use TLS connection (it can be enabled by setting `acraconnector_tls_transport_enable` flag to `true`). AcraServer requires the path to keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` is the path to TLS server certificate and `tls_key` is the path to TLS server key. Bear in mind that you need explicitly set the `client_id` as currently, AcraServer can only process zoneless connections when using a single `client_id`. 
-- After a successful initialisation of the session, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraConnector into the database. Upon receiving the answer, AcraServer attempts to decrypt `zone_id` and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
-- If AcraStruct was recognised (with or without a Zone), AcraServer will attempt to unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace the AcraStruct with the decrypted payload, change the packet's length, and return the answer to the application via AcraConnector. Acra allows users to combine several Zones and Zone-dependent AcraStructs into one query — the only rule is that for each AcraStruct an attempt at decryption will be made (using the Zone key that corresponds to the latest preceding matching Zone_id). AcraServer reads decryption keys from key folder and stores them in memory in encrypted form. It uses LRU cache to increase performance by keeping only actively used keys in memory. The size of LRU cache can be configured depending on your server’s load.
-- If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer logs the detection, then either shut down itself, or runs an alarm script and returns decrypted data, depending on the pre-set parameters (`poison_run_script_file`, `poison_shutdown_enable`).  
-- Every incoming request to AcraServer is passed through [AcraCensor (Acra's firewall)](https://github.com/cossacklabs/acra/wiki/acracensor). AcraCensor will pass allowed queries and return error on forbidden ones. Rules are configured and stored in `yaml` file.
+   * Another option is to use TLS connection (can be enabled by setting `acraconnector_tls_transport_enable` flag to `true`). AcraServer requires the path to the keys and certificates: `tls_ca` is the path to root certificate; `tls_cert` is the path to TLS server certificate and `tls_key` is the path to TLS server key. Bear in mind that you need to explicitly set the `client_id` as currently AcraServer can only process zoneless connections when a single `client_id` is used. 
+- After a successful session initialisation, AcraServer creates a database connection via `--db_host`/`--db_port` parameters and starts forwarding all the requests coming from AcraConnector into the database. Upon receiving the answer, AcraServer attempts to decrypt `zone_id` and AcraStruct. If Zones are disabled, the stream only gets parsed for AcraStruct. If AcraStruct was not detected, the response of the database will be passed 'as is'.
+- If AcraStruct was recognised (with or without a Zone), AcraServer will attempt to unpack the AcraStruct and to decrypt the payload. After that, AcraServer will replace the AcraStruct with the decrypted payload, change the packet's length, and return the answer to the application via AcraConnector. Acra allows users to combine several Zones and Zone-dependent AcraStructs into one query — the only rule is that for each AcraStruct an attempt at decryption will be made (using the Zone key that corresponds to the latest preceding matching Zone_id). AcraServer reads decryption keys from key folder and stores them in memory in encrypted form. It uses LRU cache to increase performance by keeping only the actively used keys in the memory. The size of LRU cache can be configured depending on your server’s load.
+- If AcraServer detects a [poison record](https://github.com/cossacklabs/acra/wiki/Intrusion-detection) within the AcraStruct's decryption stream, AcraServer logs the detection and either perfroms a shut down on itself, or runs an alarm script and returns the decrypted data, depending on the pre-set parameters (`poison_run_script_file`, `poison_shutdown_enable`).  
+- Every incoming request to AcraServer is passed through [AcraCensor (Acra's firewall)](https://github.com/cossacklabs/acra/wiki/acracensor). AcraCensor will let through the allowed queries and return error on the forbidden ones. Rules are configured and stored in a `yaml` file.
 - The cycle loops and repeats ∞.
 
 # Getting started with AcraServer
@@ -38,7 +38,7 @@ Now, move to step 2 – [launch AcraServer](https://github.com/cossacklabs/acra/
 
 > Note: Skip this if you used the Docker method described above.
 
-- Install dependencies: [Themis](https://www.github.com/cossacklabs/themis) cryptographic library: 
+- Install the dependencies: [Themis](https://www.github.com/cossacklabs/themis) cryptographic library: 
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -53,15 +53,15 @@ sudo make install
 go get github.com/cossacklabs/acra/cmd/acra-server
 ```
 
-> Note: Hereinafter all the commands starting with 'go' are meant to be executed from the 'acra' folder (the folder with the repository code).
+> Note: All the commands starting with 'go' are meant to be executed from the 'acra' folder (the folder with the repository code).
 
-- Install key generation utility:
+- Install the key generation utility:
 
 ```
 go get github.com/cossacklabs/acra/cmd/acra-keymaker
 ```
 
-- Use `acra-keymaker` to generate master key into `master.key` file and assign it into the environment variable like this:
+- Use `acra-keymaker` to generate master key into the `master.key` file and assign it into the environment variable like this:
 ```
 $GOPATH/bin/acra-keymaker --generate_master_key=master.key
 export ACRA_MASTER_KEY=`cat master.key | base64`
@@ -92,13 +92,13 @@ The keypair for AcraWriter has two keys: public, that is used on AcraWriter side
 
 A one-line command that takes many parameters :)
 
-By default AcraServer is ready to talk with AcraConnector and PostgreSQL database:
+By default, AcraServer is ready to talk with AcraConnector and PostgreSQL database:
 
 ```
 $GOPATH/bin/acra-server --client_id=client_name --incoming_connection_host=acra.connector.host --incoming_connection_port=9393 --db_host=postgresql.db.host --db_port=5432
 ```
 
-AcraServer is one part of the maze, read about [AcraConnector setup](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter) to put them all together.
+AcraServer is just one part of the whole, read about the [AcraConnector setup](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter) to put it all together.
 
 # AcraServer CLI reference
 
@@ -183,8 +183,7 @@ AcraServer is one part of the maze, read about [AcraConnector setup](https://git
 
 ## Configuration files
 
-All these parameters are available via a YAML-file which you can feed through `--config_file` CLI argument. You can take a look at a example configuration file in [config/acra-server.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). You can copy the example config (`$REPO_DIR/configs/acra-server.yaml` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.yaml`), or generate one yourself.
-Use: 
+All these parameters are available in a yaml-file which you can feed to the system through `--config_file` CLI argument. You can take a look at an example configuration file in [config/acra-server.yaml](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). You can copy the example config (`$REPO_DIR/configs/acra-server.yaml` or from GOPATH `$GOPATH/src/github.com/cossacklabs/acra/configs/acra-server.yaml`). You can also generate one yourself. Use: 
 
 ```
 $GOPATH/bin/acra-server --dump_config > acra-server.yaml
