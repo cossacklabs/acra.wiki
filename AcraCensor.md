@@ -96,6 +96,77 @@ Patterns work in the following manner: when a query addressing the database is c
 
 Query type restriction applies: only the `SELECT` type is allowed. The rest of the queries are still not supported. 
 
+#### Supported patterns
+This is a work-in-progress area, the list is a subject of fixes and updates.
+
+- `%%VALUE%%` represents literal value (string, binary, number, boolean).
+
+  Currently supported only in `where <field> = %%VALUE%%` expressions.
+   
+  | pattern |
+  | ------- |
+  | `SELECT a from t where ID = %%VALUE%%` |
+
+
+  | matching queries |
+  | --------------- |
+  | `SELECT a FROM t WHERE ID = '123'`<br/> `SELECT a FROM t WHERE ID = 35` |
+
+
+  | non-matching queries |
+  | --------------- |
+  | `SELECT a, b FROM t WHERE ID = '123'`<br/> `SELECT a FROM anothertable WHERE ID = '123`<br/> `SELECT a FROM t WHERE ID > '123` |
+
+- `%%WHERE%%` represents one or more expressions after `WHERE` statement.
+   
+  | pattern |
+  | ------- |
+  | `SELECT users FROM company %%WHERE%%` |
+
+
+  | matching queries |
+  | --------------- |
+  | `SELECT users FROM company WHERE title = 'engineer'`<br/> `SELECT users FROM company WHERE AGE IN ( 25, 27 )`<br/> `SELECT users FROM company WHERE NAME LIKE 'Pa%'`<br/> `SELECT users FROM company WHERE A=(SELECT age FROM company WHERE salary > 65000 limit 1) and B=(SELECT age FROM company123 WHERE salary > 1000 limit 1)` |
+
+
+  | non-matching queries |
+  | --------------- |
+  | `SELECT users, cats FROM company WHERE a = 'someValue'`<br/> `SELECT age FROM company4 WHERE age IS NULL` <br/> `SELECT users FROM company4 INNER JOIN (SELECT age FROM company WHERE id = 1) AS t ON t.id=another_table.id WHERE AGE NOT IN (25, 27)` |
+
+- `%%COLUMN%%` represents a column name after `SELECT` statement.
+   
+  | pattern |
+  | ------- |
+  | `SELECT %%COLUMN%%, %%COLUMN%% FROM company` |
+
+
+  | matching queries |
+  | --------------- |
+  | `SELECT users, cats FROM company`<br/> `SELECT a, b FROM t WHERE ID = '123'` |
+
+
+  | non-matching queries |
+  | --------------- |
+  | `SELECT users FROM company`<br/> `SELECT users, cats, chameleons FROM company` <br/> `SELECT users, cats, chameleons FROM company`<br/>`SELECT users, cats FROM zoo` |
+
+- `%%SELECT%%` represents a whole `SELECT` expression.
+   
+  | pattern |
+  | ------- |
+  | `%%SELECT%%` |
+
+
+  | matching queries |
+  | --------------- |
+  | `SELECT users, cats FROM company`<br/> `SELECT dogs, chameleons FROM company`<br/>`SELECT SUM(Salary) FROM Employee WHERE Emp_Age < 30` |
+
+
+  | non-matching queries |
+  | --------------- |
+  | `INSERT INTO SalesStaff3 (StaffID, FullNameTbl) VALUES (X, M);`<br/> `CREATE DATABASE stories` <br/> `DROP TABLE users` |
+
+We will update this list with handy configuration examples, until then please check examples we are using for integration testing in [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs), and AcraCensor [unit tests](https://github.com/cossacklabs/acra/blob/master/acra-censor/acra-censor_test.go) themselves. We will appreciate your questions and Pull Requests.
+
 ## Unparseable queries
 
 Sometimes AcraCensor can't parse particular SQL queries. It's potentially dangerous to send these queries to the database, so AcraCensor blocks "unparseable" queries by default. 
