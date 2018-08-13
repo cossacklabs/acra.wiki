@@ -110,15 +110,15 @@ $GOPATH/bin/acra-rollback --client_id=client --postgresql_enable --connection_st
 
 ## Decrypting AcraStructs encrypted without zones
 
-You need pass as arguments:
-* `--postgresql_enable` or `--mysql_enable` to select database type
-* select SQL query for fetching data from database `-select "select data from data_table;"`
+You need pass the following as arguments:
+* `--postgresql_enable` or `--mysql_enable` to select database type;    
+* select SQL query for fetching data from database `-select "select data from data_table;"`;    
 * insert SQL query with placeholder `$1` in which place will be inserted data or 
 binded for inserting directly to database (if you will use `--execute` param) `--insert 'insert into test_insert(data) values($1);`
-* client id for finding key `--client_id=onekey`
-* connection string that will be used to connect to db `--connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432"`
+* client id for finding key `--client_id=onekey`;    
+* connection string that will be used to connect to db `--connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432"`.    
 
-The script will search for the key in `.acrakeys` folder with name `<client_id>`, then generate SQL insert queries to file `decrypted.sql`. If you use `--execute` argument, script will insert data into database too. If you don't want to create the output file while executing insert, pass empty filename like `--output_file=""`
+The script will search for the key in thr `.acrakeys` folder with name `<client_id>`, then generate SQL insert queries to file `decrypted.sql`. If you use `--execute` argument, the script will insert data into the database, too. If you don't want to create the output file while executing an insert, pass the empty filename as `--output_file=""`
 
 ```
 $GOPATH/bin/acra-rollback --postgresql_enable --select "select data from data_table;" --insert 'insert into test_insert(data) values($1);' --connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" --client_id=onekey
@@ -128,10 +128,10 @@ $GOPATH/bin/acra-rollback --postgresql_enable --select "select data from data_ta
 
 Same as above, but:
 
-* use `--zonemode_enable` parameter
-* you don't need pass client id
-* provided SELECT SQL query must fetch zone and data from database and zone should be first `--select "select zone, data from data_table;"`
-* all zone private keys should be placed in keys dir (`.acrakeys` by default)
+* use `--zonemode_enable` parameter;
+* you don't need pass the client id;
+* the provided SELECT SQL query must fetch zone and data from the database and zone should be first `--select "select zone, data from data_table;"`
+* all zone private keys should be placed in teh keys directory (`.acrakeys` by default).
 
 ```
 $GOPATH/bin/acra-rollback --postgresql_enable --select "select zone, data from data_table;" --insert 'insert into test_insert(data) values($1);' --connection_string="dbname=some_database user=postgres password=postgres host=127.0.0.1 port=5432" --zonemode_enable
@@ -139,13 +139,13 @@ $GOPATH/bin/acra-rollback --postgresql_enable --select "select zone, data from d
 
 ## Saving decrypted data to the file 
 
-Instead of inserting data back to the database, you can print it to the output file, then handle it later. Change `insert` query to simple `'$1;'` like this:
+Instead of inserting the data back into the database, you can print it to the output file and handle it later. Change the `insert` query to simple `'$1;'` like this:
 
 ```
 $GOPATH/bin/acra-rollback --client_id=client --postgresql_enable --connection_string="dbname=acra user=postgres password=postgres host=127.0.0.1 port=5432" --output_file=data.txt --select="select data from test_example_without_zone;" --insert='$1;'
 ```
 
-If decryption succeed, `data.txt` will contain encrypted data separated by `\n`.
+If the decryption is successful, `data.txt` will contain the encrypted data separated by `\n`.
 
 
 ## Poison records
