@@ -192,7 +192,7 @@ Don't forget to enable AcraCensor: set path to `acra-censor.yaml` in the [AcraSe
 Exact values from query_capture log is being replaced for security purposes:
 
 ```
-{"RawQuery":"rollback","_BlockedByWebConfig":false}
-{"RawQuery":"update pg_settings set setting = :replaced1 where name = :replaced2","_BlockedByWebConfig":false}
-{"RawQuery":"insert into test(a, b, c) values (:replaced1, :replaced2, :replaced3)","_BlockedByWebConfig":false}
+{"raw_query":"commit","_blacklisted_by_web_config":false}
+{"raw_query":"update pg_settings set setting = :replaced1 where name = :replaced2","_blacklisted_by_web_config":false}
+{"raw_query":"select data from test where id = :replaced1","_blacklisted_by_web_config":false}
 ```
