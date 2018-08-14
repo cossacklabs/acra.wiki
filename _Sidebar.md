@@ -22,6 +22,7 @@
 - [Server side: AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works)
 - [AcraCensor — Acra’s firewall](https://github.com/cossacklabs/acra/wiki/AcraCensor)
 - [AcraWebConfig web server](https://github.com/cossacklabs/acra/wiki/AcraWebConfig)
+- [AcraTranslator](https://github.com/cossacklabs/acra/wiki/AcraTranslator)
 
 **Using Acra**
 - [Managing the keys](https://github.com/cossacklabs/acra/wiki/Key-Management)
