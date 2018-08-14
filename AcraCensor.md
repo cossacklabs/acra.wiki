@@ -2,7 +2,7 @@
 
 ## AcraCensor — Acra’s firewall
 
-AcraCensor is a separate SQL firewall module for AcraServer, that checks every incoming request. AcraCensor will pass allowed queries to the database and return error on forbidden ones. AcraCensor can be configured for your exact use-case, allowing to setup whitelist and blacklist for tables, query patterns and exact queries. AcraCensor works with both MySQL and PostgreSQL protocols.
+AcraCensor is a separate SQL firewall module for AcraServer, that checks every incoming request. AcraCensor will pass allowed queries to the database and return error on forbidden ones. AcraCensor can be configured for your exact use-case, allowing to setup whitelist and blacklist for tables, query patterns and exact queries. AcraCensor works with both MySQL and PostgreSQL protocols. It is build on top of [this sqlparser](https://github.com/xwb1989/sqlparser) which works a bit better with MySQL protocol.
 
 AcraServer starts AcraCensor if configuration rules file is present. You should set up path for AcraCensor configuration file using `--acracensor_config_file` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based example from [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml). You can use this example config as a template for your own, using the database of your choice.
 
@@ -20,7 +20,7 @@ Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-wo
 
 This an example configuration file for AcraCensor. File describes several handlers, their position in the file represents their priority of processing. 
 
-We suggest next structure of handlers for better security: put `query_capture` first to log every query into `censor_log`, then `query_ignore` to ignore some database-specific control queries that occur only on database start up, then the  `blacklist` handler to block all unwanted queries, and finally the `whitelist` handler to allow some specific "normal" queries.
+We suggest next structure of handlers for better security: put `query_capture` first to log every query into `censor_log`, then `query_ignore` to ignore some database-specific control queries that occur on database start up and when db drives check connections, then the  `blacklist` handler to block all unwanted queries, and finally the `whitelist` handler to allow some specific "normal" queries.
 
 ```
 ignore_parse_error: false
@@ -59,7 +59,9 @@ See explanation for each handler below starting from the most important ones.
 
 It might be useful not to apply whitelist/blacklist rules to some exact queries, for example, the SQL queries on starting up the database. 
 
-AcraCensor compares each input query with queries from `query_ignore` list, if there is a match, query is being allowed through, and no blacklist/whitelist rules are applied for it.  
+We suggest looking into [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs) to check which PostgreSQL and MySQL queries we added to ignore list for running integration tests.
+
+AcraCensor compares each input query with queries from `query_ignore` list, if there is a match, query is being allowed through, and no blacklist/whitelist rules are applied for it. 
 
 
 ## Whitelist and blacklist
@@ -101,7 +103,7 @@ This is a work-in-progress area, the list is a subject of fixes and updates.
 
 - `%%VALUE%%` represents literal value (string, binary, number, boolean).
 
-  Currently supported only in `where <field> = %%VALUE%%` expressions.
+  Currently supported only in comparing with literal expressions: `where <exact_field> = %%VALUE%%`, `where <exact_field> > %%VALUE%%`, `where <exact_field> >= %%VALUE%%`.
    
   | pattern |
   | ------- |
@@ -133,7 +135,7 @@ This is a work-in-progress area, the list is a subject of fixes and updates.
   | --------------- |
   | `SELECT users, cats FROM company WHERE a = 'someValue'`<br/> `SELECT age FROM company4 WHERE age IS NULL` <br/> `SELECT users FROM company4 INNER JOIN (SELECT age FROM company WHERE id = 1) AS t ON t.id=another_table.id WHERE AGE NOT IN (25, 27)` |
 
-- `%%COLUMN%%` represents a column name after `SELECT` statement.
+- `%%COLUMN%%` represents a column expression after `SELECT` statement.
    
   | pattern |
   | ------- |
