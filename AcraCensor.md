@@ -2,9 +2,9 @@
 
 ## AcraCensor — Acra’s firewall
 
-AcraCensor is a separate SQL firewall module for AcraServer, that checks every incoming request. AcraCensor will pass allowed queries to the database and return error on forbidden ones. AcraCensor can be configured for your exact use-case, allowing to setup whitelist and blacklist for tables, query patterns and exact queries. AcraCensor works with both MySQL and PostgreSQL protocols. It is build on top of [this sqlparser](https://github.com/xwb1989/sqlparser) which works a bit better with MySQL protocol.
+AcraCensor is a separate SQL firewall module for AcraServer that checks every incoming request. AcraCensor will let the allowed queries through to the database and return an error on forbidden ones. AcraCensor can be configured for your exact use case, allowing to setup a whitelist and a blacklist for tables, query patterns, and exact queries. AcraCensor works with both MySQL and PostgreSQL protocols. It is built on top of [this sqlparser](https://github.com/xwb1989/sqlparser), which works a bit better with MySQL protocol.
 
-AcraServer starts AcraCensor if configuration rules file is present. You should set up path for AcraCensor configuration file using `--acracensor_config_file` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based example from [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml). You can use this example config as a template for your own, using the database of your choice.
+AcraServer starts AcraCensor if a configuration rules' file is present. You should set up the path for AcraCensor's configuration file using `--acracensor_config_file` parameter in [`acra-server.yaml` configuration](https://github.com/cossacklabs/acra/blob/master/configs/acra-server.yaml). The [acra/configs](https://github.com/cossacklabs/acra/tree/master/configs) folder stores an example of the configuration settings for a firewall created based example from [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml). You can use this example config as a template for your own, using the database of your choice.
 
 
 Starting AcraCensor using exact configuration file:
@@ -13,14 +13,14 @@ Starting AcraCensor using exact configuration file:
 $GOPATH/bin/acra-server --acracensor_config_file=configs/acra-censor.example.yaml --client_id=client_name --incoming_connection_host=acra.connector.host --db_host=postgresql.db.host 
 ```
 
-Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works) documentation page to check other AcraServer's configuration options.
+Refer to [AcraServer](https://github.com/cossacklabs/acra/wiki/How-AcraServer-works) documentation page to see the other AcraServer's configuration options.
 
 
 ## Configuring AcraCensor rules
 
-This an example configuration file for AcraCensor. File describes several handlers, their position in the file represents their priority of processing. 
+This is an example configuration file for AcraCensor. The file describes several handlers. Their position in the file represents their priority of processing. 
 
-We suggest next structure of handlers for better security: put `query_capture` first to log every query into `censor_log`, then `query_ignore` to ignore some database-specific control queries that occur on database start up and when db drives check connections, then the  `blacklist` handler to block all unwanted queries, and finally the `whitelist` handler to allow some specific "normal" queries.
+We suggest the next structure of handlers for better security: put `query_capture` first to log every query into the `censor_log`, then put `query_ignore` to ignore some database-specific control queries that occur when the database is starting and when the database drives check connections, then put the `blacklist` handler to block all the unwanted queries, and finally put the `whitelist` handler to allow some specific "normal" queries.
 
 ```
 ignore_parse_error: false
@@ -53,25 +53,25 @@ handlers:
       - "SELECT * from users where type=public"
 ```
 
-See explanation for each handler below starting from the most important ones.
+See the explanation for each handler below, in order of importance.
 
 ## Ignoring specific queries
 
 It might be useful not to apply whitelist/blacklist rules to some exact queries, for example, the SQL queries on starting up the database. 
 
-We suggest looking into [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs) to check which PostgreSQL and MySQL queries we added to ignore list for running integration tests.
+We suggest looking into [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs) to see which PostgreSQL and MySQL queries we've added to ignore list for running integration tests.
 
-AcraCensor compares each input query with queries from `query_ignore` list, if there is a match, query is being allowed through, and no blacklist/whitelist rules are applied for it. 
+AcraCensor compares each input query with queries from the `query_ignore` list. If there is a match, the query is being allowed through and no blacklist/whitelist rules are applied. 
 
 
 ## Whitelist and blacklist
 
 There are two basic settings types for AcraCensor: 
 
-- The **whitelist**, which allows something and restricts/forbids everything else. 
+- The **whitelist**, which allows something specific and restricts/forbids everything else. 
 - The **blacklist**, which allows everything and forbids something specific.  
 
-For each list, there the settings available that regulate:
+For each list, there are settings that regulate:
 
 - Queries,
 - Tables,
@@ -81,14 +81,15 @@ You can setup the whitelist and the blacklist separately or simultaneously.
 The order of priority for the lists is defined by their order in the configuration file.
 Priority of work for one of the lists is the following: `queries`, followed by `tables`, followed by `rules`. 
 
-### Queries 
-Queries work in the following manner: the queries that are addressed to the database are alternately checked (lines are compared) for matching the queries that the firewall needs to block/allow. If there is a match, the query that addresses the database is blocked and a corresponding error is returned (if it’s AcraCensor’s blacklist at work) or the query is allowed through (if it matches a record in the whitelist of AcraCensor).     
+### Queries     
+
+Queries work in the following manner: the queries addressed to the database are alternately checked (lines are compared) for the queries matching the ones that the firewall needs to block/allow. If there is a match, the query addressing the database is blocked and a corresponding error is returned (if it’s AcraCensor’s blacklist at work) or the query is allowed through (if it matches a record in the whitelist of AcraCensor).     
     
 There are no restrictions for the query types (`SELECT`, `INSERT`, `UNION`, etc.).
 
 ### Tables
 
-Tables work in the following manner: names of tables are alternately extracted from the queries that address the database and each table is compared with the list of tables from configuration file. If a matching table is detected, the query is blocked and the corresponding error is returned (if it is AcraCensor’s blacklist at work) or allowed (if it matches a record in the whitelist of AcraCensor).    
+Tables work in the following manner: names of tables are alternately extracted from the queries that address the database and each table is compared with the list of tables from the configuration file. If a matching table is detected, the query is blocked and the corresponding error is returned (if it is AcraCensor’s blacklist at work) or allowed (if it matches a record in the whitelist of AcraCensor).    
 
 There is a restriction for query types: only `SELECT` and `INSERT` types are allowed, other query types are not supported.
 
@@ -103,7 +104,7 @@ This is a work-in-progress area, the list is a subject of fixes and updates.
 
 - `%%VALUE%%` represents literal value (string, binary, number, boolean).
 
-  Currently supported only in comparing with literal expressions: `where <exact_field> = %%VALUE%%`, `where <exact_field> > %%VALUE%%`, `where <exact_field> >= %%VALUE%%`.
+  Currently supported only in comparisons to literal expressions: `where <exact_field> = %%VALUE%%`, `where <exact_field> > %%VALUE%%`, `where <exact_field> >= %%VALUE%%`.
    
   | pattern |
   | ------- |
@@ -167,11 +168,11 @@ This is a work-in-progress area, the list is a subject of fixes and updates.
   | --------------- |
   | `INSERT INTO SalesStaff3 (StaffID, FullNameTbl) VALUES (X, M);`<br/> `CREATE DATABASE stories` <br/> `DROP TABLE users` |
 
-We will update this list with handy configuration examples, until then please check examples we are using for integration testing in [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs), and AcraCensor [unit tests](https://github.com/cossacklabs/acra/blob/master/acra-censor/acra-censor_test.go) themselves. We will appreciate your questions and Pull Requests.
+This list is constantly updating with handy configuration examples. Please see the examples we are using for integration testing in [tests/acra-censor_configs](https://github.com/cossacklabs/acra/tree/master/tests/acra-censor_configs) and AcraCensor's [unit tests](https://github.com/cossacklabs/acra/blob/master/acra-censor/acra-censor_test.go). We will also appreciate your questions and [Pull Requests](https://github.com/cossacklabs/acra/pulls).
 
 ## Unparseable queries
 
-Sometimes AcraCensor can't parse particular SQL queries. It's potentially dangerous to send these queries to the database, so AcraCensor blocks "unparseable" queries by default. 
+Sometimes AcraCensor can't parse some particular SQL queries. It's potentially dangerous to send these queries to the database so AcraCensor blocks "unparseable" queries by default. 
 
 However, setting the configuration flag `ignore_parse_error` to `true` will push AcraCensor to ignore "unparseable" queries and send them to the database. Otherwise, all such queries should be added to the QueryIgnore `Queries` manually.
 
@@ -179,10 +180,9 @@ By default `ignore_parse_error` is `false` (check [configs/acra-censor.example.y
 
 ## QueryCapture
 
-The QueryCapture logger is part of AcraCensor, it registers all the queries that pass through AcraServer and marks them as restricted, when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can be next passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as input to whitelist/blacklist configurations.
+The QueryCapture logger is a part of AcraCensor, it registers all the queries that pass through AcraServer and marks them as restricted when necessary (by default, all the queries are marked as "allowed"). The specially marked queries can then be passed to the existing processors (the whitelist and the blacklist) and you can set your own query management policy. In other words, you can log all unique queries, and then use this log as an input to whitelist/blacklist configurations.
 
-
-To activate QueryCapture logger you should create AcraCensor configuration file (see example [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)), define `query_capture` as handler, and set path to log file like this (AcraCensor will create log file itself)).
+To activate QueryCapture logger, you need to create AcraCensor configuration file (see the example [`configs/acra-censor.example.yaml`](https://github.com/cossacklabs/acra/blob/master/configs/acra-censor.example.yaml)), define `query_capture` as handler, and set path to the log file in a similar manner (AcraCensor will create a log file on its own)).
 
 ```
 handler: query_capture
