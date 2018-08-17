@@ -4,7 +4,7 @@ Acra uses [Themis](https://www.github.com/cossacklabs/themis) for performing cry
 
 There are many languages / architectures supported by Themis and most of them will eventually be supported by Acra, too. 
 
-# Installation steps common for all the available languages
+# Installation steps common for most of available languages
 
 ## Install dependencies
 
@@ -29,8 +29,6 @@ cd acra
 ```
 
 # Python
-
-> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
 
 ## Installation
 
@@ -58,8 +56,6 @@ Output
 
 # Ruby
 
-> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
-
 ## Installation
 
 ```bash
@@ -85,7 +81,10 @@ Finished in 0.003829s, 261.1501 runs/s, 0.0000 assertions/s.
 
 ## Examples
 [With zones](https://github.com/cossacklabs/acra/blob/master/examples/ruby/example_with_zone.rb) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/ruby/example.rb)
+
 # Nodejs
+> IMPORTANT: Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages).
+
 ## Installation
 ```bash
 sudo apt install node npm
@@ -108,7 +107,7 @@ work
 
 # PHP
 
-> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
+> IMPORTANT: Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages).
 
 ## Installation
 ```bash
@@ -137,7 +136,7 @@ Now use `acra/wrappers/php/acrawriter.php` in your project. In future
 
 # Golang
 
-> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
+> IMPORTANT: Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages).
 
 ## Installation
 ```bash
@@ -161,8 +160,6 @@ ok  	github.com/cossacklabs/acra/acra-writer	0.112s
 
 
 # iOS
-
-> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
 
 ## Installation via CocoaPods
 
