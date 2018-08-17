@@ -30,6 +30,8 @@ cd acra
 
 # Python
 
+> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
+
 ## Installation
 
 ```bash
@@ -55,6 +57,8 @@ Output
 [With zones](https://github.com/cossacklabs/acra/blob/master/examples/python/example_with_zone.py) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/python/example_without_zone.py)
 
 # Ruby
+
+> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
 
 ## Installation
 
@@ -103,6 +107,9 @@ work
 [With zones](https://github.com/cossacklabs/acra/blob/master/examples/nodejs/examples_with_zone.js) and [without zones](https://github.com/cossacklabs/acra/blob/master/examples/nodejs/examples_without_zones.js)
 
 # PHP
+
+> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
+
 ## Installation
 ```bash
 sudo apt install php5 php5-dev
@@ -129,6 +136,9 @@ Now use `acra/wrappers/php/acrawriter.php` in your project. In future
 [With Zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example_with_zone.php) and [without Zones](https://github.com/cossacklabs/acra/blob/master/examples/php/example.php)
 
 # Golang
+
+> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
+
 ## Installation
 ```bash
 sudo apt install golang
@@ -151,6 +161,8 @@ ok  	github.com/cossacklabs/acra/acra-writer	0.112s
 
 
 # iOS
+
+> IMPORTANT! Before proceeding, you need to [install the dependencies and Themis](https://github.com/cossacklabs/acra/wiki/AcraWriter-installation#installation-steps-common-for-all-the-available-languages)!!! 
 
 ## Installation via CocoaPods
 
