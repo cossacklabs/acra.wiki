@@ -1,6 +1,9 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 # Before you start
 
-**Please read the [docs](https://www.github.com/cossacklabs/acra/wiki)!**          
+**Please read the [docs](https://docs.cossacklabs.com/products/acra/)!**          
  
 There are some fundamental concepts that we highly advise you to understand before proceeding even with this quick start guide.
 
