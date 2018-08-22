@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 # Installing AcraWriter — Building AcraWriter for your language
 
 Acra uses [Themis](https://www.github.com/cossacklabs/themis) for performing cryptographic computations. AcraWriter is basically Themis + high-level code that generates [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) from the input data and public key.
