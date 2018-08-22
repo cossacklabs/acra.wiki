@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 # Acra & Docker
 
 If you've been wondering if you can use containers with Acra, the answer is yes you can. Acra works with [Docker](https://www.docker.com/what-docker) as we've put some effort into helping you run Acra within Docker. However, we advise only doing this for testing purposes, and NOT in real-world production environments.
