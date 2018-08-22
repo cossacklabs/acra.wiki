@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 Acra currently supports PostgreSQL and MySQL as backends (we are also actively working on expanding the number of supported backends for Acra). This page contains all the important specific configuration information for PostgreSQL you need to know. 
 
 ## Data types
