@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 ## Security design
 
 Acra is built to provide selective encryption only to the records that require such protection. 
