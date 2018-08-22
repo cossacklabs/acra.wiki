@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 # Rolling back your database 
 
 Encrypting your sensitive data might feel like a solely one-way process — but what to do if you change your mind, need to change the key layout (i.e. go from zoneless mode to using Zones or vice-versa), or re-generate all the keys? Perform a rollback!
