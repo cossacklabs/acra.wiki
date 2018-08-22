@@ -1,3 +1,6 @@
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 The migration guide of moving from Acra `0.77.0` to Acra `0.80.0`.
 
 We did a global renaming of Acra components and configuration parameters for most of them. We believe that updated naming will decrease confusion about components' functions, and will make Acra setup and usage easier.
