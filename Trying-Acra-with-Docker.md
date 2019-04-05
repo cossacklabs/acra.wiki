@@ -375,4 +375,7 @@ python examples/python/example_with_zone.py \
     --print \
     --zone_id=DDDDDDDDINCORRECTZONEIDW
 ```
-You will see that AcraServer couldn't decrypt and passed the data as is.
+You will see that AcraServer couldn't decrypt and passed the data as is.    
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
