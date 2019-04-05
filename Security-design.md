@@ -72,3 +72,6 @@ By differentiating the sensitive data via [Zones](https://github.com/cossacklabs
 - Zone IDs are used as context when encrypting Secure Cell, providing additional protection.
 
 Zone data is supplied to an app via JSON (i.e. `{"id": "...", "public_key": "..."}`) from [HTTP api](https://github.com/cossacklabs/acra/wiki/AcraWebConfig) or [console utility](https://github.com/cossacklabs/acra/wiki/AcraConnector-and-AcraWriter).
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
