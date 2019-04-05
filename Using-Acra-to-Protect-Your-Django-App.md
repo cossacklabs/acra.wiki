@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Using Acra to Protect Your Django App (step-by-step)](https://docs.cossacklabs.com/pages/using-acra-to-protect-your-django-app/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Using Acra to Protect Your Django App
@@ -477,4 +477,7 @@ And if we try to print the data with incorrect Zone ID through AcraConnector, we
 Congratulations! Acra is now working with Zones! 
 
 ## Conclusion
-As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative and that you will be using Acra in the future.  If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.
+As you can see, establishing cryptographic protection for the data in your web app with Acra is a very straightforward and simple process. We hope that this tutorial was fun and informative and that you will be using Acra in the future.  If you only tried the Docker-based examples, try running Acra in a real world setup - it’s just as convenient.    
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
