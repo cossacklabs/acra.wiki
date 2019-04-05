@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: Trying Acra with Docker](https://docs.cossacklabs.com/pages/trying-acra-with-docker/) for the latest version of this documentation page.  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Trying Acra with Docker](https://docs.cossacklabs.com/pages/trying-acra-with-docker/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Acra & Docker
