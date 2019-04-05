@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: AcraWebConfig](https://docs.cossacklabs.com/pages/documentation-acra/#acrawebconfig) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 ## About AcraWebConfig
@@ -58,3 +58,6 @@ Open the AcraWebConfig HTTP endpoint in your browser.
 In **AcraServer settings** you can save settings — AcraServer will be gracefully restarted while applying new options via a config file. AcraWebConfig rewrites config file with new values.
 
 > Note: If you want to use AcraWebConfig's *AcraServer settings* you should avoid using command line options for AcraServer as they have higher priority than the config file.
+    
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
