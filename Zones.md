@@ -30,3 +30,6 @@ $GOPATH/bin/acra-server --db_host=127.0.0.1 --zonemode_enable
 * [Data flow](Architecture-and-data-flow#data-flow-with-zones-reading-data): Simplified data flow for Zone-based encryption/decryption processes.
 * [Tuning Acra](Tuning-Acra): How Zones affect certain tuning strategies for increased performance / security. 
 * [Using Zones on client](AcraConnector-and-AcraWriter#client-side-with-zones): A practical How-To.
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
