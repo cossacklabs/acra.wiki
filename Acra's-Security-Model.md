@@ -33,7 +33,11 @@ And finally, if AcraServer gets broken, the adversary can fully compromise the s
 It is worth mentioning that in absence of PKI, the communication channel between the Client and AcraServer is also vulnerable. In this case, the resistance ability of the system comes down to the secureness of the SSL/TLS or Themis’ Secure Session protocols. In all the other communication channels the data is encrypted so, in the worst case (when SSL/TLS is not used) the secureness of the system comes down to the secureness of the symmetric encryption algorithm (AES-GCM-256).
 
 ### Additional reading
-We recommend that you also check out the following articles to gain a better understanding of the security notions in this article: 
-https://www.zdnet.com/article/the-top-ten-most-common-database-security-vulnerabilities/
-https://en.wikipedia.org/wiki/Vulnerability_database     
-https://www.bcs.org/content/ConWebDoc/8852.
+We recommend that you also check out the following articles to gain a better understanding of the security notions in the following articles:     
+* https://www.zdnet.com/article/the-top-ten-most-common-database-security-vulnerabilities/     
+* https://en.wikipedia.org/wiki/Vulnerability_database           
+* https://www.bcs.org/content/ConWebDoc/8852.       
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+ 
