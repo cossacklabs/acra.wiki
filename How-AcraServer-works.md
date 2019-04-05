@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: How AcraServer works](https://docs.cossacklabs.com/pages/documentation-acra/#how-acraserver-works) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # AcraServer
@@ -195,3 +195,6 @@ and then run:
 ```
 $GOPATH/bin/acra-server --config_file=acra-server.yaml
 ```
+      
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
