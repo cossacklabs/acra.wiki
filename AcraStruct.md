@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: Understanding AcraStruct](https://docs.cossacklabs.com/pages/documentation-acra/#understanding-acrastruct) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 ## AcraStruct container format
@@ -45,4 +45,7 @@ Check implementation in [decryptor/base/utils.go](https://github.com/cossacklabs
 
 ## Zone IDs
 
-Although not directly related to AcraStructs, Zone IDs are used for matching Zones to keys. The current format is 8 bytes "begin tag" + 16 symbols a-zA-Z. 
+Although not directly related to AcraStructs, Zone IDs are used for matching Zones to keys. The current format is 8 bytes "begin tag" + 16 symbols a-zA-Z.     
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
