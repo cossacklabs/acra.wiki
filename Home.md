@@ -1,7 +1,9 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: What is Acra](https://docs.cossacklabs.com/pages/documentation-acra/#what-is-acra) for the latest version of this documentation page.  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # What is Acra?
+
+> Note: Please see [Cossack Labs Documentation Server: What is Acra](https://docs.cossacklabs.com/pages/documentation-acra/#what-is-acra) for the latest version of this documentation page.
 
 Acra is a database protection suite with special features:
 - several layers of access compartmentalisation to the secrets, which enforce better security and provide early detection of malicious behaviour.
@@ -78,3 +80,6 @@ Prerequisites:
 Acra was built using [Themis](https://github.com/cossacklabs/themis/) cryptographic library. Themis' cryptographic services, used via Go wrapper in AcraServer and AcraConnector, and via corresponding language wrappers in AcraWriters, are high-level compositions of carefully chosen, well-known cryptographic primitives.
 
 Currently, you can build Themis with using OpenSSL, LibreSSL, and Google's BoringSSL (but there's a number of experimental build methods for LibSodium, BearSSL, and even CommonCrypto available, too). They provide better security, use the implementations that have passed industry-specific compliance audits, and/or fit the hardware acceleration on your platform.
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
