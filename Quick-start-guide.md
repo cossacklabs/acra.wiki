@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: Quickstart](https://docs.cossacklabs.com/pages/documentation-acra/#quickstart) for the latest version of this documentation page.  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Quickstart](https://docs.cossacklabs.com/pages/documentation-acra/#quickstart) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Before you start
