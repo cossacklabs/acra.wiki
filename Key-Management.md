@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Key Management](https://docs.cossacklabs.com/pages/documentation-acra/#key-management) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Keys in Acra
@@ -144,4 +144,7 @@ If you want to update or re-generate only some particular keys, it can be easily
 - `--generate_acratranslator_keys` – generates AcraTranslator transport keypair;     
 - `--generate_acrawriter_keys` – generates data storage keypair to be split between AcraWriter and AcraServer/AcraTranslator;
 - `--generate_acrawebconfig_keys` – generates a symmetric key for encrypting credentials of AcraWebconfig' users;
-- `--generate_master_key` – generates new `ACRA_MASTER_KEY`, all private keys should be re-generated after changing master key.
+- `--generate_master_key` – generates new `ACRA_MASTER_KEY`, all private keys should be re-generated after changing master key.      
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
