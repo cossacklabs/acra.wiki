@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: AcraCensor — Acra's firewall](https://docs.cossacklabs.com/pages/documentation-acra/#acracensor-acra-s-firewall)for the latest version of this documentation page.  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: AcraCensor — Acra's firewall](https://docs.cossacklabs.com/pages/documentation-acra/#acracensor-acra-s-firewall) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # AcraCensor
