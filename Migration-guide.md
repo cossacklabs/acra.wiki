@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Migration guide](https://docs.cossacklabs.com/pages/migration-guide-acra-0770-to-0800/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 The migration guide of moving from Acra `0.77.0` to Acra `0.80.0`.
@@ -179,3 +179,6 @@ Check out the full guide to [Zones](https://github.com/cossacklabs/acra/wiki/Zon
 | --dumpconfig | --dump_config | dump config |
 | -fs | --fs_keystore_enable | Use filesystem key store (default true) |
 | --output_dir | --keys_output_dir | Folder where will be saved generated zone keys (default ".acrakeys") |
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
