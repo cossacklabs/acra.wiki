@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Logging in Acra](Logging in Acra) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Logging configuration
@@ -84,4 +84,7 @@ We plan to use unique event codes for every system event, not only for errors, b
 # Implementing a new logging format
 
 If you think that Acra is missing some handy logging formats, feel free to open an [Issue](https://github.com/cossacklabs/acra/issues) and describe why you think it's important. Alternatively, you can add the required log formatter ([logging folder](https://github.com/cossacklabs/acra/tree/master/logging) is a good place to start) and open a [Pull Request](https://github.com/cossacklabs/acra/pulls).<br/>
-We are grateful for contributions.
+We are grateful for contributions.     
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
