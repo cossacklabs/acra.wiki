@@ -86,3 +86,6 @@ Writing data is the same as in the description above:
 The beauty of Acra's design is that you don't need AcraServer and all its components to write the data. When dealing with microservice-oriented architecture, you can push writes directly to the database where it's convenient, or do it through AcraServer where it's present: 
 
 ![](https://raw.githubusercontent.com/wiki/cossacklabs/acra/Images/architecture/acra-archi-tls-write-flow.png)
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
