@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Building AcraWriter for your language](https://docs.cossacklabs.com/pages/documentation-acra/#building-acrawriter-for-your-language) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Installing AcraWriter — Building AcraWriter for your language
@@ -174,4 +174,7 @@ pod 'acrawriter'
 
 ## Examples and tests
 
-See iOS project example in [examples/objc](https://github.com/cossacklabs/acra/tree/master/examples/objc) for generating AcraStruct with and without Zones, and decrypting them using AcraTranslator via HTTP API.
+See iOS project example in [examples/objc](https://github.com/cossacklabs/acra/tree/master/examples/objc) for generating AcraStruct with and without Zones, and decrypting them using AcraTranslator via HTTP API.    
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
