@@ -250,4 +250,7 @@ or
 nano src/github.com/cossacklabs/acra/examples/ruby/example.rb
 or
 nano src/github.com/cossacklabs/acra/examples/nodejs/examples_with_zone.js
-```
+```     
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
