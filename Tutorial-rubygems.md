@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Integrating Acra with RubyGems (short)](https://docs.cossacklabs.com/pages/tutorial-rubygems/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Integrating Acra with RubyGems
@@ -84,4 +84,7 @@ end
 . . .
 ```
 # Finish
-Congratulations, you've integrated Acra with Ruby Gems.
+Congratulations, you've integrated Acra with Ruby Gems.      
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
