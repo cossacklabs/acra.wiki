@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: Acra and GDPR compliance](https://docs.cossacklabs.com/pages/acra-and-gdpr-compliance/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Acra and GDPR compliance
@@ -34,4 +34,7 @@ Also, there is a special intrusion detection feature in Acra called &quot; [pois
 
 **Further assistance in complying with GDPR**
 
-Need more help with providing better GDPR compliance for your product/infrastructure through using Acra? Read about our [DataGuardian Assistance Program](https://www.cossacklabs.com/dgap/).
+Need more help with providing better GDPR compliance for your product/infrastructure through using Acra? Read about our [DataGuardian Assistance Program](https://www.cossacklabs.com/dgap/).    
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
