@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: What is AcraTranslator](https://docs.cossacklabs.com/pages/acratranslator/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 AcraTranslator is a lightweight server that receives [AcraStructs](https://github.com/cossacklabs/acra/wiki/AcraStruct) and returns the decrypted data. This element of Acra is necessary in the use-cases when an application stores encrypted data as separate blobs (files that are not in a database - i.e. in the S3 bucket, local file storage, etc.).
@@ -351,4 +351,7 @@ Default value is `true`.
 - `--poison_run_script_file` - if set, AcraTranslator will execute script upon detecting a poison record.
 - `--poison_shutdown_enable` - if set to true, AcraTranslator will shutdown upon detecting a poison record.
 
-> Remember: AcraTranslator should have a poison record's private key in its KeyStorage to be able to detect the poison records.
+> Remember: AcraTranslator should have a poison record's private key in its KeyStorage to be able to detect the poison records.    
+
+| :warning: Another reminder! This documentation is for Acra v0.82.0. For the latest documentation, example projects, tutorials, demos, and additional materials please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/acra/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
