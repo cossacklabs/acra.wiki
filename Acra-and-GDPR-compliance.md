@@ -1,4 +1,4 @@
-| :warning: Attention! This documentation is for Acra v0.82.0. Please see [Cossack Labs Documentation Server: Acra and GDPR compliance](https://docs.cossacklabs.com/pages/acra-and-gdpr-compliance/) for the latest version of this documentation page.  :warning: |
+| :warning: Attention! This documentation is for Acra v0.82.0. Please visit [Cossack Labs Documentation Server: Acra and GDPR compliance](https://docs.cossacklabs.com/pages/acra-and-gdpr-compliance/) for the latest version of this documentation page.  :warning: |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # Acra and GDPR compliance
