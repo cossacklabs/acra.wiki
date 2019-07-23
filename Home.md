@@ -48,7 +48,7 @@ Prerequisites:
 - [Download and build Acra from the GitHub repository](https://docs.cossacklabs.com/pages/documentation-acra/#installing-from-github).     
 
 **Setup**
-- Generate keypair (see how to do it [here](https://docs.cossacklabs.com/pages/documentation-acra/#installing-from-github)), which will identify this AcraConnector using `acra-keymaker` utility. AcraServer will recognise this AcraConnector instance by the (previously) specified `<client_id>`.
+- Generate keypair (see how to do it [here](https://docs.cossacklabs.com/pages/documentation-acra/#installing-from-github) or (here in 1.1)[https://docs.cossacklabs.com/pages/documentation-acra/#generating-all-the-acra-keys-in-one-go]), which will identify this AcraConnector using `acra-keymaker` utility. AcraServer will recognise this AcraConnector instance by the (previously) specified `<client_id>`.
 - Deploy [AcraConnector](https://docs.cossacklabs.com/pages/documentation-acra/#client-side-acraconnector-and-acrawriter):
   - Add another system user on the machine that runs your application (for AcraConnector).
   - Deploy AcraConnector binaries to run under that user.
